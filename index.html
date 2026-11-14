@@ -763,15 +763,15 @@
   [data-view=about] .mission h2::before { content: ""; position: absolute; top: 0; left: 0; width: 56px; height: 4px; background: var(--brass); }
   [data-view=about] .mission p { font-size: 18px; line-height: 1.7; }
   [data-view=about] .mission p.mission-lead { font-size: 24px; line-height: 1.45; }
-  [data-view=about] > section.values { padding: 104px 0; background: linear-gradient(170deg, var(--ink-deep), var(--ink)); color: #fff; }
-  [data-view=about] .values h2 { color: #fff; font-size: 52px; line-height: 1.08; letter-spacing: -0.015em; }
-  [data-view=about] .values > .wrap > p, [data-view=about] .values p.sub { color: rgba(255,255,255,.8); }
-  [data-view=about] .values .value-card { border-top: 3px solid var(--brass); padding-top: 22px; }
-  [data-view=about] .values .value-card h3 { color: #fff; font-family: var(--serif); font-weight: 500; font-size: 26px; }
-  [data-view=about] .values .value-card p { color: rgba(255,255,255,.75); font-size: 16px; }
-  [data-view=about] .values .btn-primary { background: var(--brass); color: var(--ink-deep); font-weight: 700; padding: 14px 26px; }
-  [data-view=about] .values .btn-primary:hover { background: #D4B16C; }
-  [data-view=about] .values .circ-targets, [data-view=about] .values .value-grid { margin-top: 36px; }
+  [data-view=about] > section.values, [data-view=circles] > section.values { padding: 104px 0; background: linear-gradient(170deg, var(--ink-deep), var(--ink)); color: #fff; }
+  [data-view=about] .values h2, [data-view=circles] .values h2 { color: #fff; font-size: 52px; line-height: 1.08; letter-spacing: -0.015em; }
+  [data-view=about] .values > .wrap > p, [data-view=circles] .values > .wrap > p, [data-view=about] .values p.sub, [data-view=circles] .values p.sub { color: rgba(255,255,255,.8); }
+  [data-view=about] .values .value-card, [data-view=circles] .values .value-card { border-top: 3px solid var(--brass); padding-top: 22px; }
+  [data-view=about] .values .value-card h3, [data-view=circles] .values .value-card h3 { color: #fff; font-family: var(--serif); font-weight: 500; font-size: 26px; }
+  [data-view=about] .values .value-card p, [data-view=circles] .values .value-card p { color: rgba(255,255,255,.75); font-size: 16px; }
+  [data-view=about] .values .btn-primary, [data-view=circles] .values .btn-primary { background: var(--brass); color: var(--ink-deep); font-weight: 700; padding: 14px 26px; }
+  [data-view=about] .values .btn-primary:hover, [data-view=circles] .values .btn-primary:hover { background: #D4B16C; }
+  [data-view=about] .values .circ-targets, [data-view=circles] .values .circ-targets, [data-view=about] .values .value-grid, [data-view=circles] .values .value-grid { margin-top: 36px; }
   /* Fil */
   .feed-section { background: linear-gradient(180deg, var(--ink-deep) 0, var(--ink) 270px, var(--paper-dim) 270px); padding: 0 0 96px; }
   .feed-banner { padding-top: 44px; padding-bottom: 56px; color: #fff; }
@@ -792,9 +792,9 @@
   .signup h2, .directory h2, .dir-head h2 { font-size: 40px; letter-spacing: -0.01em; }
   @media (max-width: 767px) {
     [data-view=about] .hero h1 { font-size: 48px; }
-    [data-view=about] .mission h2, [data-view=about] .values h2 { font-size: 36px; }
+    [data-view=about] .mission h2, [data-view=about] .values h2, [data-view=circles] .values h2 { font-size: 36px; }
     [data-view=about] > section.hero { padding: 72px 0 56px; }
-    [data-view=about] .mission, [data-view=about] > section.values { padding: 72px 0; }
+    [data-view=about] .mission, [data-view=about] > section.values, [data-view=circles] > section.values { padding: 72px 0; }
     .feed-banner h1 { font-size: 36px; }
     .feed-banner { padding-top: 28px; padding-bottom: 40px; }
   }
@@ -803,7 +803,7 @@
   [data-view=about] .hero h1 { font-weight: 800; font-size: 84px; line-height: 0.98; letter-spacing: -0.045em; max-width: 11ch; }
   [data-view=about] .hero .tagline { font-weight: 600; font-size: 22px; letter-spacing: -0.01em; border-left: 0; padding-left: 0; color: var(--brass); }
   [data-view=about] .hero p.sub { font-style: normal !important; }
-  [data-view=about] .mission h2, [data-view=about] .values h2 { font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.04em; }
+  [data-view=about] .mission h2, [data-view=about] .values h2, [data-view=circles] .values h2 { font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.04em; }
   [data-view=about] .mission h2::before { display: none; }
   [data-view=about] .mission h2 { padding-top: 0; }
   [data-view=about] .mission .wrap-narrow { max-width: 1180px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 0 56px; align-items: start; }
@@ -813,9 +813,9 @@
   [data-view=about] .mission .wrap-narrow > p, [data-view=about] .mission .wrap-narrow > div, [data-view=about] .mission .wrap-narrow > button { grid-column: 2; }
   [data-view=about] .mission .wrap-narrow > h2 { grid-column: 1; grid-row: 1 / span 6; position: sticky; top: 110px; }
   [data-view=about] .mission p.mission-lead { font-family: var(--sans); font-size: 20px; }
-  [data-view=about] .values .value-grid { gap: 18px; counter-reset: v; }
-  [data-view=about] .values .value-card { counter-increment: v; border: 1px solid rgba(255,255,255,.14); border-top: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); border-radius: 20px; padding: 28px; position: relative; }
-  [data-view=about] .values .value-card h3 { font-family: var(--serif); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; }
+  [data-view=about] .values .value-grid, [data-view=circles] .values .value-grid { gap: 18px; counter-reset: v; }
+  [data-view=about] .values .value-card, [data-view=circles] .values .value-card { counter-increment: v; border: 1px solid rgba(255,255,255,.14); border-top: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); border-radius: 20px; padding: 28px; position: relative; }
+  [data-view=about] .values .value-card h3, [data-view=circles] .values .value-card h3 { font-family: var(--serif); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; }
   [data-view=about] .ex-label, .feed-banner p { letter-spacing: .12em; }
   .feed-banner h1 { font-weight: 800; font-size: 56px; letter-spacing: -0.04em; }
   .feed-banner h1 em { font-style: normal; color: var(--brass); }
@@ -827,11 +827,11 @@
   }
   @media (max-width: 767px) {
     [data-view=about] .hero h1 { font-size: 46px; }
-    [data-view=about] .mission h2, [data-view=about] .values h2 { font-size: 34px; }
+    [data-view=about] .mission h2, [data-view=about] .values h2, [data-view=circles] .values h2 { font-size: 34px; }
     .feed-banner h1 { font-size: 34px; }
   }
   [data-view=about] .mission .wrap-narrow > button, [data-view=about] .mission .wrap-narrow > .btn { justify-self: start; }
-  [data-view=about] .mission, [data-view=about] > section.values { padding-top: 64px; padding-bottom: 64px; }
+  [data-view=about] .mission, [data-view=about] > section.values, [data-view=circles] > section.values { padding-top: 64px; padding-bottom: 64px; }
   /* Bandeaux de page */
   .page-banner { background: linear-gradient(160deg, var(--ink-deep), var(--ink) 65%, var(--ink-soft)); color: #fff; border-bottom: 3px solid var(--brass); padding: 44px 0 40px; }
   .page-banner h1 { font-family: var(--serif); font-weight: 800; font-size: 48px; letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 10px; }
@@ -1213,20 +1213,7 @@
       </div>
     </section>
 
-    <section class="values">
-      <div class="wrap">
-        <h2 class="i18n" style="text-align:center;max-width:none;margin-left:0;margin-right:0" data-fr="Des Circles pour échanger à votre rythme." data-de="Circles, um in Ihrem Tempo auszutauschen." data-en="Circles to talk at your own pace."></h2>
-        <p class="i18n" style="text-align:center;margin:0 auto 10px;max-width:60ch" data-fr="Les communautés professionnelles afrodescendantes échangent notamment sur WhatsApp, parfois au sein de groupes réunissant plusieurs centaines de membres." data-de="Professionelle afrodeszendente Communities tauschen sich unter anderem auf WhatsApp aus, teils in Gruppen mit mehreren hundert Mitgliedern." data-en="Professional Afro-descendant communities exchange, among other places, on WhatsApp, sometimes in groups of several hundred members."></p>
-        <p class="i18n" style="text-align:center;margin:0 auto 10px;max-width:60ch" data-fr="Trouvez les Circles qui correspondent à vos centres d’intérêt, à vos projets et à vos ambitions professionnelles." data-de="Finden Sie die Circles, die zu Ihren Interessen, Projekten und beruflichen Ambitionen passen." data-en="Find the Circles that match your interests, your projects and your professional ambitions."></p>
-        <p class="i18n" style="text-align:center;margin:0 auto 10px;max-width:60ch" data-fr="Un espace organisé, sans bruit inutile, où chaque conversation trouve sa place." data-de="Ein geordneter Raum ohne unnötigen Lärm, in dem jedes Gespräch seinen Platz findet." data-en="An organised space, free of unnecessary noise, where every conversation finds its place."></p>
-        <p class="i18n" style="text-align:center;margin:0 auto 24px;max-width:60ch" data-fr="Pensé pour :" data-de="Gedacht für:" data-en="Designed for:"></p>
-        <div class="circ-targets">
-          <div class="value-card"><h3 class="i18n" data-fr="Les groupes de discussion existants" data-de="Bestehende Gesprächsgruppen" data-en="Existing discussion groups"></h3><p class="i18n" data-fr="Communautés, clubs et associations découpés en sous-groupes thématiques : chaque sous-groupe devient un circle." data-de="Communities, Clubs und Vereine mit thematischen Untergruppen: Jede Untergruppe wird zu einem Circle." data-en="Communities, clubs and associations split into topic sub-groups: each sub-group becomes a circle."></p></div>
-          <div class="value-card"><h3 class="i18n" data-fr="Enseignant·e·s, mentors et coachs" data-de="Lehrkräfte, Mentor:innen und Coaches" data-en="Teachers, mentors and coaches"></h3><p class="i18n" data-fr="Un circle remplace le groupe WhatsApp de la classe : exercices, conseils et échanges, depuis NANE." data-de="Ein Circle ersetzt die WhatsApp-Gruppe der Klasse: Übungen, Tipps und Austausch, direkt über NANE." data-en="A circle replaces the class WhatsApp group: exercises, advice and discussion, from NANE."></p></div>
-          <div class="value-card"><h3 class="i18n" data-fr="Chaque membre" data-de="Jedes Mitglied" data-en="Every member"></h3><p class="i18n" data-fr="Rejoindre, mettre en silence ou quitter en un clic, et garder une frontière claire avec la vie privée." data-de="Beitreten, stummschalten oder mit einem Klick verlassen und eine klare Grenze zum Privatleben wahren." data-en="Join, mute or leave in one click, and keep a clear line with private life."></p></div>
-        </div>
-      </div>
-    </section>
+
 
     <section class="values">
       <div class="wrap">
@@ -1440,7 +1427,17 @@
 
   <!-- CIRCLES -->
   <section data-view="circles">
-    <div class="page-banner"><div class="wrap"><h1 class="i18n" data-fr="Circles" data-de="Circles" data-en="Circles"></h1><p class="i18n" data-fr="Des circles autour de vos centres d’intérêt et de vos engagements. Découvrez les conversations qui vous inspirent." data-de="Circles rund um Ihre Interessen und Ihr Engagement. Entdecken Sie Gespräche, die Sie inspirieren." data-en="Circles around your interests and commitments. Discover the conversations that inspire you."></p></div></div>
+    <section class="values">
+      <div class="wrap">
+        <h2 class="i18n" style="text-align:center;max-width:none;margin-left:0;margin-right:0" data-fr="Des Circles pour échanger à votre rythme." data-de="Circles, um in Ihrem Tempo auszutauschen." data-en="Circles to talk at your own pace."></h2>
+        <p class="i18n" style="text-align:center;margin:0 auto 10px;max-width:60ch" data-fr="Un espace organisé, sans bruit inutile, où chaque conversation trouve sa place." data-de="Ein geordneter Raum ohne unnötigen Lärm, in dem jedes Gespräch seinen Platz findet." data-en="An organised space, free of unnecessary noise, where every conversation finds its place."></p>
+        <div class="circ-targets">
+          <div class="value-card"><h3 class="i18n" data-fr="Les groupes de discussion existants" data-de="Bestehende Gesprächsgruppen" data-en="Existing discussion groups"></h3><p class="i18n" data-fr="Communautés, clubs et associations découpés en sous-groupes thématiques : chaque sous-groupe devient un circle." data-de="Communities, Clubs und Vereine mit thematischen Untergruppen: Jede Untergruppe wird zu einem Circle." data-en="Communities, clubs and associations split into topic sub-groups: each sub-group becomes a circle."></p></div>
+          <div class="value-card"><h3 class="i18n" data-fr="Enseignant·e·s, mentors et coachs" data-de="Lehrkräfte, Mentor:innen und Coaches" data-en="Teachers, mentors and coaches"></h3><p class="i18n" data-fr="Un circle remplace le groupe WhatsApp de la classe : exercices, conseils et échanges, depuis NANE." data-de="Ein Circle ersetzt die WhatsApp-Gruppe der Klasse: Übungen, Tipps und Austausch, direkt über NANE." data-en="A circle replaces the class WhatsApp group: exercises, advice and discussion, from NANE."></p></div>
+          <div class="value-card"><h3 class="i18n" data-fr="Chaque membre" data-de="Jedes Mitglied" data-en="Every member"></h3><p class="i18n" data-fr="Rejoindre, mettre en silence ou quitter en un clic, et garder une frontière claire avec la vie privée." data-de="Beitreten, stummschalten oder mit einem Klick verlassen und eine klare Grenze zum Privatleben wahren." data-en="Join, mute or leave in one click, and keep a clear line with private life."></p></div>
+        </div>
+      </div>
+    </section>
     <section class="signup">
       <div class="wrap">
         <div class="gate-msg" id="circGate" hidden style="text-align:center"><p class="i18n" data-fr="Les Circles sont réservés aux membres de NANE." data-de="Die Circles sind Mitgliedern von NANE vorbehalten." data-en="Circles are reserved for NANE members."></p><button class="btn btn-primary i18n" data-view-target="signup" data-fr="Rejoindre le réseau" data-de="Dem Netzwerk beitreten" data-en="Join the network" style="margin-top:12px"></button></div>

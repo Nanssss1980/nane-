@@ -1492,6 +1492,8 @@
             <nav class="evs-nav" id="jbCats"></nav>
             <h3 class="evs-cath"><span class="i18n" data-fr="Pays" data-de="Land" data-en="Country"></span></h3>
             <nav class="evs-nav" id="jbCountries"></nav>
+            <h3 class="evs-cath"><span class="i18n" data-fr="Ville" data-de="Stadt" data-en="City"></span></h3>
+            <nav class="evs-nav" id="jbCities"></nav>
           </aside>
           <div class="evs-main">
             <h2 class="evs-head" id="jbHead"></h2>
@@ -3457,7 +3459,7 @@
   function jbF(j, f) { var x = JB_TR[j.id]; if (x && x[f] && currentLang !== "fr") return x[f][currentLang === "de" ? 0 : 1]; return j[f]; }
   var JB_TYPES = { cdi: ["CDI", "Unbefristet", "Permanent"], cdd: ["CDD", "Befristet", "Fixed-term"], stage: ["Stage", "Praktikum", "Internship"], alt: ["Alternance", "Duales Studium", "Apprenticeship"], free: ["Freelance", "Freelance", "Freelance"] };
   function jbType(k) { var x = JB_TYPES[k] || JB_TYPES.cdi; return T(x[0], x[1], x[2]); }
-  var jbTab = "all", jbCat = "", jbCountry = "", jbQ = "";
+  var jbTab = "all", jbCat = "", jbCountry = "", jbCity = "", jbQ = "";
   var jbSaved = (function () { try { var v = JSON.parse(localStorage.getItem("nane_jobs_saved") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } })();
   function jbPersist() { try { localStorage.setItem("nane_jobs_saved", JSON.stringify(jbSaved)); } catch (e) { } }
   function jbSafeUrl(u) { u = normalizeUrl(u); return /^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(u) ? u : ""; }
@@ -3466,6 +3468,7 @@
     if (jbTab === "saved" && jbSaved.indexOf(j.id) < 0) return false;
     if (jbCat && j.sector !== jbCat) return false;
     if (jbCountry && j.country !== jbCountry) return false;
+    if (jbCity && j.city !== jbCity) return false;
     if (jbQ) { var h = (j.title + " " + j.company + " " + j.city + " " + j.d).toLowerCase(); if (h.indexOf(jbQ) < 0) return false; }
     return true;
   }
@@ -3487,20 +3490,23 @@
       sec.setAttribute("data-bound", "1");
       document.getElementById("jbSearch").addEventListener("input", function () { jbQ = this.value.trim().toLowerCase(); renderJobs(); });
       sec.addEventListener("click", function (ev) {
-        var t = ev.target.closest("[data-tab],[data-jc],[data-jk],[data-jsave]"); if (!t) return;
-        if (t.hasAttribute("data-tab")) { jbTab = t.getAttribute("data-tab"); jbCat = ""; jbCountry = ""; }
+        var t = ev.target.closest("[data-tab],[data-jc],[data-jk],[data-jci],[data-jsave]"); if (!t) return;
+        if (t.hasAttribute("data-tab")) { jbTab = t.getAttribute("data-tab"); jbCat = ""; jbCountry = ""; jbCity = ""; }
         else if (t.hasAttribute("data-jc")) { var c = t.getAttribute("data-jc"); jbCat = jbCat === c ? "" : c; }
         else if (t.hasAttribute("data-jk")) { var k = t.getAttribute("data-jk"); jbCountry = jbCountry === k ? "" : k; }
+        else if (t.hasAttribute("data-jci")) { var ci = t.getAttribute("data-jci"); jbCity = jbCity === ci ? "" : ci; }
         else { var id = t.getAttribute("data-jsave"), ix = jbSaved.indexOf(id); if (ix < 0) jbSaved.push(id); else jbSaved.splice(ix, 1); jbPersist(); }
         renderJobs();
       });
     }
-    Array.prototype.forEach.call(document.querySelectorAll("#jbTabs .evs-item"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === jbTab && !jbCat && !jbCountry); });
+    Array.prototype.forEach.call(document.querySelectorAll("#jbTabs .evs-item"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === jbTab && !jbCat && !jbCountry && !jbCity); });
     var cats = SECTORS.filter(function (x) { return JOBS.some(function (j) { return j.sector === x; }); });
     document.getElementById("jbCats").innerHTML = cats.map(function (x) { var n = JOBS.filter(function (j) { return j.sector === x; }).length; return '<button class="evs-item' + (jbCat === x ? " on" : "") + '" data-jc="' + escapeHtml(x) + '"><span class="evs-ic">💼</span>' + escapeHtml(sectorLabel(x)) + ' <small style="margin-left:auto;opacity:.7">' + n + '</small></button>'; }).join("");
     var ctrs = COUNTRIES.filter(function (x) { return JOBS.some(function (j) { return j.country === x; }); });
     document.getElementById("jbCountries").innerHTML = ctrs.map(function (x) { var n = JOBS.filter(function (j) { return j.country === x; }).length; return '<button class="evs-item' + (jbCountry === x ? " on" : "") + '" data-jk="' + escapeHtml(x) + '"><span class="evs-ic">🌍</span>' + escapeHtml(countryLabel(x)) + ' <small style="margin-left:auto;opacity:.7">' + n + '</small></button>'; }).join("");
-    document.getElementById("jbHead").textContent = (jbCat ? sectorLabel(jbCat) : (jbTab === "saved" ? T("Mes offres enregistrées", "Gespeicherte Stellen", "Saved openings") : T("Toutes les offres", "Alle Stellen", "All openings"))) + (jbCountry ? " · " + countryLabel(jbCountry) : "");
+    var cits = []; JOBS.forEach(function (j) { if (j.city && cits.indexOf(j.city) < 0) cits.push(j.city); }); cits.sort();
+    document.getElementById("jbCities").innerHTML = cits.map(function (x) { var n = JOBS.filter(function (j) { return j.city === x; }).length; return '<button class="evs-item' + (jbCity === x ? " on" : "") + '" data-jci="' + escapeHtml(x) + '"><span class="evs-ic">📍</span>' + escapeHtml(cityLabel(x)) + ' <small style="margin-left:auto;opacity:.7">' + n + '</small></button>'; }).join("");
+    document.getElementById("jbHead").textContent = (jbCat ? sectorLabel(jbCat) : (jbTab === "saved" ? T("Mes offres enregistrées", "Gespeicherte Stellen", "Saved openings") : T("Toutes les offres", "Alle Stellen", "All openings"))) + (jbCountry ? " · " + countryLabel(jbCountry) : "") + (jbCity ? " · " + cityLabel(jbCity) : "");
     var shown = JOBS.filter(jbMatch).sort(function (a, b) { return b.at - a.at; });
     if (!shown.length) { list.innerHTML = '<div class="empty-state"><h3>' + escapeHtml(jbTab === "saved" ? T("Aucune offre enregistrée", "Keine gespeicherten Stellen", "No saved openings") : T("Aucune offre pour le moment", "Noch keine Stellen", "No openings yet")) + '</h3><p>' + escapeHtml(jbTab === "saved" ? T("Utilisez « Enregistrer » pour garder une offre et postuler plus tard.", "Mit „Speichern“ merken Sie sich eine Stelle für später.", "Use “Save” to keep an opening and apply later.") : T("Modifiez les filtres ou revenez bientôt.", "Ändern Sie die Filter oder schauen Sie bald wieder vorbei.", "Change the filters or check back soon.")) + '</p></div>'; return; }
     list.innerHTML = shown.map(function (j) {

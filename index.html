@@ -989,6 +989,16 @@
   @media (max-width: 600px) { .jb-row { grid-template-columns: 1fr; } }
   .rc-job { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; font: inherit; color: var(--ink); }
   .rc-job b { display: block; font-size: 14px; } .rc-job span { font-size: 12.5px; color: var(--text-on-paper-dim); }
+  .hero-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 30px; color: #fff; max-width: 450px; justify-self: center; width: 100%; }
+  .hero-card .hc-top { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .hero-card .pc-name { color: #fff; font-weight: 700; font-size: 20px; }
+  .hero-card .pc-title { color: rgba(255,255,255,.72); font-size: 14.5px; }
+  .hero-card .tag { background: rgba(198,161,91,.16); border: 1px solid rgba(198,161,91,.5); color: #F1DDB0; padding: 4px 11px; border-radius: 999px; font-size: 13px; }
+  .hero-card .hc-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .hero-card .hc-row { border-top: 1px solid rgba(255,255,255,.14); padding: 14px 0 2px; margin-top: 2px; }
+  .hero-card .hc-lab { font: 700 12px/1 var(--mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--brass, #C6A15B); margin-bottom: 7px; }
+  .hero-card .hc-txt { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.92); padding-bottom: 12px; }
+  .hero-card .hc-note { display: inline-block; margin-top: 8px; font: 600 11px var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); border: 1px dashed rgba(255,255,255,.4); border-radius: 6px; padding: 4px 9px; }
 </style>
 </head>
 <body class="public">
@@ -1100,29 +1110,13 @@
             </button>
           </div>
         </div>
-        <svg class="network-art" viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">
-          <g stroke="#21184B" stroke-width="1" opacity="0.3">
-            <line x1="60" y1="70" x2="170" y2="120"/>
-            <line x1="170" y1="120" x2="290" y2="60"/>
-            <line x1="170" y1="120" x2="120" y2="230"/>
-            <line x1="170" y1="120" x2="270" y2="220"/>
-            <line x1="120" y1="230" x2="60" y2="300"/>
-            <line x1="120" y1="230" x2="230" y2="300"/>
-            <line x1="270" y1="220" x2="230" y2="300"/>
-            <line x1="290" y1="60" x2="330" y2="150"/>
-            <line x1="270" y1="220" x2="330" y2="150"/>
-          </g>
-          <g>
-            <circle cx="60" cy="70" r="7" fill="#6E2430"/>
-            <circle cx="170" cy="120" r="10" fill="#21184B"/>
-            <circle cx="290" cy="60" r="6" fill="#C6A15B"/>
-            <circle cx="120" cy="230" r="8" fill="#21184B"/>
-            <circle cx="270" cy="220" r="7" fill="#6E2430"/>
-            <circle cx="60" cy="300" r="6" fill="#C6A15B"/>
-            <circle cx="230" cy="300" r="7" fill="#21184B"/>
-            <circle cx="330" cy="150" r="6" fill="#C6A15B"/>
-          </g>
-        </svg>
+        <div class="hero-card">
+          <div class="hc-top"><div class="pc-avatar">SK</div><div><div class="pc-name">Sarah K.</div><div class="i18n pc-title" data-fr="Responsable marketing · Lausanne" data-de="Marketing-Leiterin · Lausanne" data-en="Marketing manager · Lausanne"></div></div></div>
+          <div class="hc-skills"><span class="i18n tag" data-fr="Stratégie marketing" data-de="Marketingstrategie" data-en="Marketing strategy"></span><span class="i18n tag" data-fr="Marque" data-de="Marke" data-en="Brand"></span><span class="i18n tag" data-fr="Communication" data-de="Kommunikation" data-en="Communications"></span></div>
+          <div class="hc-row"><div class="i18n hc-lab" data-fr="Je propose" data-de="Ich biete" data-en="I offer"></div><div class="i18n hc-txt" data-fr="Mentorat en stratégie marketing et accompagnement de projets entrepreneuriaux." data-de="Mentoring in Marketingstrategie und Begleitung unternehmerischer Projekte." data-en="Mentoring in marketing strategy and support for entrepreneurial projects."></div></div>
+          <div class="hc-row"><div class="i18n hc-lab" data-fr="Je recherche" data-de="Ich suche" data-en="I’m looking for"></div><div class="i18n hc-txt" data-fr="Des développeurs et des entrepreneurs pour collaborer sur un projet digital entre Lausanne et Berlin." data-de="Entwickler:innen und Gründer:innen für die Zusammenarbeit an einem digitalen Projekt zwischen Lausanne und Berlin." data-en="Developers and entrepreneurs to collaborate on a digital project between Lausanne and Berlin."></div></div>
+          <div class="i18n hc-note" data-fr="Profil fictif · Exemple" data-de="Fiktives Profil · Beispiel" data-en="Fictional profile · Example"></div>
+        </div>
       </div>
     </section>
 

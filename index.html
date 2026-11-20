@@ -981,6 +981,14 @@
   .jb-actions a.btn { text-decoration: none; }
   .jb-save { border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 999px; cursor: pointer; }
   .jb-save.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .jb-chart { background: #F7F2E4; border: 1px solid #C6A15B; border-radius: 12px; padding: 14px 16px; }
+  .jb-chart h4 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .jb-chart ul { margin: 0 0 10px; padding-left: 20px; font-size: 14px; line-height: 1.55; color: var(--text-on-paper); }
+  .jb-chart a { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .jb-chart .jb-note { margin: 10px 0 0; }
+  .circ-peek { background: #fff; color: var(--text-on-paper); border-radius: 12px; padding: 12px 14px; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .circ-peek .pk { font-size: 14px; line-height: 1.45; } .circ-peek .pk b { display: block; font-size: 13px; color: var(--ink); }
+  .circ-peek .pk-note { font-size: 12.5px; color: var(--text-on-paper-dim); margin: 0; }
   .jb-note { font-size: 13px; color: var(--text-on-paper-dim); margin: 0 0 16px; }
   .jb-emp-note { background: #F6F4FA; border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: 10px; padding: 14px 18px; font-size: 14px; margin: 0 0 22px; }
   .jb-form label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin: 14px 0 4px; }
@@ -3442,11 +3450,11 @@
   // ---------- Offres d'emploi (maquette : en memoire, rien n'est envoye) ----------
   var JB_DAY = 86400000;
   var JOBS = [
-    { id: "j1", title: "Chargé·e de communication (démo)", company: "Entreprise partenaire A (démo)", sector: "Marketing & Communication", country: "Allemagne", city: "Berlin", type: "cdi", url: "https://example.com/offre-1", d: "Pilotage de la communication interne et externe d’une scale-up. Équipe internationale, anglais courant.", at: Date.now() - 2 * JB_DAY, eng: true },
-    { id: "j2", title: "Développeur·se web (démo)", company: "Entreprise partenaire B (démo)", sector: "Tech & Développement", country: "Suisse", city: "Lausanne", type: "cdi", url: "https://example.com/offre-2", d: "Développement front et back sur une plateforme en croissance. Télétravail partiel.", at: Date.now() - 4 * JB_DAY, eng: true },
-    { id: "j3", title: "Responsable RH junior (démo)", company: "Entreprise partenaire C (démo)", sector: "Ressources humaines", country: "France", city: "Lyon", type: "cdd", url: "https://example.com/offre-3", d: "Appui au recrutement et à l’intégration, mise en œuvre de la politique diversité.", at: Date.now() - 6 * JB_DAY, eng: true },
-    { id: "j4", title: "Data analyst, stage (démo)", company: "Entreprise partenaire D (démo)", sector: "Data & IA", country: "Allemagne", city: "Munich", type: "stage", url: "https://example.com/offre-4", d: "Stage de 6 mois au sein de l’équipe data. Python et SQL souhaités.", at: Date.now() - 9 * JB_DAY, eng: true },
-    { id: "j5", title: "Comptable (démo)", company: "Entreprise partenaire E (démo)", sector: "Finance & Comptabilité", country: "Belgique", city: "Bruxelles", type: "cdi", url: "https://example.com/offre-5", d: "Tenue de la comptabilité générale et clôtures mensuelles.", at: Date.now() - 12 * JB_DAY, eng: true }
+    { id: "j1", title: "Chargé·e de communication (démo)", company: "Entreprise partenaire A (démo)", sector: "Marketing & Communication", country: "Allemagne", city: "Berlin", type: "cdi", url: "https://example.com/offre-1", charter: "https://example.com/charte-1", d: "Pilotage de la communication interne et externe d’une scale-up. Équipe internationale, anglais courant.", at: Date.now() - 2 * JB_DAY, eng: true },
+    { id: "j2", title: "Développeur·se web (démo)", company: "Entreprise partenaire B (démo)", sector: "Tech & Développement", country: "Suisse", city: "Lausanne", type: "cdi", url: "https://example.com/offre-2", charter: "https://example.com/charte-2", d: "Développement front et back sur une plateforme en croissance. Télétravail partiel.", at: Date.now() - 4 * JB_DAY, eng: true },
+    { id: "j3", title: "Responsable RH junior (démo)", company: "Entreprise partenaire C (démo)", sector: "Ressources humaines", country: "France", city: "Lyon", type: "cdd", url: "https://example.com/offre-3", charter: "https://example.com/charte-3", d: "Appui au recrutement et à l’intégration, mise en œuvre de la politique diversité.", at: Date.now() - 6 * JB_DAY, eng: true },
+    { id: "j4", title: "Data analyst, stage (démo)", company: "Entreprise partenaire D (démo)", sector: "Data & IA", country: "Allemagne", city: "Munich", type: "stage", url: "https://example.com/offre-4", charter: "https://example.com/charte-4", d: "Stage de 6 mois au sein de l’équipe data. Python et SQL souhaités.", at: Date.now() - 9 * JB_DAY, eng: true },
+    { id: "j5", title: "Comptable (démo)", company: "Entreprise partenaire E (démo)", sector: "Finance & Comptabilité", country: "Belgique", city: "Bruxelles", type: "cdi", url: "https://example.com/offre-5", charter: "https://example.com/charte-5", d: "Tenue de la comptabilité générale et clôtures mensuelles.", at: Date.now() - 12 * JB_DAY, eng: true }
   ];
   // Traductions des offres d'exemple (maquette) : [allemand, anglais]
   var JB_TR = {
@@ -3459,7 +3467,7 @@
   function jbF(j, f) { var x = JB_TR[j.id]; if (x && x[f] && currentLang !== "fr") return x[f][currentLang === "de" ? 0 : 1]; return j[f]; }
   var JB_TYPES = { cdi: ["CDI", "Unbefristet", "Permanent"], cdd: ["CDD", "Befristet", "Fixed-term"], stage: ["Stage", "Praktikum", "Internship"], alt: ["Alternance", "Duales Studium", "Apprenticeship"], free: ["Freelance", "Freelance", "Freelance"] };
   function jbType(k) { var x = JB_TYPES[k] || JB_TYPES.cdi; return T(x[0], x[1], x[2]); }
-  var jbTab = "all", jbCat = "", jbCountry = "", jbCity = "", jbQ = "";
+  var jbTab = "all", jbCat = "", jbCountry = "", jbCity = "", jbQ = "", jbChart = "";
   var jbSaved = (function () { try { var v = JSON.parse(localStorage.getItem("nane_jobs_saved") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } })();
   function jbPersist() { try { localStorage.setItem("nane_jobs_saved", JSON.stringify(jbSaved)); } catch (e) { } }
   function jbSafeUrl(u) { u = normalizeUrl(u); return /^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(u) ? u : ""; }
@@ -3483,6 +3491,19 @@
     });
   }
   try { new MutationObserver(function () { evsIcons(); }).observe(document.body, { childList: true, subtree: true }); evsIcons(); } catch (e) { }
+  function jbCharterBtn(j) {
+    if (!j.charter) return "";
+    var o = jbChart === j.id;
+    return '<button type="button" class="jb-save' + (o ? " on" : "") + '" data-jch="' + escapeHtml(j.id) + '" aria-expanded="' + o + '">' + escapeHtml(T("Voir la charte d’inclusion", "Inklusionscharta ansehen", "View inclusion charter")) + '</button>';
+  }
+  function jbCharterPanel(j) {
+    if (!j.charter || jbChart !== j.id) return "";
+    var u = jbSafeUrl(j.charter);
+    var items = [T("Recrutement ouvert à tous les profils", "Recruiting offen für alle Profile", "Hiring open to all profiles"), T("Annonces rédigées sans critère discriminant", "Stellenanzeigen ohne diskriminierende Kriterien", "Job ads written without discriminatory criteria"), T("Une personne de contact pour la diversité et l’inclusion", "Eine Ansprechperson für Diversität und Inklusion", "A contact person for diversity and inclusion")];
+    return '<div class="jb-chart"><h4>' + escapeHtml(T("Charte d’inclusion (démo)", "Inklusionscharta (Demo)", "Inclusion charter (demo)")) + '</h4><ul>' + items.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join("") + '</ul>' +
+      (u ? '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(T("Lire la charte publique de l’employeur", "Öffentliche Charta des Arbeitgebers lesen", "Read the employer’s public charter")) + ' ↗</a>' : '') +
+      '<p class="jb-note">' + escapeHtml(T("Exemple de démonstration : chaque employeur présente ses engagements réels.", "Demo-Beispiel: Jeder Arbeitgeber legt seine tatsächlichen Selbstverpflichtungen vor.", "Demo example: each employer presents its own real commitments.")) + '</p></div>';
+  }
   function renderJobs() {
     var list = document.getElementById("jbList"); if (!list) return;
     var sec = document.querySelector('section[data-view="jobs"]');
@@ -3490,11 +3511,12 @@
       sec.setAttribute("data-bound", "1");
       document.getElementById("jbSearch").addEventListener("input", function () { jbQ = this.value.trim().toLowerCase(); renderJobs(); });
       sec.addEventListener("click", function (ev) {
-        var t = ev.target.closest("[data-tab],[data-jc],[data-jk],[data-jci],[data-jsave]"); if (!t) return;
+        var t = ev.target.closest("[data-tab],[data-jc],[data-jk],[data-jci],[data-jch],[data-jsave]"); if (!t) return;
         if (t.hasAttribute("data-tab")) { jbTab = t.getAttribute("data-tab"); jbCat = ""; jbCountry = ""; jbCity = ""; }
         else if (t.hasAttribute("data-jc")) { var c = t.getAttribute("data-jc"); jbCat = jbCat === c ? "" : c; }
         else if (t.hasAttribute("data-jk")) { var k = t.getAttribute("data-jk"); jbCountry = jbCountry === k ? "" : k; }
         else if (t.hasAttribute("data-jci")) { var ci = t.getAttribute("data-jci"); jbCity = jbCity === ci ? "" : ci; }
+        else if (t.hasAttribute("data-jch")) { var hc = t.getAttribute("data-jch"); jbChart = jbChart === hc ? "" : hc; }
         else { var id = t.getAttribute("data-jsave"), ix = jbSaved.indexOf(id); if (ix < 0) jbSaved.push(id); else jbSaved.splice(ix, 1); jbPersist(); }
         renderJobs();
       });
@@ -3516,7 +3538,7 @@
         '<div class="jb-meta">' + escapeHtml([cityLabel(j.city), countryLabel(j.country), jbType(j.type), sectorLabel(j.sector), jbDate(j.at)].filter(Boolean).join(" · ")) + '</div>' +
         '<p class="jb-desc">' + escapeHtml(jbF(j, "d") || "") + '</p>' +
         '<div class="jb-actions">' + (u ? '<a class="btn btn-primary btn-small" href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(T("Postuler sur le site de l’employeur", "Auf der Website bewerben", "Apply on the employer’s site")) + ' ↗</a>' : '') +
-        '<button type="button" class="jb-save' + (on ? " on" : "") + '" data-jsave="' + escapeHtml(j.id) + '" aria-pressed="' + on + '">' + escapeHtml(on ? T("Enregistrée ✓", "Gespeichert ✓", "Saved ✓") : T("Enregistrer", "Speichern", "Save")) + '</button></div></article>';
+        '<button type="button" class="jb-save' + (on ? " on" : "") + '" data-jsave="' + escapeHtml(j.id) + '" aria-pressed="' + on + '">' + escapeHtml(on ? T("Enregistrée ✓", "Gespeichert ✓", "Saved ✓") : T("Enregistrer", "Speichern", "Save")) + '</button>' + jbCharterBtn(j) + '</div>' + jbCharterPanel(j) + '</article>';
     }).join("");
   }
 
@@ -4093,6 +4115,16 @@
 
   // ---------- Circles ----------
   var CIRCLES = [{"id": "example-mentoring", "ex": true, "cat": "mentorat", "country": "intl", "e": "🎓", "c": "#2B6B5E", "o": false, "n": {"fr": "Mentorat & cours", "de": "Mentoring & Kurse", "en": "Mentoring & classes"}, "d": {"fr": "Exemple : un·e enseignant·e ou mentor·e réunit ses élèves ici, au lieu d’un groupe WhatsApp.", "de": "Beispiel: Eine Lehrkraft oder ein:e Mentor:in versammelt hier die Lernenden, statt einer WhatsApp-Gruppe.", "en": "Example: a teacher or mentor brings their students together here, instead of a WhatsApp group."}}];  // un seul circle d’exemple : les membres créent les leurs
+  CIRCLES.push({ id: "example-reconversion", ex: true, cat: "carriere", country: "intl", e: "💼", c: "#3B4A7A", o: true,
+    n: { fr: "Reconversion", de: "Berufswechsel", en: "Career change" },
+    d: { fr: "Exemple : des membres qui changent de métier partagent leurs questions et leurs pistes.", de: "Beispiel: Mitglieder im Berufswechsel teilen ihre Fragen und Ideen.", en: "Example: members changing careers share their questions and leads." },
+    msgs: [
+      { a: "Amina (démo)", t: { fr: "Après huit ans en logistique, je vise la gestion de projet. Quelqu’un est passé par là ?", de: "Nach acht Jahren in der Logistik möchte ich ins Projektmanagement. Hat das jemand schon gemacht?", en: "After eight years in logistics, I’m aiming for project management. Has anyone made that move?" } },
+      { a: "Joël (démo)", t: { fr: "Oui, j’ai changé de métier il y a deux ans. Parler à trois personnes du métier m’a plus aidé qu’une formation.", de: "Ja, ich habe vor zwei Jahren gewechselt. Gespräche mit drei Fachleuten haben mir mehr gebracht als eine Weiterbildung.", en: "Yes, I switched two years ago. Talking to three people in the field helped more than a course." } },
+      { a: "Awa (démo)", t: { fr: "Je peux te mettre en relation avec une cheffe de projet à Berlin.", de: "Ich kann dich mit einer Projektleiterin in Berlin in Kontakt bringen.", en: "I can introduce you to a project manager in Berlin." } },
+      { a: "Amina (démo)", t: { fr: "Merci, c’est exactement ce qu’il me fallait.", de: "Danke, genau das habe ich gebraucht.", en: "Thank you, that’s exactly what I needed." } }
+    ] });
+  var circPeek = "";
   var userCircles = [];  // circles créés par les membres
   var CIRC_COLORS = ["#2E6F8E","#3B4A7A","#A8522A","#8E3B8A","#2F5D56","#B8607A","#4A3A8C","#21184B"];
   function allCircles() { return CIRCLES.concat(userCircles); }
@@ -4157,10 +4189,14 @@
         act = '<div class="circ-row"><button class="circ-btn" data-act="join" data-id="' + c.id + '">' + escapeHtml(c.o ? T("Rejoindre", "Beitreten", "Join") : T("Demander à rejoindre", "Beitritt anfragen", "Request to join")) + '</button></div>';
       }
       return '<div class="circ-card" style="background:' + c.c + '"><h3>' + cTitle(c) + '</h3>' +
-        '<p>' + escapeHtml(cDesc(c)) + (c.by ? '<br><small>' + escapeHtml(T("Créé par ", "Erstellt von ", "Created by ") + c.by) + '</small>' : '') + '</p><span class="circ-meta">' + (c.o ? ic("🔓") : ic("🔒")) + escapeHtml(meta) + '</span>' + act + '</div>';
+        '<p>' + escapeHtml(cDesc(c)) + (c.by ? '<br><small>' + escapeHtml(T("Créé par ", "Erstellt von ", "Created by ") + c.by) + '</small>' : '') + '</p><span class="circ-meta">' + (c.o ? ic("🔓") : ic("🔒")) + escapeHtml(meta) + '</span>' + (c.msgs && !visitor ? act.replace(/<\/div>$/, '<button class="circ-btn' + (circPeek === c.id ? ' on' : '') + '" data-act="peek" data-id="' + c.id + '">' + escapeHtml(T("Lire un échange", "Austausch lesen", "Read a conversation")) + '</button></div>') : act) + (c.msgs && circPeek === c.id ? circPeekHtml(c) : '') + '</div>';
     }).join("");
     var note = document.getElementById("circNote");
     if (note) note.textContent = T("Prototype : les préférences de notification sont enregistrées, mais les notifications ne sont pas encore envoyées. Dans un circle sur validation, la personne qui l’a créé accepte les demandes (pas encore actif ici).", "Prototyp: Benachrichtigungseinstellungen werden gespeichert, Benachrichtigungen aber noch nicht versendet. In einem Circle mit Freigabe bestätigt die Person, die ihn erstellt hat, die Anfragen (hier noch nicht aktiv).", "Prototype: notification preferences are saved, but notifications are not sent yet. In an approval-only circle, the person who created it accepts requests (not active here yet).");
+  }
+  function circPeekHtml(c) {
+    return '<div class="circ-peek">' + c.msgs.map(function (m) { return '<div class="pk"><b>' + escapeHtml(m.a) + '</b>' + escapeHtml(m.t[currentLang] || m.t.fr) + '</div>'; }).join("") +
+      '<p class="pk-note">' + escapeHtml(T("Exemple de démonstration : messages fictifs.", "Demo-Beispiel: erfundene Nachrichten.", "Demo example: fictional messages.")) + '</p></div>';
   }
   function circSave(id, data) {
     // Hors ligne (site public) : mémoire seulement. Dans l'application : base de données partagée.
@@ -4178,6 +4214,7 @@
       var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
       var c = allCircles().filter(function (x) { return x.id === id; })[0]; if (!c) return;
       if ((OFFLINE && !selfId)) return;
+      if (act === "peek") { circPeek = circPeek === id ? "" : id; renderCircles(); return; }
       if (act === "join") circSave(id, { status: (c.o || (typeof isAdmin === "function" && isAdmin()) || (selfId && c.authorId === selfId)) ? "member" : "pending", notif: "digest" });
       if (act === "leave") circSave(id, null);
     });
@@ -4782,7 +4819,8 @@
       try {
         var iso0 = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
         evList.push({ id: "demo-tk1", title: "Afterwork NANE Berlin (demo)", date: iso0(25), time: "19:00", place: "Berlin", country: "Allemagne", city: "Berlin", cat: "networking", price: 12, qty: 40, refundDays: 7, plus: false, authorId: "demo-org", authorName: "NANE (demo)", badges: [], createdAt: Date.now() },
-          { id: "demo-tk2", get title() { return T("Atelier CV et entretien (démo)", "Lebenslauf- und Bewerbungsworkshop (Demo)", "CV and interview workshop (demo)"); }, date: iso0(4), time: "18:30", place: "Lausanne", country: "Suisse", city: "Lausanne", cat: "atelier", price: 20, qty: 25, refundDays: 7, plus: true, authorId: "demo-org", authorName: "NANE (demo)", badges: [], createdAt: Date.now() });
+          { id: "demo-tk2", get title() { return T("Atelier CV et entretien (démo)", "Lebenslauf- und Bewerbungsworkshop (Demo)", "CV and interview workshop (demo)"); }, date: iso0(4), time: "18:30", place: "Lausanne", country: "Suisse", city: "Lausanne", cat: "atelier", price: 20, qty: 25, refundDays: 7, plus: true, authorId: "demo-org", authorName: "NANE (demo)", badges: [], createdAt: Date.now() },
+          { id: "demo-ev3", get title() { return T("Rencontre reconversion : poursuivons la conversation (démo)", "Treffen Berufswechsel: das Gespräch fortsetzen (Demo)", "Career change meetup: keep the conversation going (demo)"); }, get description() { return T("Après l’échange dans le Circle Reconversion, on se retrouve pour en parler de vive voix. Sujet : changer de métier sans repartir de zéro.", "Nach dem Austausch im Circle Berufswechsel treffen wir uns persönlich. Thema: den Beruf wechseln, ohne bei null anzufangen.", "After the conversation in the Career change Circle, we meet in person. Topic: changing careers without starting from scratch."); }, date: iso0(12), time: "18:30", place: "Berlin", country: "Allemagne", city: "Berlin", cat: "networking", authorId: "demo-org", authorName: "NANE (demo)", badges: [], createdAt: Date.now() });
         renderEvents();
       } catch (e) { }
       try { renderFeed(); } catch (e) { }

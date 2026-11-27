@@ -2942,9 +2942,23 @@
   function deleteMyProfile() {
     if (!dbNs || !selfId) return;
     var db0 = document.getElementById("delProfile");
-    if (db0 && db0.getAttribute("data-arm") !== "1") { db0.setAttribute("data-arm", "1"); db0.textContent = t("deleteConfirm"); return; }
+    if (db0 && db0.getAttribute("data-arm") !== "1") { db0.setAttribute("data-arm", "1"); db0.textContent = LIVE ? T("Supprimer définitivement votre compte et vos données ?", "Konto und Daten endgültig löschen?", "Permanently delete your account and data?") : t("deleteConfirm"); return; }
     var msgEl = document.getElementById("saveMsg");
     if (msgEl) msgEl.textContent = T("Suppression en cours…", "Löschen läuft…", "Deleting…");
+    if (LIVE) { // mode reel : la fonction serveur efface le compte et tout ce qui lui est lie, puis on ferme la session
+      db0 && (db0.disabled = true);
+      sb.rpc("delete_my_account").then(function (r) {
+        if (r.error) throw r.error;
+        return sb.auth.signOut({ scope: "local" }).catch(function () { });
+      }).then(function () {
+        window.alert(T("Votre compte et vos données ont été supprimés.", "Ihr Konto und Ihre Daten wurden gelöscht.", "Your account and data have been deleted."));
+        location.href = location.pathname + "?live=1";
+      }).catch(function (err) {
+        db0 && (db0.disabled = false);
+        var m = document.getElementById("saveMsg"); if (m) m.textContent = t("errorPrefix") + ((err && err.message) || "");
+      });
+      return;
+    }
     // delete every document of a query
     function delWhere(coll, field, op, val) {
       return dbNs.collection(coll).where(field, op, val).get().then(function (snap) {
@@ -4085,7 +4099,7 @@
           '<input type="text" id="pPortfolio" value="' + escapeHtml(src ? src.portfolio : "") + '" placeholder="https://"></div>' +
         '<div class="field full"><label>' + escapeHtml(t("fieldContact")) + '</label>' +
           '<input type="text" id="pContact" value="' + escapeHtml(src ? src.contact : "") + '"></div>' +
-        (existing ? '<div class="field full danger-zone"><p>' + escapeHtml(t("deleteBody")) + '</p><button type="button" class="btn btn-danger btn-small" id="delProfile">' + escapeHtml(t("deleteTitle")) + '</button></div>' : '') +
+        (existing ? '<div class="field full danger-zone"><p>' + escapeHtml(LIVE ? T("Cette action efface définitivement votre compte, votre profil et vos données. Elle ne peut pas être annulée.", "Dies löscht Ihr Konto, Ihr Profil und Ihre Daten endgültig. Das kann nicht rückgängig gemacht werden.", "This permanently deletes your account, profile and data. It cannot be undone.") : t("deleteBody")) + '</p><button type="button" class="btn btn-danger btn-small" id="delProfile">' + escapeHtml(t("deleteTitle")) + '</button></div>' : '') +
         '<div class="form-actions">' +
           '<button type="submit" class="btn btn-primary">' + escapeHtml(t("saveBtn")) + '</button>' +
           '<span class="save-msg" id="saveMsg"></span>' +

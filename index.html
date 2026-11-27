@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
+<style>html.nane-booting body { visibility: hidden; animation: nane-show 0s linear 6s forwards; } @keyframes nane-show { to { visibility: visible; } }</style>
+<script>try { if (/[?&]live=1(&|$)/.test(location.search) || (localStorage.getItem("nane_live") === "1" && !/[?&]live=0(&|$)/.test(location.search))) document.documentElement.classList.add("nane-booting"); } catch (e) { }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NANE — Le réseau professionnel des talents afrodescendants francophones et germanophones</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5099,7 +5101,7 @@
         '<div class="messages-empty">' + escapeHtml(t("connectToCreate")) + '</div>';
     }
     if (LIVE && selfId) { // connecte en mode live : on entre dans l'application
-      dbNs.collection("profiles").doc(selfId).get().then(function (sn) {
+      await dbNs.collection("profiles").doc(selfId).get().then(function (sn) {
         var dd = sn.exists ? sn.data() : null;
         document.body.classList.remove("public");
         if (sbRoles.indexOf("employer") > -1 && sbRoles.indexOf("member") < 0) showView("employer");
@@ -5109,7 +5111,8 @@
     }
   }
 
-  init();
+  function naneReveal() { document.documentElement.classList.remove("nane-booting"); } // affiche la page une fois le demarrage termine
+  init().then(naneReveal, naneReveal);
 })();
 </script>
 </body>

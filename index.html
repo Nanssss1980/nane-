@@ -2164,9 +2164,15 @@
         if (!v("empName") || !v("empCity") || !v("empContact") || v("empMail").indexOf("@") < 1 || !/^https?:\/\/\S+\.\S+/i.test(v("empLink")) || !document.getElementById("empOk").checked) {
           msg.textContent = T("Entreprise, ville, lien de charte (https://…), contact, e-mail valide et acceptation des CGU requis.", "Firma, Stadt, Charta-Link (https://…), Kontakt, gültige E-Mail und Zustimmung zu den Nutzungsbedingungen erforderlich.", "Company, city, charter link (https://…), contact, valid email and acceptance of the terms are required."); return;
         }
+        if (LIVE && sb) {
+          es.disabled = true;
+          liveEmployerSignUp({ mail: v("empMail"), name: v("empName"), country: v("empCountry"), city: v("empCity"), link: v("empLink"), contact: v("empContact") }).then(function (err) { es.disabled = false; if (err) { msg.textContent = err; return; } empDone = true; renderSignup(); });
+          return;
+        }
         empDone = true; renderSignup();
       });
     } else el.innerHTML = h;
+    if (LIVE) { el.querySelectorAll(".mock-banner").forEach(function (b) { b.remove(); }); if (signupStep === 2) { var mb = document.getElementById("suNext"); if (mb) mb.remove(); } }
     var nx = document.getElementById("suNext");
     if (nx) nx.addEventListener("click", function () {
       if (signupStep === 1) {
@@ -2181,6 +2187,7 @@
           return;
         }
       }
+      if (LIVE && sb && signupStep === 1) { liveSignUp(pw); return; }
       signupStep++; renderSignup();
     });
     var eye = document.getElementById("suEye");
@@ -2208,6 +2215,7 @@
   function goPublic() { document.body.classList.add("public"); showView("about"); }
   function renderLogin() {
     var el = document.getElementById("loginArea"); if (!el) return;
+    if (LIVE && sb) { renderLoginLive(el); return; }
     var img = document.querySelector("#whoBox img"), nm = meName || "";
     el.innerHTML =
       '<div class="mock-banner">' + escapeHtml(T("Maquette : ici, la connexion utilise votre compte Claude. Dans la vraie version : e-mail, ou Google.", "Mockup: hier läuft die Anmeldung über Ihr Claude-Konto. In der echten Version: E-Mail oder Google.", "Mockup: here sign-in uses your Claude account. In the real version: email, or Google.")) + '</div>' +
@@ -2222,7 +2230,7 @@
     document.getElementById("loginJoin").addEventListener("click", function (e) { e.preventDefault(); showView("signup"); });
     var lje = document.getElementById("loginEmp"); if (lje) lje.addEventListener("click", function (e) { e.preventDefault(); showView("employer"); });
   }
-  document.getElementById("menuLogout").addEventListener("click", goPublic);
+  document.getElementById("menuLogout").addEventListener("click", function () { if (LIVE && sb) { sb.auth.signOut().then(function () { location.href = liveRedirect(); }); } else goPublic(); });
 
   // ---------- network (connections) ----------
   var myConns = [];
@@ -4809,13 +4817,146 @@
     try { qe.get().then(applyEv).catch(function () {}); qp.get().then(applyPt).catch(function () {}); } catch (e) { }
   }
 
+  // ---------- MODE LIVE : connexion reelle via Supabase (actif seulement avec ?live=1) ----------
+  var SB_URL = "https://jywsshzoyduafbwdituc.supabase.co"; // adresse du projet (publique)
+  var SB_KEY = "sb_publishable_O8EGHJyyWNiectVbJ4oWXQ_oR6T5Kpz"; // cle publique, faite pour etre visible dans le site
+  var LIVE = /[?&]live=1(&|$)/.test(location.search); // vrai seulement si l'adresse contient ?live=1
+  var sb = null, sbUserId = null, sbRoles = []; // client, identifiant du compte, roles
+  function liveRedirect() { return location.origin + location.pathname + "?live=1"; } // retour apres le lien e-mail
+  function liveNA() { return T("Cette fonction arrive bientôt dans la version de test.", "Diese Funktion folgt bald in der Testversion.", "This feature is coming soon in the test version."); }
+  function liveLoadScript(src) { // charge un script externe
+    return new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  }
+  function liveAvatar(name) { // pastille avec les initiales (image SVG integree)
+    var ini = (name || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("") || "?";
+    return "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#21184B"/><text x="32" y="40" font-family="Arial" font-size="24" font-weight="700" text-anchor="middle" fill="#C6A15B">' + ini.replace(/[<>&]/g, "") + '</text></svg>');
+  }
+  function liveRowToDoc(r) { // ligne de la base -> profil au format du site
+    var d = Object.assign({}, r.data || {});
+    d.name = d.name || ((r.first_name || "") + " " + (r.last_name || "")).trim();
+    d.createdAt = Date.parse(r.created_at) || Date.now();
+    return d;
+  }
+  function liveDocToRow(d) { // profil du site -> colonnes de la base
+    var parts = (d.name || "").trim().split(/\s+/), first = parts.shift() || "";
+    var row = { first_name: first.slice(0, 60), last_name: parts.join(" ").slice(0, 60) || null, headline: (d.title || "").slice(0, 120) || null,
+      location: (d.city || "").slice(0, 80) || null, country: (d.country || "").slice(0, 60) || null, languages: d.languages || [],
+      offer: (d.offering || "").slice(0, 500) || null, seek: (d.lookingFor || "").slice(0, 500) || null, data: d };
+    return row;
+  }
+  function liveFetch(name) { // lecture d'une collection : seuls les profils existent pour l'instant
+    if (name !== "profiles") return Promise.resolve({ docs: [], empty: true, size: 0 });
+    return sb.from("profiles").select("id,first_name,last_name,data,created_at").order("created_at", { ascending: false }).limit(300).then(function (res) {
+      if (res.error) throw new Error(res.error.message);
+      var docs = (res.data || []).map(function (r) { return { id: r.id, exists: true, data: function () { return liveRowToDoc(r); } }; });
+      return { docs: docs, empty: !docs.length, size: docs.length };
+    });
+  }
+  function liveDoc(name, id) { // un document : lecture, ecriture, suppression
+    return {
+      get: function () {
+        if (name !== "profiles") return Promise.resolve({ exists: false, id: id, data: function () { return null; } });
+        return sb.from("profiles").select("id,first_name,last_name,data,created_at").eq("id", id).maybeSingle().then(function (res) {
+          if (res.error) throw new Error(res.error.message);
+          var r = res.data; return { exists: !!r, id: id, data: function () { return r ? liveRowToDoc(r) : null; } };
+        });
+      },
+      set: function (data) {
+        if (name !== "profiles") return Promise.reject(new Error(liveNA()));
+        var row = liveDocToRow(data);
+        return sb.from("profiles").update(row).eq("id", id).select("id").then(function (res) {
+          if (res.error) throw new Error(res.error.message);
+          if (res.data && res.data.length) return;
+          return sb.from("profiles").insert(Object.assign({ id: id }, row)).then(function (r2) { if (r2.error) throw new Error(r2.error.message); });
+        });
+      },
+      update: function () { return Promise.reject(new Error(liveNA())); },
+      delete: function () {
+        if (name !== "profiles") return Promise.resolve();
+        return sb.from("profiles").delete().eq("id", id).then(function (res) { if (res.error) throw new Error(res.error.message); });
+      }
+    };
+  }
+  function liveQuery(name) { // requete de type collection (where, orderBy, limit sont ignores hors profils)
+    var q = {
+      where: function () { return q; }, orderBy: function () { return q; }, limit: function () { return q; },
+      get: function () { return liveFetch(name); },
+      onSnapshot: function (cb, errCb) { liveFetch(name).then(cb).catch(function (e) { if (errCb) errCb(e); }); return function () { }; },
+      doc: function (id) { return liveDoc(name, id); },
+      add: function () { return Promise.reject(new Error(liveNA())); }
+    };
+    return q;
+  }
+  async function liveBoot() { // demarrage : client, session, roles, puis branchement du site
+    await liveLoadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.js");
+    sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true } });
+    sb.auth.onAuthStateChange(function (ev) { // lien "mot de passe oublie" : on demande le nouveau mot de passe
+      if (ev === "PASSWORD_RECOVERY") setTimeout(function () {
+        var np = window.prompt(T("Choisissez un nouveau mot de passe (8 caractères minimum) :", "Wählen Sie ein neues Passwort (mindestens 8 Zeichen):", "Choose a new password (8 characters minimum):"));
+        if (np && np.length >= 8) sb.auth.updateUser({ password: np }).then(function (r) { window.alert(r.error ? r.error.message : T("Mot de passe modifié.", "Passwort geändert.", "Password updated.")); });
+      }, 300);
+    });
+    var s = await sb.auth.getSession();
+    if (/[?&]code=/.test(location.search)) history.replaceState(null, "", liveRedirect()); // nettoie l'adresse
+    var sess = s && s.data && s.data.session;
+    if (!sess) return; // pas connecte : le site reste en mode visiteur
+    sbUserId = sess.user.id;
+    var rr = await sb.from("user_roles").select("role").eq("user_id", sbUserId);
+    sbRoles = ((rr && rr.data) || []).map(function (x) { return x.role; });
+    var pr = await sb.from("profiles").select("first_name,last_name,blocked").eq("id", sbUserId).maybeSingle();
+    var prow = pr && pr.data;
+    if (prow && prow.blocked) { await sb.auth.signOut(); sbUserId = null; window.alert(T("Ce compte est suspendu. Contactez contact@nanenetworking.com.", "Dieses Konto ist gesperrt. Kontakt: contact@nanenetworking.com.", "This account is suspended. Contact contact@nanenetworking.com.")); return; }
+    var nm = prow ? ((prow.first_name || "") + " " + (prow.last_name || "")).trim() : (sess.user.email || "").split("@")[0];
+    var userAdapter = { id: async function () { return sbUserId; }, me: async function () { return { name: nm, avatarUrl: liveAvatar(nm) }; }, can: async function () { return true; } };
+    var dbAdapter = { collection: function (n) { return liveQuery(n); } };
+    window.claude = { use: async function (n) { return n === "user" ? userAdapter : n === "db" ? dbAdapter : null; } };
+  }
+  async function liveSignUp(pw) { // inscription membre : cree le compte et envoie l'e-mail de confirmation
+    var m = document.getElementById("suMsg"), b = document.getElementById("suNext"); if (b) b.disabled = true;
+    var d = signupData;
+    var res = await sb.auth.signUp({ email: d.email, password: pw, options: { emailRedirectTo: liveRedirect(), data: {
+      account_type: "member", how: d.how, link: d.link, years: d.years, job: d.job, code: d.code,
+      profile: { name: (d.first + " " + d.last).trim(), title: d.role, city: d.loc, languages: String(d.langs || "").split(",").filter(Boolean), roles: String(d.roles || "").split(",").filter(Boolean), lookingFor: d.seek, offering: d.offer } } } });
+    if (b) b.disabled = false;
+    if (res.error) { if (m) m.textContent = res.error.message; return; }
+    if (res.data && res.data.user && res.data.user.identities && res.data.user.identities.length === 0) { if (m) m.textContent = T("Cette adresse a déjà un compte. Connectez-vous.", "Für diese Adresse gibt es bereits ein Konto. Bitte melden Sie sich an.", "This address already has an account. Please log in."); return; }
+    signupStep = 2; renderSignup();
+  }
+  async function liveEmployerSignUp(v) { // demande employeur : lien magique par e-mail, sans mot de passe
+    var res = await sb.auth.signInWithOtp({ email: v.mail, options: { emailRedirectTo: liveRedirect(), shouldCreateUser: true, data: { account_type: "employer", company: v.name, country: v.country, charter_url: v.link, contact: v.contact, city: v.city } } });
+    return res.error ? res.error.message : "";
+  }
+  function renderLoginLive(el) { // formulaire de connexion reel
+    el.innerHTML = '<h2>' + escapeHtml(T("Connexion", "Anmeldung", "Log in")) + '</h2>' +
+      '<div class="su-field"><label>' + escapeHtml(T("E-mail", "E-Mail", "Email")) + '</label><input type="email" id="lgMail" autocomplete="email"></div>' +
+      '<div class="su-field"><label>' + escapeHtml(T("Mot de passe", "Passwort", "Password")) + '</label><input type="password" id="lgPw" autocomplete="current-password"></div>' +
+      '<button class="btn btn-primary" id="lgGo" style="width:100%">' + escapeHtml(T("Se connecter", "Anmelden", "Log in")) + '</button>' +
+      '<div class="save-msg" id="lgMsg" style="color:var(--wine);margin-top:8px"></div>' +
+      '<p style="text-align:center;margin:14px 0 0;font-size:14px"><a href="#" id="lgForgot" style="color:var(--ink);font-weight:600">' + escapeHtml(T("Mot de passe oublié ?", "Passwort vergessen?", "Forgot your password?")) + '</a></p>' +
+      '<p style="text-align:center;margin:10px 0 0;font-size:14px">' + escapeHtml(T("Nouveau ici ? ", "Neu hier? ", "New here? ")) + '<a href="#" id="loginJoin" style="color:var(--ink);font-weight:600">' + escapeHtml(T("S'inscrire", "Registrieren", "Sign up")) + '</a></p>';
+    var msg = document.getElementById("lgMsg");
+    document.getElementById("lgGo").addEventListener("click", async function () {
+      var r = await sb.auth.signInWithPassword({ email: document.getElementById("lgMail").value.trim(), password: document.getElementById("lgPw").value });
+      if (r.error) { msg.textContent = T("E-mail ou mot de passe incorrect, ou e-mail pas encore confirmé.", "E-Mail oder Passwort falsch, oder E-Mail noch nicht bestätigt.", "Wrong email or password, or email not confirmed yet."); return; }
+      location.href = liveRedirect(); // recharge le site avec la session ouverte
+    });
+    document.getElementById("lgForgot").addEventListener("click", async function (e) {
+      e.preventDefault(); var mail = document.getElementById("lgMail").value.trim();
+      if (mail.indexOf("@") < 1) { msg.textContent = T("Saisissez d'abord votre e-mail.", "Geben Sie zuerst Ihre E-Mail ein.", "Enter your email first."); return; }
+      await sb.auth.resetPasswordForEmail(mail, { redirectTo: liveRedirect() });
+      msg.style.color = "var(--ink)"; msg.textContent = T("Si un compte existe, un lien vient d'être envoyé.", "Falls ein Konto existiert, wurde ein Link gesendet.", "If an account exists, a link was just sent.");
+    });
+    document.getElementById("loginJoin").addEventListener("click", function (e) { e.preventDefault(); showView("signup"); });
+  }
+
   // ---------- boot ----------
   var OFFLINE = false;
   async function init() {
+    if (LIVE) { try { await liveBoot(); } catch (e) { console.warn("live", e); } }
     var hasClaudeNs = typeof window.claude !== "undefined" && typeof window.claude.use === "function";
     if (!hasClaudeNs) {
       OFFLINE = true;
-      var dbar = document.getElementById("demoBar"); if (dbar) dbar.hidden = false;
+      var dbar = document.getElementById("demoBar"); if (dbar) dbar.hidden = !!LIVE;
       try {
         var iso0 = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
         evList.push({ id: "demo-tk1", title: "Afterwork NANE Berlin (demo)", date: iso0(25), time: "19:00", place: "Berlin", country: "Allemagne", city: "Berlin", cat: "networking", price: 12, qty: 40, refundDays: 7, plus: false, authorId: "demo-org", authorName: "NANE (demo)", badges: [], createdAt: Date.now() },
@@ -4945,6 +5086,15 @@
     } else {
       document.getElementById("threadList").innerHTML =
         '<div class="messages-empty">' + escapeHtml(t("connectToCreate")) + '</div>';
+    }
+    if (LIVE && selfId) { // connecte en mode live : on entre dans l'application
+      dbNs.collection("profiles").doc(selfId).get().then(function (sn) {
+        var dd = sn.exists ? sn.data() : null;
+        document.body.classList.remove("public");
+        if (sbRoles.indexOf("employer") > -1 && sbRoles.indexOf("member") < 0) showView("employer");
+        else if (!dd || !dd.bio) startProfile(true);
+        else showView("feed");
+      }).catch(function () { document.body.classList.remove("public"); showView("feed"); });
     }
   }
 

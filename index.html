@@ -4921,6 +4921,67 @@
       offer: (d.offering || "").slice(0, 500) || null, seek: (d.lookingFor || "").slice(0, 500) || null, data: (function () { var c = Object.assign({}, d); delete c.blocked; delete c.createdAt; return c; })() };
     return row;
   }
+
+  // ---------- contenus partages (table docs) : publications, messages, Circles, evenements... ----------
+  var liveWatchers = [], liveTickTimer = null;
+  function liveTick() { // relance toutes les lectures en cours (apres une ecriture, un evenement temps reel ou toutes les 20 s)
+    clearTimeout(liveTickTimer);
+    liveTickTimer = setTimeout(function () { liveWatchers.slice().forEach(function (w) { w.run(); }); }, 150);
+  }
+  function liveStartSync() { // mise a jour en direct + filet de securite
+    try { sb.channel("docs-live").on("postgres_changes", { event: "*", schema: "public", table: "docs" }, liveTick).subscribe(); } catch (e) { }
+    setInterval(function () { if (!document.hidden) liveTick(); }, 20000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) liveTick(); });
+  }
+  function liveNewId() { var a = "abcdefghijklmnopqrstuvwxyz0123456789", s = ""; for (var i = 0; i < 20; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; }
+  function liveSnap(rows) { // lignes de la base -> instantane au format du site
+    var docs = (rows || []).map(function (r) { return { id: r.id, exists: true, data: function () { return Object.assign({}, r.data); } }; });
+    return { docs: docs, empty: !docs.length, size: docs.length };
+  }
+  function liveDocsQuery(name) { // requete sur la table docs : where (==, array-contains), orderBy, limit
+    var filters = [], order = null, lim = 1000;
+    var q = {
+      where: function (f, op, v) { filters.push([f, op, v]); return q; },
+      orderBy: function (f, dir) { order = [f, dir]; return q; },
+      limit: function (n) { lim = Math.min(n || 1000, 1000); return q; },
+      get: function () {
+        var r = sb.from("docs").select("id,data").eq("coll", name);
+        filters.forEach(function (f) {
+          if (f[1] === "array-contains") { var o = {}; o[f[0]] = [f[2]]; r = r.contains("data", o); }
+          else r = r.filter("data->>" + f[0], "eq", String(f[2]));
+        });
+        if (order) r = r.order({ createdAt: "created_ts", lastMessageAt: "last_ts" }[order[0]] || "created_ts", { ascending: order[1] !== "desc", nullsFirst: false });
+        return r.limit(lim).then(function (res) { if (res.error) throw new Error(res.error.message); return liveSnap(res.data); });
+      },
+      onSnapshot: function (cb, errCb) {
+        var w = { run: function () { q.get().then(cb).catch(function (e) { if (errCb) errCb(e); }); } };
+        liveWatchers.push(w); w.run();
+        return function () { liveWatchers = liveWatchers.filter(function (x) { return x !== w; }); };
+      },
+      doc: function (id) { return liveDocsDoc(name, id); },
+      add: function (d) {
+        var id = liveNewId();
+        return sb.from("docs").insert({ coll: name, id: id, data: d }).then(function (res) { if (res.error) throw new Error(res.error.message); liveTick(); return { id: id }; });
+      }
+    };
+    return q;
+  }
+  function liveDocsDoc(name, id) { // un document de la table docs
+    id = id || liveNewId();
+    function fail(res) { if (res.error) throw new Error(res.error.message); }
+    return {
+      id: id,
+      get: function () { return sb.from("docs").select("data").eq("coll", name).eq("id", id).maybeSingle().then(function (res) { fail(res); var r = res.data; return { exists: !!r, id: id, data: function () { return r ? Object.assign({}, r.data) : null; } }; }); },
+      set: function (data) { return sb.from("docs").upsert({ coll: name, id: id, data: data }, { onConflict: "coll,id" }).then(function (res) { fail(res); liveTick(); }); },
+      update: function (patch) {
+        return sb.from("docs").select("data").eq("coll", name).eq("id", id).maybeSingle().then(function (res) {
+          fail(res); if (!res.data) throw new Error("Not found");
+          return sb.from("docs").update({ data: Object.assign({}, res.data.data, patch) }).eq("coll", name).eq("id", id).select("id");
+        }).then(function (res) { fail(res); if (!res.data || !res.data.length) throw new Error("Refused"); liveTick(); });
+      },
+      delete: function () { return sb.from("docs").delete().eq("coll", name).eq("id", id).then(function (res) { fail(res); liveTick(); }); }
+    };
+  }
   function liveFetch(name) { // lecture d'une collection : seuls les profils existent pour l'instant
     if (name === "reports") { // signalements : lisibles seulement par un admin (verrou serveur)
       return sb.from("reports").select("id,target_type,target_id,reason,status,created_at,reporter_id").order("created_at", { ascending: false }).limit(2000).then(function (res) {
@@ -4937,6 +4998,7 @@
     });
   }
   function liveDoc(name, id) { // un document : lecture, ecriture, suppression
+    if (name !== "profiles") return liveDocsDoc(name, id);
     return {
       get: function () {
         if (name !== "profiles") return Promise.resolve({ exists: false, id: id, data: function () { return null; } });
@@ -4961,11 +5023,12 @@
       }
     };
   }
-  function liveQuery(name) { // requete de type collection (where, orderBy, limit sont ignores hors profils)
+  function liveQuery(name) { // requete de type collection (profils et signalements : cas particuliers ; le reste : table docs)
+    if (name !== "profiles" && name !== "reports") return liveDocsQuery(name);
     var q = {
       where: function () { return q; }, orderBy: function () { return q; }, limit: function () { return q; },
       get: function () { return liveFetch(name); },
-      onSnapshot: function (cb, errCb) { liveFetch(name).then(cb).catch(function (e) { if (errCb) errCb(e); }); return function () { }; },
+      onSnapshot: function (cb, errCb) { var w = { run: function () { liveFetch(name).then(cb).catch(function (e) { if (errCb) errCb(e); }); } }; liveWatchers.push(w); w.run(); return function () { liveWatchers = liveWatchers.filter(function (x) { return x !== w; }); }; },
       doc: function (id) { return liveDoc(name, id); },
       add: function (d) {
         if (name !== "reports") return Promise.reject(new Error(liveNA()));
@@ -4998,8 +5061,9 @@
     if (prow && prow.blocked) { await sb.auth.signOut(); sbUserId = null; window.alert(T("Ce compte est suspendu. Contactez contact@nanenetworking.com.", "Dieses Konto ist gesperrt. Kontakt: contact@nanenetworking.com.", "This account is suspended. Contact contact@nanenetworking.com.")); return; }
     var nm = prow ? ((prow.first_name || "") + " " + (prow.last_name || "")).trim() : (sess.user.email || "").split("@")[0];
     var userAdapter = { id: async function () { return sbUserId; }, me: async function () { return { name: nm, avatarUrl: liveAvatar(nm) }; }, can: async function () { return true; } };
-    var dbAdapter = { collection: function (n) { return liveQuery(n); } };
+    var dbAdapter = { collection: function (n) { return liveQuery(n); }, doc: function (path) { var i = path.lastIndexOf("/"); return liveDoc(path.slice(0, i), path.slice(i + 1)); } };
     window.claude = { use: async function (n) { return n === "user" ? userAdapter : n === "db" ? dbAdapter : null; } };
+    liveStartSync();
   }
   async function liveSignUp(pw) { // inscription membre : cree le compte et envoie l'e-mail de confirmation
     var m = document.getElementById("suMsg"), b = document.getElementById("suNext"); if (b) b.disabled = true;

@@ -145,27 +145,27 @@
   .st-card h2 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 0 0 4px; color: var(--ink); }
   .st-card .sub { font-size: 13px; color: var(--text-on-paper-dim); margin: 0 0 14px; }
   .um-btn[hidden], .icon-btn[hidden] { display: none; }
-  .ad-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .ad-tile { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
-  .ad-tile b { font-family: var(--serif); font-weight: 500; font-size: 34px; color: var(--ink); line-height: 1.1; }
-  .ad-tile span { font-size: 13px; color: var(--ink); font-weight: 600; }
-  .ad-tile i { font-style: normal; font-size: 12px; color: var(--text-on-paper-dim); }
-  .ad-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-  .ad-days { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding-top: 8px; }
-  .ad-day { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
-  .ad-day .col { width: 100%; max-width: 28px; background: var(--brass); border-radius: 4px 4px 0 0; min-height: 2px; }
-  .ad-day .col.zero { background: var(--line); }
-  .ad-day em { font-style: normal; font-size: 11px; color: var(--ink); margin-bottom: 3px; font-weight: 600; }
-  .ad-day small { font-size: 10px; color: var(--text-on-paper-dim); margin-top: 6px; white-space: nowrap; }
-  .ad-bar { display: grid; grid-template-columns: minmax(90px, 1.1fr) 2fr auto; gap: 10px; align-items: center; font-size: 13px; margin: 8px 0; }
-  .ad-bar .track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
-  .ad-bar .track span { display: block; height: 100%; background: var(--ink); border-radius: 99px; }
-  .ad-bar b { color: var(--ink); font-variant-numeric: tabular-nums; }
-  .ad-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
-  .ad-row:first-of-type { border-top: 0; }
-  .ad-row .ad-when { margin-left: auto; font-size: 12px; color: var(--text-on-paper-dim); white-space: nowrap; }
-  .ad-foot { font-size: 12px; color: var(--text-on-paper-dim); margin: 0; }
-  @media (max-width: 560px) { .ad-day small { font-size: 9px; } .ad-bar { grid-template-columns: 1fr auto; } .ad-bar .track { grid-column: 1 / -1; order: 3; } }
+  .adm-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .adm-tile { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
+  .adm-tile b { font-family: var(--serif); font-weight: 500; font-size: 34px; color: var(--ink); line-height: 1.1; }
+  .adm-tile span { font-size: 13px; color: var(--ink); font-weight: 600; }
+  .adm-tile i { font-style: normal; font-size: 12px; color: var(--text-on-paper-dim); }
+  .adm-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .adm-days { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding-top: 8px; }
+  .adm-day { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .adm-day .col { width: 100%; max-width: 28px; background: var(--brass); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .adm-day .col.zero { background: var(--line); }
+  .adm-day em { font-style: normal; font-size: 11px; color: var(--ink); margin-bottom: 3px; font-weight: 600; }
+  .adm-day small { font-size: 10px; color: var(--text-on-paper-dim); margin-top: 6px; white-space: nowrap; }
+  .adm-bar { display: grid; grid-template-columns: minmax(90px, 1.1fr) 2fr auto; gap: 10px; align-items: center; font-size: 13px; margin: 8px 0; }
+  .adm-bar .track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .adm-bar .track span { display: block; height: 100%; background: var(--ink); border-radius: 99px; }
+  .adm-bar b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .adm-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .adm-row:first-of-type { border-top: 0; }
+  .adm-row .adm-when { margin-left: auto; font-size: 12px; color: var(--text-on-paper-dim); white-space: nowrap; }
+  .adm-foot { font-size: 12px; color: var(--text-on-paper-dim); margin: 0; }
+  @media (max-width: 560px) { .adm-day small { font-size: 9px; } .adm-bar { grid-template-columns: 1fr auto; } .adm-bar .track { grid-column: 1 / -1; order: 3; } }
   .st-id { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .st-id .pc-avatar { width: 64px; height: 64px; font-size: 22px; }
   .st-id .st-who { flex: 1; min-width: 180px; }
@@ -3402,8 +3402,8 @@
     var conns = adminExtra.conns === null ? null : adminExtra.conns.filter(function (c) { return c.status === "accepted"; }).length;
     var convos = adminExtra.convos === null ? null : adminExtra.convos.length;
     var reps = adminExtra.reports === null ? null : adminExtra.reports.filter(function (r) { return !r.status || r.status === "new"; }).length;
-    function tile(v, label, sub) { return '<div class="ad-tile"><b>' + escapeHtml(String(v)) + '</b><span>' + escapeHtml(label) + '</span><i>' + escapeHtml(sub || "") + '</i></div>'; }
-    var h = '<div class="ad-tiles">' +
+    function tile(v, label, sub) { return '<div class="adm-tile"><b>' + escapeHtml(String(v)) + '</b><span>' + escapeHtml(label) + '</span><i>' + escapeHtml(sub || "") + '</i></div>'; }
+    var h = '<div class="adm-tiles">' +
       tile(profs.length, T("Inscrits", "Registrierte", "Members"), T("+" + new7 + " sur 7 jours · +" + new30 + " sur 30 jours", "+" + new7 + " in 7 Tagen · +" + new30 + " in 30 Tagen", "+" + new7 + " in 7 days · +" + new30 + " in 30 days")) +
       tile(act7, T("Actifs (7 jours)", "Aktiv (7 Tage)", "Active (7 days)"), pctAct + " % " + T("des inscrits", "der Registrierten", "of members")) +
       tile(pctCmp + " %", T("Profils complets", "Vollständige Profile", "Complete profiles"), complete + " / " + profs.length + " " + T("(photo, titre, bio, secteur)", "(Foto, Titel, Bio, Branche)", "(photo, title, bio, sector)")) +
@@ -3423,16 +3423,16 @@
     });
     var mx = Math.max.apply(null, days.map(function (x) { return x.n; }).concat([1]));
     h += '<div class="st-card"><h2>' + escapeHtml(T("Inscriptions par jour", "Registrierungen pro Tag", "Sign-ups per day")) + '</h2>' +
-      '<p class="sub">' + escapeHtml(T("14 derniers jours", "Letzte 14 Tage", "Last 14 days")) + '</p><div class="ad-days">' +
+      '<p class="sub">' + escapeHtml(T("14 derniers jours", "Letzte 14 Tage", "Last 14 days")) + '</p><div class="adm-days">' +
       days.map(function (x) {
-        return '<div class="ad-day">' + (x.n ? '<em>' + x.n + '</em>' : '') + '<div class="col' + (x.n ? '' : ' zero') + '" style="height:' + (x.n ? Math.max(8, Math.round(x.n * 100 / mx)) : 2) + '%"></div><small>' + escapeHtml(x.label) + '</small></div>';
+        return '<div class="adm-day">' + (x.n ? '<em>' + x.n + '</em>' : '') + '<div class="col' + (x.n ? '' : ' zero') + '" style="height:' + (x.n ? Math.max(8, Math.round(x.n * 100 / mx)) : 2) + '%"></div><small>' + escapeHtml(x.label) + '</small></div>';
       }).join("") + '</div></div>';
 
     // répartitions
     function breakdown(title, map, labelFn) {
       var arr = Object.keys(map).map(function (k) { return [k, map[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
       var body = arr.length ? arr.slice(0, 8).map(function (r) {
-        return '<div class="ad-bar"><span>' + escapeHtml(labelFn(r[0])) + '</span><div class="track"><span style="width:' + Math.round(r[1] * 100 / profs.length) + '%"></span></div><b>' + r[1] + '</b></div>';
+        return '<div class="adm-bar"><span>' + escapeHtml(labelFn(r[0])) + '</span><div class="track"><span style="width:' + Math.round(r[1] * 100 / profs.length) + '%"></span></div><b>' + r[1] + '</b></div>';
       }).join("") : '<p class="sub">' + escapeHtml(T("Pas encore de données.", "Noch keine Daten.", "No data yet.")) + '</p>';
       return '<div class="st-card"><h2>' + escapeHtml(title) + '</h2>' + body + '</div>';
     }
@@ -3442,7 +3442,7 @@
       (p.languages || []).forEach(function (l) { byL[l] = (byL[l] || 0) + 1; });
     });
     var LN = { fr: "Français", de: "Deutsch", en: "English" };
-    h += '<div class="ad-cols">' +
+    h += '<div class="adm-cols">' +
       breakdown(T("Pays", "Land", "Country"), byC, function (k) { return k === "—" ? k : countryLabel(k); }) +
       breakdown(T("Secteurs", "Branchen", "Sectors"), byS, function (k) { return k === "—" ? k : sectorLabel(k); }) +
       breakdown(T("Langues parlées", "Gesprochene Sprachen", "Spoken languages"), byL, function (k) { return LN[k] || k; }) + '</div>';
@@ -3451,11 +3451,11 @@
     var last = profs.slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }).slice(0, 6);
     h += '<div class="st-card"><h2>' + escapeHtml(T("Dernières inscriptions", "Neueste Registrierungen", "Latest sign-ups")) + '</h2>' +
       (last.length ? last.map(function (p) {
-        return '<div class="ad-row">' + avatarHtml("pc-avatar", p.name, p.photo) + '<div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(p.name || "") + '</div><div class="rc-sub">' +
-          escapeHtml([p.title, cityLabel(p.city)].filter(Boolean).join(" · ")) + '</div></div><span class="ad-when">' + escapeHtml(p.createdAt ? new Date(p.createdAt).toLocaleDateString(loc, { day: "2-digit", month: "short", year: "numeric" }) : "") + '</span></div>';
+        return '<div class="adm-row">' + avatarHtml("pc-avatar", p.name, p.photo) + '<div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(p.name || "") + '</div><div class="rc-sub">' +
+          escapeHtml([p.title, cityLabel(p.city)].filter(Boolean).join(" · ")) + '</div></div><span class="adm-when">' + escapeHtml(p.createdAt ? new Date(p.createdAt).toLocaleDateString(loc, { day: "2-digit", month: "short", year: "numeric" }) : "") + '</span></div>';
       }).join("") : '<p class="sub">' + escapeHtml(T("Aucune inscription.", "Keine Registrierungen.", "No sign-ups.")) + '</p>') + '</div>';
 
-    h += '<p class="ad-foot">' + escapeHtml(T("Données de test du prototype. Les comptes sans profil créé ne sont pas comptés. Les chiffres sont exacts jusqu'à 300 profils et 100 publications ; au-delà, le site officiel utilisera une vraie base avec statistiques.", "Testdaten des Prototyps. Konten ohne erstelltes Profil werden nicht gezählt. Die Zahlen sind bis 300 Profile und 100 Beiträge exakt; danach übernimmt die echte Plattform mit Statistiken.", "Prototype test data. Accounts without a created profile are not counted. Figures are exact up to 300 profiles and 100 posts; beyond that the live site will use a real database with analytics.")) + '</p>';
+    h += '<p class="adm-foot">' + escapeHtml(T("Données de test du prototype. Les comptes sans profil créé ne sont pas comptés. Les chiffres sont exacts jusqu'à 300 profils et 100 publications ; au-delà, le site officiel utilisera une vraie base avec statistiques.", "Testdaten des Prototyps. Konten ohne erstelltes Profil werden nicht gezählt. Die Zahlen sind bis 300 Profile und 100 Beiträge exakt; danach übernimmt die echte Plattform mit Statistiken.", "Prototype test data. Accounts without a created profile are not counted. Figures are exact up to 300 profiles and 100 posts; beyond that the live site will use a real database with analytics.")) + '</p>';
     el.innerHTML = h;
     if (LIVE) liveModBind(el);
   }
@@ -3481,7 +3481,7 @@
       h += '<p class="sub">' + escapeHtml(open.length + " " + T("à traiter", "offen", "to review") + " · " + (liveMod.reports.length - open.length) + " " + T("traités", "erledigt", "handled")) + '</p>';
       if (!open.length) h += '<p class="sub">' + escapeHtml(T("Aucun signalement à traiter.", "Keine offenen Meldungen.", "No reports to review.")) + '</p>';
       open.forEach(function (r) {
-        h += '<div class="ad-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px"><div class="rc-info" style="flex:1;min-width:240px"><div class="rc-name" style="cursor:default">' + escapeHtml(TY[r.target_type] || r.target_type) + ' · ' + escapeHtml(when(r.created_at)) + '</div>' +
+        h += '<div class="adm-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px"><div class="rc-info" style="flex:1;min-width:240px"><div class="rc-name" style="cursor:default">' + escapeHtml(TY[r.target_type] || r.target_type) + ' · ' + escapeHtml(when(r.created_at)) + '</div>' +
           '<div class="rc-sub" style="white-space:normal">' + escapeHtml(r.reason) + '</div></div><div>' +
           (r.target_type === "profile" && r.target_id && r.target_id !== selfId ? btn("block", r.target_id, T("Bloquer le compte", "Konto sperren", "Block account"), ' data-rep="' + escapeHtml(r.id) + '"') : "") +
           btn("handled", r.id, T("Traité", "Erledigt", "Handled")) + btn("dismissed", r.id, T("Écarter", "Verwerfen", "Dismiss")) + '</div></div>';
@@ -3492,7 +3492,7 @@
     else if (!liveMod.accounts.length) h += '<p class="sub">' + escapeHtml(T("Aucun compte.", "Keine Konten.", "No accounts.")) + '</p>';
     else liveMod.accounts.slice(0, 30).forEach(function (a) {
       var nm = ((a.first_name || "") + " " + (a.last_name || "")).trim();
-      h += '<div class="ad-row"><div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(nm) + (a.blocked ? ' · ' + escapeHtml(T("bloqué", "gesperrt", "blocked")) : '') + '</div><div class="rc-sub">' + escapeHtml(a.headline || "") + ' · ' + escapeHtml(when(a.created_at)) + '</div></div>' +
+      h += '<div class="adm-row"><div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(nm) + (a.blocked ? ' · ' + escapeHtml(T("bloqué", "gesperrt", "blocked")) : '') + '</div><div class="rc-sub">' + escapeHtml(a.headline || "") + ' · ' + escapeHtml(when(a.created_at)) + '</div></div>' +
         (a.id === selfId ? '' : (a.blocked ? btn("unblock", a.id, T("Débloquer", "Entsperren", "Unblock")) : btn("block", a.id, T("Bloquer", "Sperren", "Block")))) + '</div>';
     });
     return h + '</div>';

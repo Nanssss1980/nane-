@@ -3360,12 +3360,13 @@
   // ---------- tableau de bord fondatrice ----------
   var ADMIN_IDS = ["u_lggzNdXnyYwDLHZLwz7ATg"]; // Nancy (fondatrice). Prototype : vraie protection côté serveur à prévoir.
   var adminExtra = { conns: null, convos: null, reports: null };
-  function isAdmin() { return !!selfId && ADMIN_IDS.indexOf(selfId) !== -1; }
+  function isAdmin() { if (LIVE) return !!selfId && sbRoles.indexOf("admin") > -1; return !!selfId && ADMIN_IDS.indexOf(selfId) !== -1; } // en mode live : role admin lu sur le serveur
   function updateAdminMenu() {
     ["menuAdmin", "adminBtn"].forEach(function (id) { var m = document.getElementById(id); if (m) m.hidden = !isAdmin(); });
   }
   function loadAdminExtra() {
     if (!dbNs || !isAdmin()) return;
+    if (LIVE) liveModLoad();
     [["connections", "conns"], ["messages", "convos"], ["reports", "reports"]].forEach(function (p) {
       try {
         dbNs.collection(p[0]).limit(2000).get().then(function (snap) {
@@ -3400,7 +3401,7 @@
     var interactions = (allLikes || []).length + (allComments || []).length;
     var conns = adminExtra.conns === null ? null : adminExtra.conns.filter(function (c) { return c.status === "accepted"; }).length;
     var convos = adminExtra.convos === null ? null : adminExtra.convos.length;
-    var reps = adminExtra.reports === null ? null : adminExtra.reports.length;
+    var reps = adminExtra.reports === null ? null : adminExtra.reports.filter(function (r) { return !r.status || r.status === "new"; }).length;
     function tile(v, label, sub) { return '<div class="ad-tile"><b>' + escapeHtml(String(v)) + '</b><span>' + escapeHtml(label) + '</span><i>' + escapeHtml(sub || "") + '</i></div>'; }
     var h = '<div class="ad-tiles">' +
       tile(profs.length, T("Inscrits", "Registrierte", "Members"), T("+" + new7 + " sur 7 jours · +" + new30 + " sur 30 jours", "+" + new7 + " in 7 Tagen · +" + new30 + " in 30 Tagen", "+" + new7 + " in 7 days · +" + new30 + " in 30 days")) +
@@ -3412,6 +3413,7 @@
       tile(num(convos), T("Conversations", "Unterhaltungen", "Conversations"), T("messages privés ouverts", "private Chats", "private chats")) +
       tile(num(reps), T("Signalements", "Meldungen", "Reports"), T("à modérer", "zu prüfen", "to review")) + '</div>';
 
+    if (LIVE) h += liveModHtml();
     // inscriptions par jour (14 derniers jours)
     var days = [], d0 = new Date(); d0.setHours(0, 0, 0, 0);
     for (var i = 13; i >= 0; i--) { var dd = new Date(d0.getTime() - i * DAY); days.push({ start: dd.getTime(), label: dd.toLocaleDateString(loc, { day: "2-digit", month: "2-digit" }), n: 0 }); }
@@ -3455,6 +3457,60 @@
 
     h += '<p class="ad-foot">' + escapeHtml(T("Données de test du prototype. Les comptes sans profil créé ne sont pas comptés. Les chiffres sont exacts jusqu'à 300 profils et 100 publications ; au-delà, le site officiel utilisera une vraie base avec statistiques.", "Testdaten des Prototyps. Konten ohne erstelltes Profil werden nicht gezählt. Die Zahlen sind bis 300 Profile und 100 Beiträge exakt; danach übernimmt die echte Plattform mit Statistiken.", "Prototype test data. Accounts without a created profile are not counted. Figures are exact up to 300 profiles and 100 posts; beyond that the live site will use a real database with analytics.")) + '</p>';
     el.innerHTML = h;
+    if (LIVE) liveModBind(el);
+  }
+
+  // ---------- moderation (mode live, admin seulement) ----------
+  var liveMod = { reports: null, accounts: null, armed: "" };
+  function liveModLoad() { // charge les signalements et la liste des comptes
+    if (!LIVE || !sb || sbRoles.indexOf("admin") < 0) return Promise.resolve();
+    return Promise.all([
+      sb.from("reports").select("id,target_type,target_id,reason,status,created_at,reporter_id").order("created_at", { ascending: false }).limit(200),
+      sb.from("profiles").select("id,first_name,last_name,headline,blocked,created_at").order("created_at", { ascending: false }).limit(100)
+    ]).then(function (r) { liveMod.reports = (r[0].data || []); liveMod.accounts = (r[1].data || []); refreshAdmin(); });
+  }
+  function liveModHtml() { // cartes Signalements et Comptes
+    var loc = { fr: "fr-FR", de: "de-DE", en: "en-GB" }[currentLang] || "fr-FR";
+    function when(x) { try { return new Date(x).toLocaleDateString(loc, { day: "2-digit", month: "short", year: "numeric" }); } catch (e) { return ""; } }
+    var TY = { profile: T("Profil", "Profil", "Profile"), post: T("Publication", "Beitrag", "Post"), circle: "Circle", event: T("Événement", "Veranstaltung", "Event"), message: T("Message", "Nachricht", "Message"), job: T("Offre", "Angebot", "Job") };
+    function btn(act, id, label, extra) { var key = act + ":" + id; var armed = liveMod.armed === key; return '<button class="btn btn-ghost btn-small" data-mod="' + act + '" data-id="' + escapeHtml(id) + '"' + (extra || "") + '>' + escapeHtml(armed ? T("Confirmer ?", "Bestätigen?", "Confirm?") : label) + '</button> '; }
+    var h = '<div class="st-card"><h2>' + escapeHtml(T("Signalements", "Meldungen", "Reports")) + '</h2>';
+    if (liveMod.reports === null) h += '<p class="sub">…</p>';
+    else {
+      var open = liveMod.reports.filter(function (r) { return r.status === "open"; });
+      h += '<p class="sub">' + escapeHtml(open.length + " " + T("à traiter", "offen", "to review") + " · " + (liveMod.reports.length - open.length) + " " + T("traités", "erledigt", "handled")) + '</p>';
+      if (!open.length) h += '<p class="sub">' + escapeHtml(T("Aucun signalement à traiter.", "Keine offenen Meldungen.", "No reports to review.")) + '</p>';
+      open.forEach(function (r) {
+        h += '<div class="ad-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px"><div class="rc-info" style="flex:1;min-width:240px"><div class="rc-name" style="cursor:default">' + escapeHtml(TY[r.target_type] || r.target_type) + ' · ' + escapeHtml(when(r.created_at)) + '</div>' +
+          '<div class="rc-sub" style="white-space:normal">' + escapeHtml(r.reason) + '</div></div><div>' +
+          (r.target_type === "profile" && r.target_id && r.target_id !== selfId ? btn("block", r.target_id, T("Bloquer le compte", "Konto sperren", "Block account"), ' data-rep="' + escapeHtml(r.id) + '"') : "") +
+          btn("handled", r.id, T("Traité", "Erledigt", "Handled")) + btn("dismissed", r.id, T("Écarter", "Verwerfen", "Dismiss")) + '</div></div>';
+      });
+    }
+    h += '</div><div class="st-card"><h2>' + escapeHtml(T("Comptes", "Konten", "Accounts")) + '</h2>';
+    if (liveMod.accounts === null) h += '<p class="sub">…</p>';
+    else if (!liveMod.accounts.length) h += '<p class="sub">' + escapeHtml(T("Aucun compte.", "Keine Konten.", "No accounts.")) + '</p>';
+    else liveMod.accounts.slice(0, 30).forEach(function (a) {
+      var nm = ((a.first_name || "") + " " + (a.last_name || "")).trim();
+      h += '<div class="ad-row"><div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(nm) + (a.blocked ? ' · ' + escapeHtml(T("bloqué", "gesperrt", "blocked")) : '') + '</div><div class="rc-sub">' + escapeHtml(a.headline || "") + ' · ' + escapeHtml(when(a.created_at)) + '</div></div>' +
+        (a.id === selfId ? '' : (a.blocked ? btn("unblock", a.id, T("Débloquer", "Entsperren", "Unblock")) : btn("block", a.id, T("Bloquer", "Sperren", "Block")))) + '</div>';
+    });
+    return h + '</div>';
+  }
+  function liveModBind(el) { // actions des boutons (deux clics pour confirmer un blocage)
+    el.querySelectorAll("[data-mod]").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        var act = b.getAttribute("data-mod"), id = b.getAttribute("data-id"), key = act + ":" + id;
+        if ((act === "block" || act === "unblock") && liveMod.armed !== key) { liveMod.armed = key; renderAdmin(); return; }
+        liveMod.armed = ""; b.disabled = true;
+        var err = null;
+        if (act === "handled" || act === "dismissed") { err = (await sb.from("reports").update({ status: act }).eq("id", id)).error; }
+        else { err = (await sb.from("profiles").update({ blocked: act === "block" }).eq("id", id)).error;
+          if (!err && b.getAttribute("data-rep")) await sb.from("reports").update({ status: "handled" }).eq("id", b.getAttribute("data-rep")); }
+        if (err) window.alert(err.message);
+        await liveModLoad();
+      });
+    });
   }
 
   // ---------- Offres d'emploi (maquette : en memoire, rien n'est envoye) ----------
@@ -4848,10 +4904,17 @@
     var parts = (d.name || "").trim().split(/\s+/), first = parts.shift() || "";
     var row = { first_name: first.slice(0, 60), last_name: parts.join(" ").slice(0, 60) || null, headline: (d.title || "").slice(0, 120) || null,
       location: (d.city || "").slice(0, 80) || null, country: (d.country || "").slice(0, 60) || null, languages: d.languages || [],
-      offer: (d.offering || "").slice(0, 500) || null, seek: (d.lookingFor || "").slice(0, 500) || null, data: d };
+      offer: (d.offering || "").slice(0, 500) || null, seek: (d.lookingFor || "").slice(0, 500) || null, data: (function () { var c = Object.assign({}, d); delete c.blocked; delete c.createdAt; return c; })() };
     return row;
   }
   function liveFetch(name) { // lecture d'une collection : seuls les profils existent pour l'instant
+    if (name === "reports") { // signalements : lisibles seulement par un admin (verrou serveur)
+      return sb.from("reports").select("id,target_type,target_id,reason,status,created_at,reporter_id").order("created_at", { ascending: false }).limit(2000).then(function (res) {
+        var rows = res.error ? [] : (res.data || []);
+        var docs = rows.map(function (r) { return { id: r.id, exists: true, data: function () { return { targetType: r.target_type, targetId: r.target_id, reason: r.reason, status: r.status === "open" ? "new" : r.status, reporterId: r.reporter_id, createdAt: Date.parse(r.created_at) || 0 }; } }; });
+        return { docs: docs, empty: !docs.length, size: docs.length };
+      });
+    }
     if (name !== "profiles") return Promise.resolve({ docs: [], empty: true, size: 0 });
     return sb.from("profiles").select("id,first_name,last_name,data,created_at").order("created_at", { ascending: false }).limit(300).then(function (res) {
       if (res.error) throw new Error(res.error.message);
@@ -4890,7 +4953,12 @@
       get: function () { return liveFetch(name); },
       onSnapshot: function (cb, errCb) { liveFetch(name).then(cb).catch(function (e) { if (errCb) errCb(e); }); return function () { }; },
       doc: function (id) { return liveDoc(name, id); },
-      add: function () { return Promise.reject(new Error(liveNA())); }
+      add: function (d) {
+        if (name !== "reports") return Promise.reject(new Error(liveNA()));
+        var types = { profile: "profile", post: "post", organisation: "profile", circle: "circle", event: "event", message: "message", job: "job" };
+        var why = [d.reason, d.comment, d.targetName ? ("Cible : " + d.targetName) : "", d.snippet ? ("« " + d.snippet + " »") : ""].filter(Boolean).join(" | ").slice(0, 1000);
+        return sb.from("reports").insert({ reporter_id: sbUserId, target_type: types[d.targetType] || "profile", target_id: String(d.targetId || ""), reason: why || "-" }).then(function (res) { if (res.error) throw new Error(res.error.message); return { id: "r" }; });
+      }
     };
     return q;
   }

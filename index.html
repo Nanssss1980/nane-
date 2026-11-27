@@ -1260,9 +1260,9 @@
 
         <h3 id="legalData" class="i18n" data-fr="Vos données" data-de="Ihre Daten" data-en="Your data"></h3>
         <ul class="i18n-html"
-          data-fr="<li>Nous demandons uniquement des informations professionnelles. Aucun champ sur l&#x27;origine ethnique ou la couleur de peau.</li><li>Les informations de votre profil sont visibles par les membres du réseau.</li><li>Vous pouvez modifier votre profil ou le supprimer à tout moment depuis « Mon profil ». La suppression efface votre profil, vos publications, commentaires, mentions J&#x27;aime, connexions et messages.</li><li>Applicable : RGPD (UE) et nLPD (Suisse).</li><li>Version de test : les messages ne sont pas privés. N&#x27;y partagez aucune information confidentielle.</li><li>Pour toute question sur vos données : contact@nanenetworking.com.</li><li>Bei Fragen zu Ihren Daten: contact@nanenetworking.com.</li><li>For any question about your data: contact@nanenetworking.com.</li>"
-          data-de="<li>Wir erfragen nur berufliche Angaben. Kein Feld zu ethnischer Herkunft oder Hautfarbe.</li><li>Die Angaben in Ihrem Profil sind für Mitglieder des Netzwerks sichtbar.</li><li>Sie können Ihr Profil jederzeit unter „Mein Profil“ ändern oder löschen. Die Löschung entfernt Ihr Profil, Ihre Beiträge, Kommentare, Likes, Verbindungen und Nachrichten.</li><li>Anwendbar: DSGVO (EU) und revDSG (Schweiz).</li><li>Testversion: Nachrichten sind nicht privat. Teilen Sie hier keine vertraulichen Informationen.</li>"
-          data-en="<li>We only ask for professional information. No field about ethnic origin or skin colour.</li><li>Your profile information is visible to members of the network.</li><li>You can edit or delete your profile at any time from “My profile”. Deletion removes your profile, posts, comments, likes, connections and messages.</li><li>Applicable: GDPR (EU) and nFADP (Switzerland).</li><li>Test version: messages are not private. Do not share confidential information here.</li>"></ul>
+          data-fr="<li>Nous demandons uniquement des informations professionnelles. Aucun champ sur l&#x27;origine ethnique ou la couleur de peau.</li><li>Les informations de votre profil sont visibles par les membres du réseau.</li><li>Vous pouvez modifier votre profil ou le supprimer à tout moment depuis « Mon profil ». La suppression efface votre profil, vos publications, commentaires, mentions J&#x27;aime, connexions et messages.</li><li>Hébergement : serveurs en Europe (Francfort). Aucun suivi publicitaire ni outil de mesure : seule la session de connexion est gardée sur votre appareil.</li><li>Vous pouvez télécharger vos données depuis les paramètres de votre compte.</li><li>Applicable : RGPD (UE) et nLPD (Suisse).</li><li>Version de test : les messages ne sont pas privés. N&#x27;y partagez aucune information confidentielle.</li><li>Pour toute question sur vos données : contact@nanenetworking.com.</li><li>Bei Fragen zu Ihren Daten: contact@nanenetworking.com.</li><li>For any question about your data: contact@nanenetworking.com.</li>"
+          data-de="<li>Wir erfragen nur berufliche Angaben. Kein Feld zu ethnischer Herkunft oder Hautfarbe.</li><li>Die Angaben in Ihrem Profil sind für Mitglieder des Netzwerks sichtbar.</li><li>Sie können Ihr Profil jederzeit unter „Mein Profil“ ändern oder löschen. Die Löschung entfernt Ihr Profil, Ihre Beiträge, Kommentare, Likes, Verbindungen und Nachrichten.</li><li>Hosting: Server in Europa (Frankfurt). Keine Werbe-Tracker und keine Messwerkzeuge: Nur die Anmeldesitzung wird auf Ihrem Gerät gespeichert.</li><li>Sie können Ihre Daten in den Kontoeinstellungen herunterladen.</li><li>Anwendbar: DSGVO (EU) und revDSG (Schweiz).</li><li>Testversion: Nachrichten sind nicht privat. Teilen Sie hier keine vertraulichen Informationen.</li>"
+          data-en="<li>We only ask for professional information. No field about ethnic origin or skin colour.</li><li>Your profile information is visible to members of the network.</li><li>You can edit or delete your profile at any time from “My profile”. Deletion removes your profile, posts, comments, likes, connections and messages.</li><li>Hosting: servers in Europe (Frankfurt). No advertising tracking or analytics tools: only the login session is kept on your device.</li><li>You can download your data from your account settings.</li><li>Applicable: GDPR (EU) and nFADP (Switzerland).</li><li>Test version: messages are not private. Do not share confidential information here.</li>"></ul>
         <p class="draft i18n" data-fr="Version de travail pour le prototype. Le texte définitif (politique de confidentialité, conditions d&#x27;utilisation) sera rédigé avec une juriste avant tout lancement public." data-de="Arbeitsfassung für den Prototyp. Der endgültige Text (Datenschutzerklärung, Nutzungsbedingungen) wird vor einem öffentlichen Start mit einer Juristin erstellt." data-en="Working version for the prototype. The final text (privacy policy, terms of use) will be drafted with a lawyer before any public launch."></p>
       </div>
     </section>
@@ -2127,6 +2127,7 @@
         '<div class="su-field" style="margin-top:10px"><label>' + escapeHtml(T("Lien LinkedIn ou site professionnel", "LinkedIn- oder Berufswebsite-Link", "LinkedIn or professional website link")) + ' <span class="hint">' + escapeHtml(T("(pour le badge vérifié)", "(für das Verifizierungs-Badge)", "(for the verified badge)")) + '</span></label><input type="text" id="suLink" placeholder="https://" value="' + escapeHtml(signupData.link) + '"></div>' +
         '<div class="su-field"><label>' + escapeHtml(T("Code d'invitation", "Einladungscode", "Invitation code")) + ' <span class="hint">' + escapeHtml(T("(donné par un membre)", "(von einem Mitglied)", "(from a member)")) + '</span></label><input type="text" id="suCode" value="' + escapeHtml(signupData.code) + '"></div></details>' +
         '<label class="su-check"><input type="checkbox" id="suOk"> <span>' + escapeHtml(T("J'accepte les ", "Ich akzeptiere die ", "I accept the ")) + '<a href="#" class="su-legal-link" data-legal="legalTerms">' + escapeHtml(T("CGU", "Nutzungsbedingungen", "terms of use")) + '</a>' + escapeHtml(T(" et la ", " und die ", " and the ")) + '<a href="#" class="su-legal-link" data-legal="legalData">' + escapeHtml(T("politique de confidentialité", "Datenschutzerklärung", "privacy policy")) + '</a>.</span></label>' +
+        '<div aria-hidden="true" style="position:absolute;left:-5000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Ne pas remplir ce champ<input type="text" id="suWeb" name="nane_hp_x1" tabindex="-1" autocomplete="off"></label></div>' +
         '<button class="btn btn-primary" id="suNext" style="width:100%">' + escapeHtml(T("S'inscrire", "Registrieren", "Sign up")) + '</button> <div class="save-msg" id="suMsg" style="color:var(--wine);margin-top:8px"></div>' +
         '<div class="su-or">' + escapeHtml(T("ou", "oder", "or")) + '</div>' +
         '<button type="button" class="btn btn-social" data-social="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.400 13.900a6 6 0 0 1 0-3.800V7.500H3.100a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.500l3.300 2.600C7.200 7.800 9.400 6 12 6z"/></svg>' + escapeHtml(T("Continuer avec Google", "Weiter mit Google", "Continue with Google")) + '</button>' +
@@ -2178,6 +2179,8 @@
     var nx = document.getElementById("suNext");
     if (nx) nx.addEventListener("click", function () {
       if (signupStep === 1) {
+        var trap = document.getElementById("suWeb"); // champ invisible : seuls les robots le remplissent
+        if (trap && trap.value) { signupStep = 2; renderSignup(); return; } // on fait semblant d'accepter, sans rien creer
         signupData = { first: document.getElementById("suFirst").value.trim(), last: document.getElementById("suLast").value.trim(),
           email: document.getElementById("suEmail").value.trim(), link: document.getElementById("suLink").value.trim(), code: document.getElementById("suCode").value.trim(),
           role: document.getElementById("suRole").value.trim(), loc: document.getElementById("suLoc").value.trim(), how: document.getElementById("suHow").value,
@@ -3125,6 +3128,7 @@
       '<div class="st-card"><h2>' + escapeHtml(T("Données et confidentialité", "Daten und Datenschutz", "Data and privacy")) + '</h2>' +
       '<p class="sub">' + escapeHtml(T("Vous pouvez lire notre charte et notre politique de confidentialité, ou supprimer votre profil et vos contenus.", "Sie können unsere Charta und Datenschutzerklärung lesen oder Ihr Profil und Ihre Inhalte löschen.", "You can read our charter and privacy policy, or delete your profile and content.")) + '</p>' +
       '<button class="btn btn-ghost btn-small" id="stPrivacy">' + escapeHtml(T("Charte et confidentialité", "Charta und Datenschutz", "Charter and privacy")) + '</button> ' +
+      (LIVE && p ? '<button class="btn btn-ghost btn-small" id="stExport">' + escapeHtml(T("Télécharger mes données", "Meine Daten herunterladen", "Download my data")) + '</button> ' : '') +
       (p ? '<button class="btn btn-danger btn-small" id="stDelete">' + escapeHtml(T("Supprimer mon profil…", "Mein Profil löschen…", "Delete my profile…")) + '</button>' : '') + '</div>' +
       '<div class="st-card"><h2>' + escapeHtml(T("Bientôt", "Demnächst", "Coming soon")) + '</h2>' +
       '<p class="st-soon">' + escapeHtml(T("Mot de passe et sécurité, notifications par e-mail, abonnement : prévus dans la version application.", "Passwort und Sicherheit, E-Mail-Benachrichtigungen, Abo: für die App-Version geplant.", "Password and security, email notifications, subscription: planned for the app version.")) + '</p></div>';
@@ -3138,6 +3142,17 @@
       });
     });
     document.getElementById("stPrivacy").addEventListener("click", function () { openLegal("legalData"); });
+    var sx = document.getElementById("stExport");
+    if (sx) sx.addEventListener("click", function () { // export RGPD : un fichier JSON avec tout ce que la base garde sur la personne
+      sx.disabled = true;
+      sb.rpc("export_my_data").then(function (r) {
+        sx.disabled = false;
+        if (r.error) { window.alert(r.error.message); return; }
+        var blob = new Blob([JSON.stringify(r.data, null, 2)], { type: "application/json" });
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nane-mes-donnees.json";
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      });
+    });
     var sd = document.getElementById("stDelete");
     if (sd) sd.addEventListener("click", function () {
       showView("form");

@@ -3505,7 +3505,7 @@
         liveMod.armed = ""; b.disabled = true;
         var err = null;
         if (act === "handled" || act === "dismissed") { err = (await sb.from("reports").update({ status: act }).eq("id", id)).error; }
-        else { err = (await sb.from("profiles").update({ blocked: act === "block" }).eq("id", id)).error;
+        else { err = (await sb.rpc("admin_set_blocked", { target: id, flag: act === "block" })).error;
           if (!err && b.getAttribute("data-rep")) await sb.from("reports").update({ status: "handled" }).eq("id", b.getAttribute("data-rep")); }
         if (err) window.alert(err.message);
         await liveModLoad();

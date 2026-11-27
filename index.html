@@ -4820,7 +4820,12 @@
   // ---------- MODE LIVE : connexion reelle via Supabase (actif seulement avec ?live=1) ----------
   var SB_URL = "https://jywsshzoyduafbwdituc.supabase.co"; // adresse du projet (publique)
   var SB_KEY = "sb_publishable_O8EGHJyyWNiectVbJ4oWXQ_oR6T5Kpz"; // cle publique, faite pour etre visible dans le site
-  var LIVE = /[?&]live=1(&|$)/.test(location.search); // vrai seulement si l'adresse contient ?live=1
+  var LIVE = false; // vrai seulement en mode test
+  try { // ?live=1 active le mode test et le memorise sur cet appareil ; ?live=0 le coupe
+    if (/[?&]live=0(&|$)/.test(location.search)) localStorage.removeItem("nane_live");
+    else if (/[?&]live=1(&|$)/.test(location.search)) localStorage.setItem("nane_live", "1");
+    LIVE = localStorage.getItem("nane_live") === "1";
+  } catch (e) { LIVE = /[?&]live=1(&|$)/.test(location.search); }
   var sb = null, sbUserId = null, sbRoles = []; // client, identifiant du compte, roles
   function liveRedirect() { return location.origin + location.pathname + "?live=1"; } // retour apres le lien e-mail
   function liveNA() { return T("Cette fonction arrive bientôt dans la version de test.", "Diese Funktion folgt bald in der Testversion.", "This feature is coming soon in the test version."); }
@@ -4897,9 +4902,10 @@
       }, 300);
     });
     var s = await sb.auth.getSession();
+    var cameFromMail = /[?&]code=/.test(location.search) || /error_description=/.test(location.hash); // retour du lien e-mail
     if (/[?&]code=/.test(location.search)) history.replaceState(null, "", liveRedirect()); // nettoie l'adresse
     var sess = s && s.data && s.data.session;
-    if (!sess) return; // pas connecte : le site reste en mode visiteur
+    if (!sess) { window.__liveConfirmed = cameFromMail; return; } // pas connecte : mode visiteur (si on vient du lien e-mail, on propose de se connecter)
     sbUserId = sess.user.id;
     var rr = await sb.from("user_roles").select("role").eq("user_id", sbUserId);
     sbRoles = ((rr && rr.data) || []).map(function (x) { return x.role; });
@@ -4969,6 +4975,11 @@
         '<div class="empty-state"><h3>' + escapeHtml(t("offlineTitle")) + '</h3><p>' + escapeHtml(t("offlineBody")) + '</p></div>';
       document.getElementById("formArea").innerHTML =
         '<div class="gate-msg">' + escapeHtml(t("connectToCreate")) + '</div>';
+      if (LIVE && window.__liveConfirmed) { // retour du lien e-mail sans session : on envoie vers la connexion
+        showView("login");
+        var lm = document.getElementById("lgMsg");
+        if (lm) { lm.style.color = "var(--ink)"; lm.textContent = T("Votre adresse e-mail est confirmée. Connectez-vous avec votre e-mail et votre mot de passe.", "Ihre E-Mail-Adresse ist bestätigt. Melden Sie sich mit E-Mail und Passwort an.", "Your email is confirmed. Log in with your email and password."); }
+      }
       return;
     }
 

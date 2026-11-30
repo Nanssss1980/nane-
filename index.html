@@ -663,6 +663,7 @@
   .circ-card p { margin: 0; font-size: 14px; color: rgba(255,255,255,.88); flex: 1; }
   .circ-meta { display: inline-block; align-self: flex-start; background: rgba(255,255,255,.2); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
   .circ-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .circ-report { align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: rgba(255,255,255,.8); text-decoration: underline; cursor: pointer; }
   .circ-btn { background: #fff; color: var(--ink); border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
   .circ-btn.on { background: rgba(255,255,255,.25); color: #fff; }
   .circ-btn.link { background: transparent; color: #fff; text-decoration: underline; padding: 8px 4px; font-weight: 400; }
@@ -1262,9 +1263,9 @@
 
         <h3 id="legalReport" class="i18n" data-fr="Signaler un contenu" data-de="Inhalte melden" data-en="Report content"></h3>
         <ul class="i18n-html"
-          data-fr="<li>Chaque profil et chaque publication a un lien « Signaler ».</li><li>Les signalements sont lus par l&#x27;équipe, qui répond en principe sous 7 jours.</li><li>La personne signalée n&#x27;est pas informée de qui a fait le signalement.</li>"
-          data-de="<li>Jedes Profil und jeder Beitrag hat einen Link „Melden“.</li><li>Meldungen werden vom Team gelesen, das in der Regel innerhalb von 7 Tagen antwortet.</li><li>Die gemeldete Person erfährt nicht, wer die Meldung gemacht hat.</li>"
-          data-en="<li>Every profile and post has a “Report” link.</li><li>Reports are read by the team, who normally reply within 7 days.</li><li>The reported person is not told who made the report.</li>"></ul>
+          data-fr="<li>Chaque profil, publication, événement et Circle, ainsi que chaque message reçu, a un lien « Signaler ». Si vous signalez un message privé, son texte est transmis à l&#x27;équipe ; les autres messages restent lisibles par vous deux seulement.</li><li>Les signalements sont lus par l&#x27;équipe, qui répond en principe sous 48 h.</li><li>La personne signalée n&#x27;est pas informée de qui a fait le signalement.</li>"
+          data-de="<li>Jedes Profil, jeder Beitrag, jede Veranstaltung und jeder Circle sowie jede erhaltene Nachricht hat einen Link „Melden“. Wenn Sie eine private Nachricht melden, wird ihr Text an das Team übermittelt; alle anderen Nachrichten bleiben nur für Sie beide lesbar.</li><li>Meldungen werden vom Team gelesen, das in der Regel innerhalb von 48 Stunden antwortet.</li><li>Die gemeldete Person erfährt nicht, wer die Meldung gemacht hat.</li>"
+          data-en="<li>Every profile, post, event and Circle, and every message you receive, has a “Report” link. If you report a private message, its text is sent to the team; all other messages stay readable by the two of you only.</li><li>Reports are read by the team, who normally reply within 48 hours.</li><li>The reported person is not told who made the report.</li>"></ul>
 
         <h3 id="legalData" class="i18n" data-fr="Vos données" data-de="Ihre Daten" data-en="Your data"></h3>
         <ul class="i18n-html"
@@ -1305,7 +1306,7 @@
         <details class="faq-item"><summary class="i18n" data-fr="Quelles données demandez-vous ?" data-de="Welche Daten erfragen Sie?" data-en="What data do you ask for?"></summary><p class="i18n" data-fr="Uniquement des informations professionnelles. Aucun champ ne porte sur l&#x27;origine ethnique ou la couleur de peau. Les informations de votre profil sont visibles par les membres du réseau." data-de="Nur berufliche Angaben. Kein Feld fragt nach ethnischer Herkunft oder Hautfarbe. Die Angaben in Ihrem Profil sind für Mitglieder des Netzwerks sichtbar." data-en="Only professional information. No field asks about ethnic origin or skin colour. Your profile information is visible to members of the network."></p></details>
         <details class="faq-item"><summary class="i18n" data-fr="Mes messages sont-ils privés ?" data-de="Sind meine Nachrichten privat?" data-en="Are my messages private?"></summary><p class="i18n" data-fr="Oui. Sur le site, seules les deux personnes d&#x27;une conversation peuvent lire ses messages. L&#x27;équipe n&#x27;y accède pas depuis le site ; un accès technique n&#x27;a lieu qu&#x27;en cas de signalement ou d&#x27;obligation légale. Évitez d&#x27;y partager des informations très sensibles." data-de="Ja. Auf der Website können nur die beiden Personen einer Unterhaltung ihre Nachrichten lesen. Das Team hat über die Website keinen Zugriff; ein technischer Zugriff erfolgt nur bei einer Meldung oder aufgrund gesetzlicher Pflicht. Teilen Sie hier keine hochsensiblen Informationen." data-en="Yes. On the site, only the two people in a conversation can read its messages. The team has no access through the site; technical access happens only after a report or where required by law. Avoid sharing highly sensitive information here."></p></details>
         <details class="faq-item"><summary class="i18n" data-fr="Comment supprimer mon profil ?" data-de="Wie lösche ich mein Profil?" data-en="How do I delete my profile?"></summary><p class="i18n" data-fr="À tout moment depuis « Mon profil ». La suppression efface votre profil, vos publications, commentaires, mentions J&#x27;aime, connexions et messages." data-de="Jederzeit unter „Mein Profil“. Die Löschung entfernt Ihr Profil, Ihre Beiträge, Kommentare, Likes, Verbindungen und Nachrichten." data-en="At any time from “My profile”. Deletion removes your profile, posts, comments, likes, connections and messages."></p></details>
-        <details class="faq-item"><summary class="i18n" data-fr="Comment signaler un contenu ?" data-de="Wie melde ich einen Inhalt?" data-en="How do I report content?"></summary><p class="i18n" data-fr="Chaque profil et chaque publication a un lien « Signaler ». Les signalements sont lus par l&#x27;équipe, qui répond en principe sous 7 jours. La personne signalée n&#x27;est pas informée de qui a fait le signalement." data-de="Jedes Profil und jeder Beitrag hat einen Link „Melden“. Meldungen werden vom Team gelesen, das in der Regel innerhalb von 7 Tagen antwortet. Die gemeldete Person erfährt nicht, wer die Meldung gemacht hat." data-en="Every profile and post has a “Report” link. Reports are read by the team, who normally reply within 7 days. The reported person is not told who made the report."></p></details>
+        <details class="faq-item"><summary class="i18n" data-fr="Comment signaler un contenu ?" data-de="Wie melde ich einen Inhalt?" data-en="How do I report content?"></summary><p class="i18n" data-fr="Chaque profil, publication, événement et Circle, ainsi que chaque message reçu, a un lien « Signaler ». Si vous signalez un message privé, son texte est transmis à l&#x27;équipe ; les autres messages restent lisibles par vous deux seulement. Les signalements sont lus par l&#x27;équipe, qui répond en principe sous 48 h. La personne signalée n&#x27;est pas informée de qui a fait le signalement." data-de="Jedes Profil, jeder Beitrag, jede Veranstaltung und jeder Circle sowie jede erhaltene Nachricht hat einen Link „Melden“. Wenn Sie eine private Nachricht melden, wird ihr Text an das Team übermittelt; alle anderen Nachrichten bleiben nur für Sie beide lesbar. Meldungen werden vom Team gelesen, das in der Regel innerhalb von 48 Stunden antwortet. Die gemeldete Person erfährt nicht, wer die Meldung gemacht hat." data-en="Every profile, post, event and Circle, and every message you receive, has a “Report” link. If you report a private message, its text is sent to the team; all other messages stay readable by the two of you only. Reports are read by the team, who normally reply within 48 hours. The reported person is not told who made the report."></p></details>
         <details class="faq-item"><summary class="i18n" data-fr="NANE vérifie-t-elle les profils ?" data-de="Prüft NANE die Profile?" data-en="Does NANE verify profiles?"></summary><p class="i18n" data-fr="Non. NANE ne vérifie ni l&#x27;identité, ni les qualifications, ni les déclarations des membres, et les badges ne sont pas une garantie. Soyez prudent·e : rencontrez-vous dans des lieux publics et n&#x27;envoyez jamais d&#x27;argent à une personne que vous ne connaissez pas." data-de="Nein. NANE prüft weder Identität noch Qualifikationen oder Angaben der Mitglieder, und Badges sind keine Garantie. Seien Sie vorsichtig: Treffen Sie sich an öffentlichen Orten und senden Sie Personen, die Sie nicht kennen, niemals Geld." data-en="No. NANE does not check members&#x27; identity, qualifications or statements, and badges are not a guarantee. Be careful: meet in public places and never send money to someone you do not know."></p></details>
         <p class="faq-more i18n" data-fr="Une autre question ? Passez par la page Contact." data-de="Noch eine Frage? Nutzen Sie die Kontaktseite." data-en="Another question? Use the Contact page."></p>
         <div class="hero-ctas" style="margin-top:18px">
@@ -2933,6 +2934,7 @@
         '<button class="modal-close" id="modalClose">&times;</button>' +
         '<h3>' + escapeHtml(t("reportTitle")) + '</h3>' +
         '<div class="modal-sub">' + escapeHtml(targetName || "") + '</div>' +
+        (type === "message" ? '<div class="modal-sub" style="font-size:12px">' + escapeHtml(T("Le texte de ce message sera transmis à l'équipe de modération.", "Der Text dieser Nachricht wird an das Moderationsteam übermittelt.", "The text of this message will be sent to the moderation team.")) + '</div>' : '') +
         '<label>' + escapeHtml(t("reportReason")) + '</label>' +
         '<select id="rReason">' + reasons.map(function (r, i) { return '<option value="' + i + '">' + escapeHtml(r) + '</option>'; }).join("") + '</select>' +
         '<label>' + escapeHtml(t("reportComment")) + '</label><textarea id="rComment" maxlength="1000"></textarea>' +
@@ -3521,10 +3523,21 @@
       h += '<p class="sub">' + escapeHtml(open.length + " " + T("à traiter", "offen", "to review") + " · " + (liveMod.reports.length - open.length) + " " + T("traités", "erledigt", "handled")) + '</p>';
       if (!open.length) h += '<p class="sub">' + escapeHtml(T("Aucun signalement à traiter.", "Keine offenen Meldungen.", "No reports to review.")) + '</p>';
       open.forEach(function (r) {
+        var po = r.target_type === "post" ? allPosts.filter(function (x) { return x.__id === r.target_id; })[0] : null; // la publication signalee, si elle existe encore
+        var oldAcc = r.target_type === "post" && !po ? (liveMod.accounts || []).filter(function (a) { return a.id === r.target_id; })[0] : null; // anciens signalements : l'identifiant etait celui de l'auteur
+        var repAttr = ' data-rep="' + escapeHtml(r.id) + '"';
+        var postBtns = r.target_type !== "post" ? "" :
+          (po ? btn("rmpost", po.__id, T("Retirer la publication", "Beitrag entfernen", "Remove post"), repAttr) + (po.authorId && po.authorId !== selfId ? btn("block", po.authorId, T("Bloquer l'auteur", "Autor sperren", "Block author"), repAttr) : "")
+            : (oldAcc && oldAcc.id !== selfId ? btn("block", oldAcc.id, T("Bloquer l'auteur", "Autor sperren", "Block author"), repAttr)
+              : '<span class="rc-sub">' + escapeHtml(T("Publication déjà retirée ou introuvable.", "Beitrag bereits entfernt oder nicht gefunden.", "Post already removed or not found.")) + '</span> '));
+        var ci = r.target_type === "circle" ? allCircles().filter(function (x) { return x.id === r.target_id; })[0] : null; // le Circle signale, s'il existe encore
+        var extraBtns = "";
+        if (r.target_type === "circle") extraBtns = ci ? btn("rmcircle", ci.id, T("Retirer le Circle", "Circle entfernen", "Remove Circle"), repAttr) + (ci.authorId && ci.authorId !== selfId ? btn("block", ci.authorId, T("Bloquer le créateur", "Ersteller sperren", "Block creator"), repAttr) : "") : '<span class="rc-sub">' + escapeHtml(T("Circle déjà retiré ou introuvable.", "Circle bereits entfernt oder nicht gefunden.", "Circle already removed or not found.")) + '</span> ';
+        if (r.target_type === "message" && r.target_id && r.target_id !== selfId) extraBtns = btn("block", r.target_id, T("Bloquer l'expéditeur", "Absender sperren", "Block sender"), repAttr);
         h += '<div class="adm-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px"><div class="rc-info" style="flex:1;min-width:240px"><div class="rc-name" style="cursor:default">' + escapeHtml(TY[r.target_type] || r.target_type) + ' · ' + escapeHtml(when(r.created_at)) + '</div>' +
           '<div class="rc-sub" style="white-space:normal">' + escapeHtml(r.reason) + '</div></div><div>' +
           (r.target_type === "profile" && r.target_id && r.target_id !== selfId ? btn("block", r.target_id, T("Bloquer le compte", "Konto sperren", "Block account"), ' data-rep="' + escapeHtml(r.id) + '"') : "") +
-          btn("handled", r.id, T("Traité", "Erledigt", "Handled")) + btn("dismissed", r.id, T("Écarter", "Verwerfen", "Dismiss")) + '</div></div>';
+          postBtns + extraBtns + btn("handled", r.id, T("Traité", "Erledigt", "Handled")) + btn("dismissed", r.id, T("Écarter", "Verwerfen", "Dismiss")) + '</div></div>';
       });
     }
     h += '</div><div class="st-card"><h2>' + escapeHtml(T("Comptes", "Konten", "Accounts")) + '</h2>';
@@ -3541,10 +3554,13 @@
     el.querySelectorAll("[data-mod]").forEach(function (b) {
       b.addEventListener("click", async function () {
         var act = b.getAttribute("data-mod"), id = b.getAttribute("data-id"), key = act + ":" + id;
-        if ((act === "block" || act === "unblock") && liveMod.armed !== key) { liveMod.armed = key; renderAdmin(); return; }
+        if ((act === "block" || act === "unblock" || act === "rmpost" || act === "rmcircle") && liveMod.armed !== key) { liveMod.armed = key; renderAdmin(); return; }
         liveMod.armed = ""; b.disabled = true;
         var err = null;
         if (act === "handled" || act === "dismissed") { err = (await sb.from("reports").update({ status: act }).eq("id", id)).error; }
+        else if (act === "rmpost" || act === "rmcircle") { // retirer une publication ou un Circle signale (le serveur autorise l'admin a supprimer ces contenus)
+          try { await dbNs.collection(act === "rmpost" ? "posts" : "circles").doc(id).delete(); } catch (e2) { err = e2; }
+          if (!err && b.getAttribute("data-rep")) await sb.from("reports").update({ status: "handled" }).eq("id", b.getAttribute("data-rep")); }
         else { err = (await sb.rpc("admin_set_blocked", { target: id, flag: act === "block" })).error;
           if (!err && b.getAttribute("data-rep")) await sb.from("reports").update({ status: "handled" }).eq("id", b.getAttribute("data-rep")); }
         if (err) window.alert(err.message);
@@ -3794,7 +3810,7 @@
       '<div><div class="post-meta-name">' + escapeHtml(p.authorName || "") + '</div>' +
       '<div class="post-meta-time">' + escapeHtml(formatTime(p.createdAt)) + '</div></div>' +
       (p.authorId && p.authorId !== selfId ? '<button class="report-link" data-i="' + i + '">' + escapeHtml(t("reportLink")) + '</button>' : '') +
-      (p.authorId && p.authorId === selfId ? '<button class="report-link del-post" data-i="' + i + '">' + escapeHtml(T("Supprimer", "Löschen", "Delete")) + '</button>' : '') + '</div>';
+      (p.authorId && p.authorId === selfId ? '<button class="report-link del-post" data-i="' + i + '">' + escapeHtml(T("Supprimer", "Löschen", "Delete")) + '</button>' : (typeof isAdmin === "function" && isAdmin() ? '<button class="report-link del-post" data-i="' + i + '">' + escapeHtml(T("Retirer (admin)", "Entfernen (Admin)", "Remove (admin)")) + '</button>' : '')) + '</div>';
     if (p.content) h += '<div class="post-text">' + escapeHtml(p.content) + '</div>';
     if (safeImg(p.image)) h += '<img class="post-img" src="' + safeImg(p.image) + '" alt="">';
     if (p.event) h += '<div class="repost-box" style="cursor:pointer" data-evgoto="' + escapeHtml(p.event.id || "") + '">' + (safeImg(p.event.image) ? '<img class="post-img" src="' + safeImg(p.event.image) + '" alt="">' : '') +
@@ -3854,7 +3870,7 @@
     body.querySelectorAll(".report-link:not(.del-post)").forEach(function (b) {
       b.addEventListener("click", function () {
         var p = allPosts[+b.getAttribute("data-i")];
-        openReport("post", p.authorId, p.authorName, p.content);
+        openReport("post", p.__id, p.authorName, p.content);
       });
     });
     body.querySelectorAll(".del-post").forEach(function (b) {
@@ -3993,8 +4009,10 @@
       box.innerHTML = snap.docs.slice().reverse().map(function (d) {
         var m = d.data();
         var mine = m.senderId === selfId;
-        return '<div class="msg-bubble ' + (mine ? "mine" : "theirs") + '">' + escapeHtml(m.text) + '</div>';
+        return '<div class="msg-bubble ' + (mine ? "mine" : "theirs") + '">' + escapeHtml(m.text) +
+          (mine ? '' : '<br><button class="report-link" data-rm="1" data-t="' + escapeHtml(m.text || "") + '" style="font-size:11px;opacity:.75;margin-left:0">' + escapeHtml(T("Signaler", "Melden", "Report")) + '</button>') + '</div>';
       }).join("");
+      box.onclick = function (e) { var rb = e.target.closest("[data-rm]"); if (rb && typeof openReport === "function") openReport("message", otherId, otherName, rb.getAttribute("data-t")); }; // l'expediteur est la cible : l'admin peut le bloquer
       box.scrollTop = box.scrollHeight;
     });
     var sendBtn = document.getElementById("msgSendBtn");
@@ -4295,7 +4313,7 @@
         act = '<div class="circ-row"><button class="circ-btn" data-act="join" data-id="' + c.id + '">' + escapeHtml(c.o ? T("Rejoindre", "Beitreten", "Join") : T("Demander à rejoindre", "Beitritt anfragen", "Request to join")) + '</button></div>';
       }
       return '<div class="circ-card" style="background:' + c.c + '"><h3>' + cTitle(c) + '</h3>' +
-        '<p>' + escapeHtml(cDesc(c)) + (c.by ? '<br><small>' + escapeHtml(T("Créé par ", "Erstellt von ", "Created by ") + c.by) + '</small>' : '') + '</p><span class="circ-meta">' + (c.o ? ic("🔓") : ic("🔒")) + escapeHtml(meta) + '</span>' + (c.msgs && !visitor ? act.replace(/<\/div>$/, '<button class="circ-btn' + (circPeek === c.id ? ' on' : '') + '" data-act="peek" data-id="' + c.id + '">' + escapeHtml(T("Lire un échange", "Austausch lesen", "Read a conversation")) + '</button></div>') : act) + (c.msgs && circPeek === c.id ? circPeekHtml(c) : '') + '</div>';
+        '<p>' + escapeHtml(cDesc(c)) + (c.by ? '<br><small>' + escapeHtml(T("Créé par ", "Erstellt von ", "Created by ") + c.by) + '</small>' : '') + '</p><span class="circ-meta">' + (c.o ? ic("🔓") : ic("🔒")) + escapeHtml(meta) + '</span>' + (c.msgs && !visitor ? act.replace(/<\/div>$/, '<button class="circ-btn' + (circPeek === c.id ? ' on' : '') + '" data-act="peek" data-id="' + c.id + '">' + escapeHtml(T("Lire un échange", "Austausch lesen", "Read a conversation")) + '</button></div>') : act) + (c.msgs && circPeek === c.id ? circPeekHtml(c) : '') + (!c.ex && !visitor && selfId && c.authorId !== selfId && String(c.id).indexOf("local-") !== 0 ? '<button class="circ-report" data-act="report" data-id="' + c.id + '">' + escapeHtml(T("Signaler", "Melden", "Report")) + '</button>' : '') + '</div>';
     }).join("");
     var note = document.getElementById("circNote");
     if (note) note.textContent = T("Prototype : les préférences de notification sont enregistrées, mais les notifications ne sont pas encore envoyées. Dans un circle sur validation, la personne qui l’a créé accepte les demandes (pas encore actif ici).", "Prototyp: Benachrichtigungseinstellungen werden gespeichert, Benachrichtigungen aber noch nicht versendet. In einem Circle mit Freigabe bestätigt die Person, die ihn erstellt hat, die Anfragen (hier noch nicht aktiv).", "Prototype: notification preferences are saved, but notifications are not sent yet. In an approval-only circle, the person who created it accepts requests (not active here yet).");
@@ -4320,6 +4338,7 @@
       var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
       var c = allCircles().filter(function (x) { return x.id === id; })[0]; if (!c) return;
       if ((OFFLINE && !selfId)) return;
+      if (act === "report") { if (typeof openReport === "function" && dbNs) openReport("circle", c.id, typeof c.n === "string" ? c.n : (c.n[currentLang] || c.n.fr), cDesc(c)); return; }
       if (act === "peek") { circPeek = circPeek === id ? "" : id; renderCircles(); return; }
       if (act === "join") circSave(id, { status: (c.o || (typeof isAdmin === "function" && isAdmin()) || (selfId && c.authorId === selfId)) ? "member" : "pending", notif: "digest" });
       if (act === "leave") circSave(id, null);

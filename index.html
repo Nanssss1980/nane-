@@ -3503,13 +3503,14 @@
   }
 
   // ---------- moderation (mode live, admin seulement) ----------
-  var liveMod = { reports: null, accounts: null, armed: "" };
+  var liveMod = { reports: null, accounts: null, wait: null, armed: "" };
   function liveModLoad() { // charge les signalements et la liste des comptes
     if (!LIVE || !sb || sbRoles.indexOf("admin") < 0) return Promise.resolve();
     return Promise.all([
       sb.from("reports").select("id,target_type,target_id,reason,status,created_at,reporter_id").order("created_at", { ascending: false }).limit(200),
-      sb.from("profiles").select("id,first_name,last_name,headline,blocked,created_at").order("created_at", { ascending: false }).limit(100)
-    ]).then(function (r) { liveMod.reports = (r[0].data || []); liveMod.accounts = (r[1].data || []); refreshAdmin(); });
+      sb.from("profiles").select("id,first_name,last_name,headline,blocked,created_at").order("created_at", { ascending: false }).limit(100),
+      sb.from("waitlist").select("id,created_at,full_name,country,profession,email,note,lang").order("created_at", { ascending: false }).limit(500) // liste d'attente (v2.4)
+    ]).then(function (r) { liveMod.reports = (r[0].data || []); liveMod.accounts = (r[1].data || []); liveMod.wait = r[2].error ? "na" : (r[2].data || []); refreshAdmin(); });
   }
   function liveModHtml() { // cartes Signalements et Comptes
     var loc = { fr: "fr-FR", de: "de-DE", en: "en-GB" }[currentLang] || "fr-FR";
@@ -3548,16 +3549,29 @@
       h += '<div class="adm-row"><div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(nm) + (a.blocked ? ' · ' + escapeHtml(T("bloqué", "gesperrt", "blocked")) : '') + '</div><div class="rc-sub">' + escapeHtml(a.headline || "") + ' · ' + escapeHtml(when(a.created_at)) + '</div></div>' +
         (a.id === selfId ? '' : (a.blocked ? btn("unblock", a.id, T("Débloquer", "Entsperren", "Unblock")) : btn("block", a.id, T("Bloquer", "Sperren", "Block")))) + '</div>';
     });
+    h += '</div><div class="st-card"><h2>' + escapeHtml(T("Liste d'attente", "Warteliste", "Waitlist")) + '</h2>';
+    if (liveMod.wait === null) h += '<p class="sub">…</p>';
+    else if (liveMod.wait === "na") h += '<p class="sub">' + escapeHtml(T("Table non installée : exécuter le schéma v2.4 dans Supabase.", "Tabelle nicht installiert: Schema v2.4 in Supabase ausführen.", "Table not installed: run schema v2.4 in Supabase.")) + '</p>';
+    else {
+      var byC = {}; liveMod.wait.forEach(function (w) { byC[w.country] = (byC[w.country] || 0) + 1; });
+      h += '<p class="sub">' + escapeHtml(liveMod.wait.length + " " + T("inscrit·e·s", "Einträge", "sign-ups") + (liveMod.wait.length ? " · " + Object.keys(byC).map(function (k) { return k + " " + byC[k]; }).join(", ") : "")) + '</p>';
+      if (!liveMod.wait.length) h += '<p class="sub">' + escapeHtml(T("Aucune inscription pour le moment.", "Noch keine Einträge.", "No sign-ups yet.")) + '</p>';
+      liveMod.wait.slice(0, 100).forEach(function (w) {
+        h += '<div class="adm-row"><div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(w.full_name) + ' · ' + escapeHtml(w.country) + '</div><div class="rc-sub" style="white-space:normal">' + escapeHtml(w.profession) + ' · ' + escapeHtml(w.email) + ' · ' + escapeHtml(when(w.created_at)) + (w.note ? ' · « ' + escapeHtml(w.note) + ' »' : '') + '</div></div>' +
+          btn("wdel", w.id, T("Supprimer", "Löschen", "Delete")) + '</div>';
+      });
+    }
     return h + '</div>';
   }
   function liveModBind(el) { // actions des boutons (deux clics pour confirmer un blocage)
     el.querySelectorAll("[data-mod]").forEach(function (b) {
       b.addEventListener("click", async function () {
         var act = b.getAttribute("data-mod"), id = b.getAttribute("data-id"), key = act + ":" + id;
-        if ((act === "block" || act === "unblock" || act === "rmpost" || act === "rmcircle") && liveMod.armed !== key) { liveMod.armed = key; renderAdmin(); return; }
+        if ((act === "block" || act === "unblock" || act === "rmpost" || act === "rmcircle" || act === "wdel") && liveMod.armed !== key) { liveMod.armed = key; renderAdmin(); return; }
         liveMod.armed = ""; b.disabled = true;
         var err = null;
         if (act === "handled" || act === "dismissed") { err = (await sb.from("reports").update({ status: act }).eq("id", id)).error; }
+        else if (act === "wdel") { err = (await sb.from("waitlist").delete().eq("id", id)).error; } // suppression d'une inscription (demande de la personne)
         else if (act === "rmpost" || act === "rmcircle") { // retirer une publication ou un Circle signale (le serveur autorise l'admin a supprimer ces contenus)
           try { await dbNs.collection(act === "rmpost" ? "posts" : "circles").doc(id).delete(); } catch (e2) { err = e2; }
           if (!err && b.getAttribute("data-rep")) await sb.from("reports").update({ status: "handled" }).eq("id", b.getAttribute("data-rep")); }
@@ -5330,8 +5344,68 @@
     }
   }
 
+  // ---------- liste d'attente privee : ouverte seulement par l'adresse ?waitlist=1 (aucun lien dans le site) ----------
+  var WL_VERSION = "v1-2026-11-30"; // version du texte de consentement, enregistree avec chaque inscription
+  var WL = {"fr": {"title": "Liste d'attente", "intro": "NANE est un réseau professionnel pour les talents afrodescendants, en français, allemand et anglais. Laissez vos coordonnées pour être prévenu·e à l'ouverture, prévue début 2027.", "name": "Prénom et nom", "country": "Pays de résidence", "profession": "Métier ou domaine", "email": "Adresse e-mail", "note": "Ce que vous attendez de NANE (facultatif)", "choose": "Choisir", "countries": {"DE": "Allemagne", "CH": "Suisse", "FR": "France", "BE": "Belgique", "LU": "Luxembourg", "Autre": "Autre pays"}, "consent": "J'accepte que NANE enregistre ces informations pour m'écrire à l'ouverture du réseau. Mon inscription à un réseau pour afrodescendants peut révéler une origine : je consens expressément à ce traitement.", "dtitle": "Ce que nous faisons de vos données", "points": ["Qui : Nancy Nzita-Nanga et Nella Delva, Tegeler Weg 9b, 10589 Berlin (contact@nanenetworking.com).", "Quelles données : prénom et nom, pays, métier, e-mail, mot facultatif, langue, date et version du consentement. Aucune question sur l'origine, la religion ou la santé.", "Pourquoi : vous écrire à l'ouverture du réseau et mesurer l'intérêt. Seul le nombre total d'inscrits peut figurer dans des dossiers de financement, jamais vos données.", "Où : base de données hébergée à Francfort (UE). Pas de vente, pas de partage, pas d'outil d'e-mailing externe.", "Combien de temps : jusqu'à votre demande de suppression, et au plus tard 12 mois après l'ouverture si vous n'avez pas créé de compte.", "Vos droits : accès, rectification, suppression et retrait du consentement à tout moment, en écrivant à contact@nanenetworking.com. Vous pouvez aussi saisir l'autorité de protection des données de votre pays."], "submit": "Me prévenir à l'ouverture", "sending": "Envoi…", "okTitle": "Merci, vous êtes sur la liste.", "okBody": "Nous vous écrirons à l'ouverture du réseau. Pour retirer votre inscription, écrivez à contact@nanenetworking.com.", "eReq": "Merci de remplir tous les champs obligatoires et de cocher la case.", "eMail": "Cette adresse e-mail ne semble pas valide.", "eGen": "Une erreur est survenue. Réessayez dans un instant ou écrivez à contact@nanenetworking.com."}, "de": {"title": "Warteliste", "intro": "NANE ist ein berufliches Netzwerk für afrodeszendente Talente auf Deutsch, Französisch und Englisch. Hinterlassen Sie Ihre Kontaktdaten, um zum Start Anfang 2027 informiert zu werden.", "name": "Vor- und Nachname", "country": "Wohnland", "profession": "Beruf oder Fachgebiet", "email": "E-Mail-Adresse", "note": "Was Sie von NANE erwarten (freiwillig)", "choose": "Auswählen", "countries": {"DE": "Deutschland", "CH": "Schweiz", "FR": "Frankreich", "BE": "Belgien", "LU": "Luxemburg", "Autre": "Anderes Land"}, "consent": "Ich bin einverstanden, dass NANE diese Angaben speichert, um mich zum Start des Netzwerks zu informieren. Die Anmeldung zu einem Netzwerk für Menschen afrikanischer Herkunft kann eine Herkunft offenlegen; ich willige ausdrücklich in diese Verarbeitung ein.", "dtitle": "Was wir mit Ihren Daten tun", "points": ["Verantwortlich: Nancy Nzita-Nanga und Nella Delva, Tegeler Weg 9b, 10589 Berlin (contact@nanenetworking.com).", "Welche Daten: Vor- und Nachname, Land, Beruf, E-Mail, freiwillige Notiz, Sprache, Datum und Version der Einwilligung. Wir fragen nicht nach Herkunft, Religion oder Gesundheit.", "Wozu: Wir schreiben Ihnen zum Start des Netzwerks und messen das Interesse. In Förderanträgen darf nur die Gesamtzahl der Einträge stehen, nie Ihre Daten.", "Wo: Datenbank in Frankfurt (EU). Kein Verkauf, keine Weitergabe, kein externes E-Mail-Tool.", "Wie lange: bis zu Ihrem Löschwunsch, spätestens 12 Monate nach dem Start, wenn Sie kein Konto angelegt haben.", "Ihre Rechte: Auskunft, Berichtigung, Löschung und Widerruf der Einwilligung jederzeit per E-Mail an contact@nanenetworking.com. Sie können sich auch an die Datenschutzbehörde Ihres Landes wenden."], "submit": "Zum Start benachrichtigen", "sending": "Wird gesendet…", "okTitle": "Danke, Sie stehen auf der Liste.", "okBody": "Wir schreiben Ihnen zum Start des Netzwerks. Um Ihren Eintrag zu löschen, schreiben Sie an contact@nanenetworking.com.", "eReq": "Bitte alle Pflichtfelder ausfüllen und das Kästchen ankreuzen.", "eMail": "Diese E-Mail-Adresse scheint ungültig.", "eGen": "Es ist ein Fehler aufgetreten. Versuchen Sie es gleich noch einmal oder schreiben Sie an contact@nanenetworking.com."}, "en": {"title": "Waitlist", "intro": "NANE is a professional network for Afro-descendant talent, in French, German and English. Leave your details to be told when we open, planned for early 2027.", "name": "First and last name", "country": "Country of residence", "profession": "Job or field", "email": "Email address", "note": "What you expect from NANE (optional)", "choose": "Select", "countries": {"DE": "Germany", "CH": "Switzerland", "FR": "France", "BE": "Belgium", "LU": "Luxembourg", "Autre": "Other country"}, "consent": "I agree that NANE stores this information to contact me when the network opens. Joining a network for Afro-descendant people can reveal an origin, and I expressly consent to this processing.", "dtitle": "What we do with your data", "points": ["Who: Nancy Nzita-Nanga and Nella Delva, Tegeler Weg 9b, 10589 Berlin (contact@nanenetworking.com).", "What data: first and last name, country, job, email, optional note, language, date and version of the consent. We do not ask about origin, religion or health.", "Why: to write to you when the network opens and to measure interest. Only the total number of sign-ups may appear in funding applications, never your data.", "Where: database hosted in Frankfurt (EU). No sale, no sharing, no external emailing tool.", "How long: until you ask us to delete it, and at most 12 months after opening if you have not created an account.", "Your rights: access, correction, deletion and withdrawal of consent at any time by writing to contact@nanenetworking.com. You can also contact the data protection authority of your country."], "submit": "Notify me at launch", "sending": "Sending…", "okTitle": "Thank you, you are on the list.", "okBody": "We will write to you when the network opens. To remove your sign-up, write to contact@nanenetworking.com.", "eReq": "Please fill in all required fields and tick the box.", "eMail": "This email address does not look valid.", "eGen": "Something went wrong. Try again in a moment or write to contact@nanenetworking.com."}};
+  function wlMaybeOpen() {
+    if (!/[?&]waitlist=1(&|$)/.test(location.search)) return;
+    var lang = currentLang, done = false;
+    var st = document.createElement("style");
+    st.textContent = "#wlOverlay{position:fixed;inset:0;z-index:99999;background:#F3F0E8;overflow:auto;padding:24px 16px;font-family:inherit;color:#21184B}" +
+      "#wlOverlay .wl-box{max-width:560px;margin:0 auto;background:#fff;border:1px solid #D9D2BE;border-top:4px solid #C6A15B;border-radius:14px;padding:28px 24px}" +
+      "#wlOverlay h1{margin:0 0 8px;font-size:26px}#wlOverlay p{line-height:1.5}" +
+      "#wlOverlay label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}" +
+      "#wlOverlay input[type=text],#wlOverlay input[type=email],#wlOverlay select,#wlOverlay textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #CFC9E8;border-radius:8px;font:inherit;background:#FBFAFF;color:#21184B}" +
+      "#wlOverlay textarea{min-height:70px}#wlOverlay .wl-lang{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}" +
+      "#wlOverlay .wl-lang button{border:1px solid #CFC9E8;background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:13px;color:#21184B}" +
+      "#wlOverlay .wl-lang button.on{background:#21184B;color:#fff}" +
+      "#wlOverlay .wl-consent{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;line-height:1.45}#wlOverlay .wl-consent input{margin-top:3px;flex:none}" +
+      "#wlOverlay details{margin-top:14px;font-size:13px;line-height:1.5}#wlOverlay summary{cursor:pointer;font-weight:600}#wlOverlay li{margin:6px 0}" +
+      "#wlOverlay .wl-go{margin-top:20px;width:100%;background:#21184B;color:#fff;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:700;cursor:pointer}#wlOverlay .wl-go:disabled{opacity:.6;cursor:default}" +
+      "#wlOverlay .wl-err{color:#9A3324;margin-top:12px;font-size:14px;min-height:18px}#wlOverlay .wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}";
+    document.head.appendChild(st);
+    var root = document.createElement("div"); root.id = "wlOverlay"; document.body.appendChild(root);
+    function draw(keep) {
+      var X = WL[lang], v = keep || {};
+      var opts = '<option value="">' + escapeHtml(X.choose) + '</option>' + Object.keys(X.countries).map(function (k) { return '<option value="' + k + '"' + (v.country === k ? " selected" : "") + '>' + escapeHtml(X.countries[k]) + '</option>'; }).join("");
+      root.innerHTML = '<div class="wl-box"><div class="wl-lang">' + ["fr", "de", "en"].map(function (l) { return '<button type="button" data-l="' + l + '" class="' + (l === lang ? "on" : "") + '">' + l.toUpperCase() + '</button>'; }).join("") + '</div>' +
+        (done ? '<h1>' + escapeHtml(X.okTitle) + '</h1><p>' + escapeHtml(X.okBody) + '</p>' :
+        '<h1>' + escapeHtml(X.title) + '</h1><p>' + escapeHtml(X.intro) + '</p><form id="wlForm" novalidate>' +
+        '<label for="wlName">' + escapeHtml(X.name) + '</label><input type="text" id="wlName" maxlength="120" autocomplete="name" value="' + escapeHtml(v.name || "") + '">' +
+        '<label for="wlCountry">' + escapeHtml(X.country) + '</label><select id="wlCountry">' + opts + '</select>' +
+        '<label for="wlJob">' + escapeHtml(X.profession) + '</label><input type="text" id="wlJob" maxlength="120" value="' + escapeHtml(v.job || "") + '">' +
+        '<label for="wlMail">' + escapeHtml(X.email) + '</label><input type="email" id="wlMail" maxlength="200" autocomplete="email" value="' + escapeHtml(v.mail || "") + '">' +
+        '<label for="wlNote">' + escapeHtml(X.note) + '</label><textarea id="wlNote" maxlength="500">' + escapeHtml(v.note || "") + '</textarea>' +
+        '<div class="wl-hp" aria-hidden="true"><input type="text" id="wlHp" tabindex="-1" autocomplete="off"></div>' +
+        '<label class="wl-consent"><input type="checkbox" id="wlOk"' + (v.ok ? " checked" : "") + '><span>' + escapeHtml(X.consent) + '</span></label>' +
+        '<details><summary>' + escapeHtml(X.dtitle) + '</summary><ul>' + X.points.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join("") + '</ul></details>' +
+        '<div class="wl-err" id="wlErr" role="alert"></div><button type="submit" class="wl-go" id="wlGo">' + escapeHtml(X.submit) + '</button></form>') + '</div>';
+      root.querySelectorAll(".wl-lang button").forEach(function (b) { b.addEventListener("click", function () { var f = document.getElementById("wlForm"); var keep2 = f ? snap() : v; lang = b.getAttribute("data-l"); draw(keep2); }); });
+      var f = document.getElementById("wlForm"); if (f) f.addEventListener("submit", send);
+    }
+    function snap() { return { name: wlv("wlName"), country: wlv("wlCountry"), job: wlv("wlJob"), mail: wlv("wlMail"), note: wlv("wlNote"), ok: document.getElementById("wlOk").checked }; }
+    function wlv(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+    function send(ev) {
+      ev.preventDefault();
+      var X = WL[lang], v = snap(), err = document.getElementById("wlErr"), btn = document.getElementById("wlGo");
+      if (!v.name || v.name.length < 2 || !v.country || !v.job || v.job.length < 2 || !v.mail || !v.ok) { err.textContent = X.eReq; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail)) { err.textContent = X.eMail; return; }
+      if (wlv("wlHp")) { done = true; draw(); return; } // champ piege rempli : on fait semblant que tout va bien
+      err.textContent = ""; btn.disabled = true; btn.textContent = X.sending;
+      var row = { full_name: v.name, country: v.country, profession: v.job, email: v.mail, note: v.note || null, lang: lang, consent_version: WL_VERSION };
+      fetch(SB_URL + "/rest/v1/waitlist", { method: "POST", headers: { "apikey": SB_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" }, body: JSON.stringify(row) })
+        .then(function (r) {
+          if (r.ok || r.status === 409) { done = true; draw(); return; } // 409 : adresse deja inscrite, on ne le dit pas
+          throw new Error("http " + r.status);
+        })
+        .catch(function () { err.textContent = X.eGen; btn.disabled = false; btn.textContent = X.submit; });
+    }
+    draw();
+  }
+
   function naneReveal() { document.documentElement.classList.remove("nane-booting"); } // affiche la page une fois le demarrage termine
-  init().then(naneReveal, naneReveal);
+  init().then(function () { naneReveal(); wlMaybeOpen(); }, function () { naneReveal(); wlMaybeOpen(); });
+
 })();
 </script>
 </body>

@@ -550,6 +550,19 @@
   .msg-bubble { max-width: 70%; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.4; }
   .msg-bubble.mine { align-self: flex-end; background: var(--ink); color: var(--text-on-ink); }
   .msg-bubble.theirs { align-self: flex-start; background: #fff; border: 1px solid var(--line); color: var(--text-on-paper); }
+  .msg-bubble.deleted { font-style: italic; opacity: .7; }
+  .msg-tools, .cm-tools { display: flex; gap: 10px; margin-top: 4px; }
+  .msg-tools button, .cm-tools button { background: none; border: 0; padding: 0; font: inherit; font-size: 11px; opacity: .75; cursor: pointer; text-decoration: underline; color: inherit; }
+  .msg-edited { font-size: 11px; opacity: .65; margin-left: 6px; }
+  .msg-media img, .msg-media video { display: block; max-width: 100%; max-height: 260px; border-radius: 8px; margin-bottom: 6px; }
+  .msg-media .msg-wait { font-size: 12px; opacity: .7; padding: 6px 0; }
+  .msg-edit-row { display: flex; gap: 6px; align-items: center; }
+  .msg-edit-row input { flex: 1 1 auto; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 13px; color: var(--text-on-paper); }
+  .attach-btn { border: 1px solid var(--line); background: #fff; border-radius: var(--radius-s); padding: 0 12px; cursor: pointer; font-size: 18px; line-height: 1; }
+  .attach-prev { display: flex; align-items: center; gap: 10px; padding: 0 20px 10px; font-size: 12px; color: var(--text-on-paper-dim); }
+  .attach-prev img { height: 48px; border-radius: 6px; }
+  .attach-prev button { background: none; border: 0; cursor: pointer; text-decoration: underline; font: inherit; color: inherit; }
+  .pe-input { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
   .thread-input-row { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); }
   .thread-input-row input {
     flex: 1 1 auto; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 10px 13px;
@@ -1269,9 +1282,9 @@
 
         <h3 id="legalData" class="i18n" data-fr="Vos données" data-de="Ihre Daten" data-en="Your data"></h3>
         <ul class="i18n-html"
-          data-fr="<li>Nous demandons uniquement des informations professionnelles. Aucun champ sur l&#x27;origine ethnique ou la couleur de peau.</li><li>Les informations de votre profil sont visibles par les membres du réseau.</li><li>Vous pouvez modifier votre profil ou le supprimer à tout moment depuis « Mon profil ». La suppression efface votre profil, vos publications, commentaires, mentions J&#x27;aime, connexions et messages.</li><li>Hébergement : serveurs en Europe (Francfort). Aucun suivi publicitaire ni outil de mesure : seule la session de connexion est gardée sur votre appareil.</li><li>Vous pouvez exporter vos données (droit à la portabilité) avec le bouton « Télécharger mes données » dans les paramètres de votre compte.</li><li>Applicable : RGPD (UE) et nLPD (Suisse).</li><li>Messagerie : Sur le site, seules les deux personnes d&#x27;une conversation peuvent lire ses messages. L&#x27;équipe n&#x27;y accède pas depuis le site ; un accès technique n&#x27;a lieu qu&#x27;en cas de signalement ou d&#x27;obligation légale. Évitez d&#x27;y partager des informations très sensibles.</li><li>Pour toute question sur vos données : contact@nanenetworking.com.</li><li>Bei Fragen zu Ihren Daten: contact@nanenetworking.com.</li><li>For any question about your data: contact@nanenetworking.com.</li>"
-          data-de="<li>Wir erfragen nur berufliche Angaben. Kein Feld zu ethnischer Herkunft oder Hautfarbe.</li><li>Die Angaben in Ihrem Profil sind für Mitglieder des Netzwerks sichtbar.</li><li>Sie können Ihr Profil jederzeit unter „Mein Profil“ ändern oder löschen. Die Löschung entfernt Ihr Profil, Ihre Beiträge, Kommentare, Likes, Verbindungen und Nachrichten.</li><li>Hosting: Server in Europa (Frankfurt). Keine Werbe-Tracker und keine Messwerkzeuge: Nur die Anmeldesitzung wird auf Ihrem Gerät gespeichert.</li><li>Sie können Ihre Daten (Recht auf Datenübertragbarkeit) mit der Schaltfläche „Meine Daten herunterladen“ in den Kontoeinstellungen exportieren.</li><li>Anwendbar: DSGVO (EU) und revDSG (Schweiz).</li><li>Nachrichten: Auf der Website können nur die beiden Personen einer Unterhaltung ihre Nachrichten lesen. Das Team hat über die Website keinen Zugriff; ein technischer Zugriff erfolgt nur bei einer Meldung oder aufgrund gesetzlicher Pflicht. Teilen Sie hier keine hochsensiblen Informationen.</li>"
-          data-en="<li>We only ask for professional information. No field about ethnic origin or skin colour.</li><li>Your profile information is visible to members of the network.</li><li>You can edit or delete your profile at any time from “My profile”. Deletion removes your profile, posts, comments, likes, connections and messages.</li><li>Hosting: servers in Europe (Frankfurt). No advertising tracking or analytics tools: only the login session is kept on your device.</li><li>You can export your data (right to data portability) with the “Download my data” button in your account settings.</li><li>Applicable: GDPR (EU) and nFADP (Switzerland).</li><li>Messaging: On the site, only the two people in a conversation can read its messages. The team has no access through the site; technical access happens only after a report or where required by law. Avoid sharing highly sensitive information here.</li>"></ul>
+          data-fr="<li>Nous demandons uniquement des informations professionnelles. Aucun champ sur l&#x27;origine ethnique ou la couleur de peau.</li><li>Les informations de votre profil sont visibles par les membres du réseau.</li><li>Vous pouvez modifier votre profil ou le supprimer à tout moment depuis « Mon profil ». La suppression efface votre profil, vos publications, commentaires, mentions J&#x27;aime, connexions et messages. Les Circles et les événements que vous avez créés restent disponibles pour les autres membres, sans votre nom.</li><li>Photos et vidéos : elles sont enregistrées à Francfort, visibles uniquement par les deux personnes de la conversation, et supprimées avec le message ou avec votre compte.</li><li>Hébergement : serveurs en Europe (Francfort). Aucun suivi publicitaire ni outil de mesure : seule la session de connexion est gardée sur votre appareil.</li><li>Vous pouvez exporter vos données (droit à la portabilité) avec le bouton « Télécharger mes données » dans les paramètres de votre compte.</li><li>Applicable : RGPD (UE) et nLPD (Suisse).</li><li>Messagerie : Sur le site, seules les deux personnes d&#x27;une conversation peuvent lire ses messages. L&#x27;équipe n&#x27;y accède pas depuis le site ; un accès technique n&#x27;a lieu qu&#x27;en cas de signalement ou d&#x27;obligation légale. Évitez d&#x27;y partager des informations très sensibles.</li><li>Pour toute question sur vos données : contact@nanenetworking.com.</li><li>Bei Fragen zu Ihren Daten: contact@nanenetworking.com.</li><li>For any question about your data: contact@nanenetworking.com.</li>"
+          data-de="<li>Wir erfragen nur berufliche Angaben. Kein Feld zu ethnischer Herkunft oder Hautfarbe.</li><li>Die Angaben in Ihrem Profil sind für Mitglieder des Netzwerks sichtbar.</li><li>Sie können Ihr Profil jederzeit unter „Mein Profil“ ändern oder löschen. Die Löschung entfernt Ihr Profil, Ihre Beiträge, Kommentare, Likes, Verbindungen und Nachrichten. Die von Ihnen erstellten Circles und Veranstaltungen bleiben für andere Mitglieder erhalten, ohne Ihren Namen.</li><li>Fotos und Videos: Sie werden in Frankfurt gespeichert, sind nur für die beiden Personen der Unterhaltung sichtbar und werden mit der Nachricht oder mit Ihrem Konto gelöscht.</li><li>Hosting: Server in Europa (Frankfurt). Keine Werbe-Tracker und keine Messwerkzeuge: Nur die Anmeldesitzung wird auf Ihrem Gerät gespeichert.</li><li>Sie können Ihre Daten (Recht auf Datenübertragbarkeit) mit der Schaltfläche „Meine Daten herunterladen“ in den Kontoeinstellungen exportieren.</li><li>Anwendbar: DSGVO (EU) und revDSG (Schweiz).</li><li>Nachrichten: Auf der Website können nur die beiden Personen einer Unterhaltung ihre Nachrichten lesen. Das Team hat über die Website keinen Zugriff; ein technischer Zugriff erfolgt nur bei einer Meldung oder aufgrund gesetzlicher Pflicht. Teilen Sie hier keine hochsensiblen Informationen.</li>"
+          data-en="<li>We only ask for professional information. No field about ethnic origin or skin colour.</li><li>Your profile information is visible to members of the network.</li><li>You can edit or delete your profile at any time from “My profile”. Deletion removes your profile, posts, comments, likes, connections and messages. The Circles and events you created stay available to other members, without your name.</li><li>Photos and videos: they are stored in Frankfurt, visible only to the two people in the conversation, and deleted with the message or with your account.</li><li>Hosting: servers in Europe (Frankfurt). No advertising tracking or analytics tools: only the login session is kept on your device.</li><li>You can export your data (right to data portability) with the “Download my data” button in your account settings.</li><li>Applicable: GDPR (EU) and nFADP (Switzerland).</li><li>Messaging: On the site, only the two people in a conversation can read its messages. The team has no access through the site; technical access happens only after a report or where required by law. Avoid sharing highly sensitive information here.</li>"></ul>
         <p class="draft i18n" data-fr="Version de travail pour le prototype. Le texte définitif (politique de confidentialité, conditions d&#x27;utilisation) sera rédigé avec une juriste avant tout lancement public." data-de="Arbeitsfassung für den Prototyp. Der endgültige Text (Datenschutzerklärung, Nutzungsbedingungen) wird vor einem öffentlichen Start mit einer Juristin erstellt." data-en="Working version for the prototype. The final text (privacy policy, terms of use) will be drafted with a lawyer before any public launch."></p>
       </div>
     </section>
@@ -1305,7 +1318,7 @@
         <details class="faq-item"><summary class="i18n" data-fr="L&#x27;inscription est-elle gratuite ?" data-de="Ist die Anmeldung kostenlos?" data-en="Is signing up free?"></summary><p class="i18n" data-fr="Oui, l&#x27;inscription est gratuite dans la version de test." data-de="Ja, die Anmeldung ist in der Testversion kostenlos." data-en="Yes, signing up is free in the test version."></p></details>
         <details class="faq-item"><summary class="i18n" data-fr="Quelles données demandez-vous ?" data-de="Welche Daten erfragen Sie?" data-en="What data do you ask for?"></summary><p class="i18n" data-fr="Uniquement des informations professionnelles. Aucun champ ne porte sur l&#x27;origine ethnique ou la couleur de peau. Les informations de votre profil sont visibles par les membres du réseau." data-de="Nur berufliche Angaben. Kein Feld fragt nach ethnischer Herkunft oder Hautfarbe. Die Angaben in Ihrem Profil sind für Mitglieder des Netzwerks sichtbar." data-en="Only professional information. No field asks about ethnic origin or skin colour. Your profile information is visible to members of the network."></p></details>
         <details class="faq-item"><summary class="i18n" data-fr="Mes messages sont-ils privés ?" data-de="Sind meine Nachrichten privat?" data-en="Are my messages private?"></summary><p class="i18n" data-fr="Oui. Sur le site, seules les deux personnes d&#x27;une conversation peuvent lire ses messages. L&#x27;équipe n&#x27;y accède pas depuis le site ; un accès technique n&#x27;a lieu qu&#x27;en cas de signalement ou d&#x27;obligation légale. Évitez d&#x27;y partager des informations très sensibles." data-de="Ja. Auf der Website können nur die beiden Personen einer Unterhaltung ihre Nachrichten lesen. Das Team hat über die Website keinen Zugriff; ein technischer Zugriff erfolgt nur bei einer Meldung oder aufgrund gesetzlicher Pflicht. Teilen Sie hier keine hochsensiblen Informationen." data-en="Yes. On the site, only the two people in a conversation can read its messages. The team has no access through the site; technical access happens only after a report or where required by law. Avoid sharing highly sensitive information here."></p></details>
-        <details class="faq-item"><summary class="i18n" data-fr="Comment supprimer mon profil ?" data-de="Wie lösche ich mein Profil?" data-en="How do I delete my profile?"></summary><p class="i18n" data-fr="À tout moment depuis « Mon profil ». La suppression efface votre profil, vos publications, commentaires, mentions J&#x27;aime, connexions et messages." data-de="Jederzeit unter „Mein Profil“. Die Löschung entfernt Ihr Profil, Ihre Beiträge, Kommentare, Likes, Verbindungen und Nachrichten." data-en="At any time from “My profile”. Deletion removes your profile, posts, comments, likes, connections and messages."></p></details>
+        <details class="faq-item"><summary class="i18n" data-fr="Comment supprimer mon profil ?" data-de="Wie lösche ich mein Profil?" data-en="How do I delete my profile?"></summary><p class="i18n" data-fr="À tout moment depuis « Mon profil ». La suppression efface votre profil, vos publications, commentaires, mentions J&#x27;aime, connexions et messages. Les Circles et les événements que vous avez créés restent disponibles pour les autres membres, sans votre nom." data-de="Jederzeit unter „Mein Profil“. Die Löschung entfernt Ihr Profil, Ihre Beiträge, Kommentare, Likes, Verbindungen und Nachrichten. Die von Ihnen erstellten Circles und Veranstaltungen bleiben für andere Mitglieder erhalten, ohne Ihren Namen." data-en="At any time from “My profile”. Deletion removes your profile, posts, comments, likes, connections and messages. The Circles and events you created stay available to other members, without your name."></p></details>
         <details class="faq-item"><summary class="i18n" data-fr="Comment signaler un contenu ?" data-de="Wie melde ich einen Inhalt?" data-en="How do I report content?"></summary><p class="i18n" data-fr="Chaque profil, publication, événement et Circle, ainsi que chaque message reçu, a un lien « Signaler ». Si vous signalez un message privé, son texte est transmis à l&#x27;équipe ; les autres messages restent lisibles par vous deux seulement. Les signalements sont lus par l&#x27;équipe, qui répond en principe sous 48 h. La personne signalée n&#x27;est pas informée de qui a fait le signalement." data-de="Jedes Profil, jeder Beitrag, jede Veranstaltung und jeder Circle sowie jede erhaltene Nachricht hat einen Link „Melden“. Wenn Sie eine private Nachricht melden, wird ihr Text an das Team übermittelt; alle anderen Nachrichten bleiben nur für Sie beide lesbar. Meldungen werden vom Team gelesen, das in der Regel innerhalb von 48 Stunden antwortet. Die gemeldete Person erfährt nicht, wer die Meldung gemacht hat." data-en="Every profile, post, event and Circle, and every message you receive, has a “Report” link. If you report a private message, its text is sent to the team; all other messages stay readable by the two of you only. Reports are read by the team, who normally reply within 48 hours. The reported person is not told who made the report."></p></details>
         <details class="faq-item"><summary class="i18n" data-fr="NANE vérifie-t-elle les profils ?" data-de="Prüft NANE die Profile?" data-en="Does NANE verify profiles?"></summary><p class="i18n" data-fr="Non. NANE ne vérifie ni l&#x27;identité, ni les qualifications, ni les déclarations des membres, et les badges ne sont pas une garantie. Soyez prudent·e : rencontrez-vous dans des lieux publics et n&#x27;envoyez jamais d&#x27;argent à une personne que vous ne connaissez pas." data-de="Nein. NANE prüft weder Identität noch Qualifikationen oder Angaben der Mitglieder, und Badges sind keine Garantie. Seien Sie vorsichtig: Treffen Sie sich an öffentlichen Orten und senden Sie Personen, die Sie nicht kennen, niemals Geld." data-en="No. NANE does not check members&#x27; identity, qualifications or statements, and badges are not a guarantee. Be careful: meet in public places and never send money to someone you do not know."></p></details>
         <p class="faq-more i18n" data-fr="Une autre question ? Passez par la page Contact." data-de="Noch eine Frage? Nutzen Sie die Kontaktseite." data-en="Another question? Use the Contact page."></p>
@@ -1801,7 +1814,7 @@
       profileUnavailable: "La création de profil n'est pas disponible dans cette vue.",
       greeting: "Bonjour ", greetingFallback: "vous",
       feedEmptyTitle: "Aucune publication pour l'instant", feedEmptyBody: "Sois la première personne à partager quelque chose.",
-      sendMessage: "Envoyer un message", reportLink: "Signaler", reportTitle: "Signaler ce contenu", reportReason: "Motif", reportComment: "Précisions (facultatif)", reportSend: "Envoyer le signalement", reportThanks: "Merci. Le signalement a été transmis à l'équipe.", reportReasons: ["Harcèlement", "Usurpation d'identité", "Contenu inapproprié ou discriminatoire", "Spam ou arnaque", "Autre"], deleteTitle: "Supprimer mon profil", deleteBody: "Cette action efface définitivement votre profil et vos publications.", deleteConfirm: "Supprimer définitivement votre profil et vos publications ?", deleted: "Profil supprimé.", 
+      sendMessage: "Envoyer un message", reportLink: "Signaler", reportTitle: "Signaler ce contenu", reportReason: "Motif", reportComment: "Précisions (facultatif)", reportSend: "Envoyer le signalement", reportThanks: "Merci. Le signalement a été transmis à l'équipe.", reportReasons: ["Harcèlement", "Usurpation d'identité", "Contenu inapproprié ou discriminatoire", "Spam ou arnaque", "Autre"], deleteTitle: "Supprimer mon profil", deleteBody: "Cette action efface définitivement votre profil et vos publications. Les Circles et les événements que vous avez créés restent, sans votre nom.", deleteConfirm: "Supprimer définitivement votre profil et vos publications ?", deleted: "Profil supprimé.", 
       newConvoPlaceholder: "Choisir une personne…",
       noConversations: "Aucune conversation pour l'instant.",
       pickConversation: "Sélectionne une conversation ou démarre une nouvelle discussion.",
@@ -1826,7 +1839,7 @@
       profileUnavailable: "Die Profilerstellung ist in dieser Ansicht nicht verfügbar.",
       greeting: "Hallo ", greetingFallback: "",
       feedEmptyTitle: "Noch keine Beiträge", feedEmptyBody: "Sei die erste Person, die etwas teilt.",
-      sendMessage: "Nachricht senden", reportLink: "Melden", reportTitle: "Inhalt melden", reportReason: "Grund", reportComment: "Details (optional)", reportSend: "Meldung senden", reportThanks: "Danke. Die Meldung wurde an das Team weitergeleitet.", reportReasons: ["Belästigung", "Identitätsmissbrauch", "Unangemessener oder diskriminierender Inhalt", "Spam oder Betrug", "Sonstiges"], deleteTitle: "Mein Profil löschen", deleteBody: "Dadurch werden Ihr Profil und Ihre Beiträge endgültig gelöscht.", deleteConfirm: "Profil und Beiträge endgültig löschen?", deleted: "Profil gelöscht.", 
+      sendMessage: "Nachricht senden", reportLink: "Melden", reportTitle: "Inhalt melden", reportReason: "Grund", reportComment: "Details (optional)", reportSend: "Meldung senden", reportThanks: "Danke. Die Meldung wurde an das Team weitergeleitet.", reportReasons: ["Belästigung", "Identitätsmissbrauch", "Unangemessener oder diskriminierender Inhalt", "Spam oder Betrug", "Sonstiges"], deleteTitle: "Mein Profil löschen", deleteBody: "Dadurch werden Ihr Profil und Ihre Beiträge endgültig gelöscht. Von Ihnen erstellte Circles und Veranstaltungen bleiben ohne Ihren Namen erhalten.", deleteConfirm: "Profil und Beiträge endgültig löschen?", deleted: "Profil gelöscht.", 
       newConvoPlaceholder: "Person auswählen…",
       noConversations: "Noch keine Unterhaltungen.",
       pickConversation: "Wählen Sie eine Unterhaltung oder starten Sie eine neue.",
@@ -1851,7 +1864,7 @@
       profileUnavailable: "Profile creation isn't available in this view.",
       greeting: "Hi ", greetingFallback: "there",
       feedEmptyTitle: "No posts yet", feedEmptyBody: "Be the first person to share something.",
-      sendMessage: "Send a message", reportLink: "Report", reportTitle: "Report this content", reportReason: "Reason", reportComment: "Details (optional)", reportSend: "Send report", reportThanks: "Thank you. The report has been sent to the team.", reportReasons: ["Harassment", "Impersonation", "Inappropriate or discriminatory content", "Spam or scam", "Other"], deleteTitle: "Delete my profile", deleteBody: "This permanently erases your profile and your posts.", deleteConfirm: "Permanently delete your profile and posts?", deleted: "Profile deleted.", 
+      sendMessage: "Send a message", reportLink: "Report", reportTitle: "Report this content", reportReason: "Reason", reportComment: "Details (optional)", reportSend: "Send report", reportThanks: "Thank you. The report has been sent to the team.", reportReasons: ["Harassment", "Impersonation", "Inappropriate or discriminatory content", "Spam or scam", "Other"], deleteTitle: "Delete my profile", deleteBody: "This permanently erases your profile and your posts. Circles and events you created stay, without your name.", deleteConfirm: "Permanently delete your profile and posts?", deleted: "Profile deleted.", 
       newConvoPlaceholder: "Choose a person…",
       noConversations: "No conversations yet.",
       pickConversation: "Pick a conversation or start a new one.",
@@ -2963,7 +2976,7 @@
     if (msgEl) msgEl.textContent = T("Suppression en cours…", "Löschen läuft…", "Deleting…");
     if (LIVE) { // mode reel : la fonction serveur efface le compte et tout ce qui lui est lie, puis on ferme la session
       db0 && (db0.disabled = true);
-      sb.rpc("delete_my_account").then(function (r) {
+      purgeMyMedia().then(function () { return sb.rpc("delete_my_account"); }).then(function (r) {
         if (r.error) throw r.error;
         return sb.auth.signOut({ scope: "local" }).catch(function () { });
       }).then(function () {
@@ -3035,6 +3048,7 @@
   }
   function T(fr, de, en) { return currentLang === "de" ? de : currentLang === "en" ? en : fr; }
   var allLikes = [], allComments = [], openComments = {}, drafts = {}, composerImage = "";
+  var editingPost = {}, editingComment = {}; // publications et commentaires en cours de modification (identifiant -> texte)
   function resizeImage(file, maxSide, quality) {
     return new Promise(function (resolve, reject) {
       var img = new Image(), url = URL.createObjectURL(file);
@@ -3515,7 +3529,7 @@
   function liveModHtml() { // cartes Signalements et Comptes
     var loc = { fr: "fr-FR", de: "de-DE", en: "en-GB" }[currentLang] || "fr-FR";
     function when(x) { try { return new Date(x).toLocaleDateString(loc, { day: "2-digit", month: "short", year: "numeric" }); } catch (e) { return ""; } }
-    var TY = { profile: T("Profil", "Profil", "Profile"), post: T("Publication", "Beitrag", "Post"), circle: "Circle", event: T("Événement", "Veranstaltung", "Event"), message: T("Message", "Nachricht", "Message"), job: T("Offre", "Angebot", "Job") };
+    var TY = { profile: T("Profil", "Profil", "Profile"), post: T("Publication", "Beitrag", "Post"), comment: T("Commentaire", "Kommentar", "Comment"), circle: "Circle", event: T("Événement", "Veranstaltung", "Event"), message: T("Message", "Nachricht", "Message"), job: T("Offre", "Angebot", "Job") };
     function btn(act, id, label, extra) { var key = act + ":" + id; var armed = liveMod.armed === key; return '<button class="btn btn-ghost btn-small" data-mod="' + act + '" data-id="' + escapeHtml(id) + '"' + (extra || "") + '>' + escapeHtml(armed ? T("Confirmer ?", "Bestätigen?", "Confirm?") : label) + '</button> '; }
     var h = '<div class="st-card"><h2>' + escapeHtml(T("Signalements", "Meldungen", "Reports")) + '</h2>';
     if (liveMod.reports === null) h += '<p class="sub">…</p>';
@@ -3535,6 +3549,7 @@
         var extraBtns = "";
         if (r.target_type === "circle") extraBtns = ci ? btn("rmcircle", ci.id, T("Retirer le Circle", "Circle entfernen", "Remove Circle"), repAttr) + (ci.authorId && ci.authorId !== selfId ? btn("block", ci.authorId, T("Bloquer le créateur", "Ersteller sperren", "Block creator"), repAttr) : "") : '<span class="rc-sub">' + escapeHtml(T("Circle déjà retiré ou introuvable.", "Circle bereits entfernt oder nicht gefunden.", "Circle already removed or not found.")) + '</span> ';
         if (r.target_type === "message" && r.target_id && r.target_id !== selfId) extraBtns = btn("block", r.target_id, T("Bloquer l'expéditeur", "Absender sperren", "Block sender"), repAttr);
+        if (r.target_type === "comment") { var cmo = allComments.filter(function (x) { return x.__id === r.target_id; })[0]; extraBtns = cmo ? btn("rmcomment", cmo.__id, T("Retirer le commentaire", "Kommentar entfernen", "Remove comment"), repAttr) + (cmo.authorId && cmo.authorId !== selfId ? btn("block", cmo.authorId, T("Bloquer l'auteur", "Autor sperren", "Block author"), repAttr) : "") : '<span class="rc-sub">' + escapeHtml(T("Commentaire déjà retiré ou introuvable.", "Kommentar bereits entfernt oder nicht gefunden.", "Comment already removed or not found.")) + '</span> '; }
         h += '<div class="adm-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px"><div class="rc-info" style="flex:1;min-width:240px"><div class="rc-name" style="cursor:default">' + escapeHtml(TY[r.target_type] || r.target_type) + ' · ' + escapeHtml(when(r.created_at)) + '</div>' +
           '<div class="rc-sub" style="white-space:normal">' + escapeHtml(r.reason) + '</div></div><div>' +
           (r.target_type === "profile" && r.target_id && r.target_id !== selfId ? btn("block", r.target_id, T("Bloquer le compte", "Konto sperren", "Block account"), ' data-rep="' + escapeHtml(r.id) + '"') : "") +
@@ -3567,13 +3582,13 @@
     el.querySelectorAll("[data-mod]").forEach(function (b) {
       b.addEventListener("click", async function () {
         var act = b.getAttribute("data-mod"), id = b.getAttribute("data-id"), key = act + ":" + id;
-        if ((act === "block" || act === "unblock" || act === "rmpost" || act === "rmcircle" || act === "wdel") && liveMod.armed !== key) { liveMod.armed = key; renderAdmin(); return; }
+        if ((act === "block" || act === "unblock" || act === "rmpost" || act === "rmcircle" || act === "rmcomment" || act === "wdel") && liveMod.armed !== key) { liveMod.armed = key; renderAdmin(); return; }
         liveMod.armed = ""; b.disabled = true;
         var err = null;
         if (act === "handled" || act === "dismissed") { err = (await sb.from("reports").update({ status: act }).eq("id", id)).error; }
         else if (act === "wdel") { err = (await sb.from("waitlist").delete().eq("id", id)).error; } // suppression d'une inscription (demande de la personne)
-        else if (act === "rmpost" || act === "rmcircle") { // retirer une publication ou un Circle signale (le serveur autorise l'admin a supprimer ces contenus)
-          try { await dbNs.collection(act === "rmpost" ? "posts" : "circles").doc(id).delete(); } catch (e2) { err = e2; }
+        else if (act === "rmpost" || act === "rmcircle" || act === "rmcomment") { // retirer une publication ou un Circle signale (le serveur autorise l'admin a supprimer ces contenus)
+          try { await dbNs.collection(act === "rmpost" ? "posts" : act === "rmcomment" ? "comments" : "circles").doc(id).delete(); } catch (e2) { err = e2; }
           if (!err && b.getAttribute("data-rep")) await sb.from("reports").update({ status: "handled" }).eq("id", b.getAttribute("data-rep")); }
         else { err = (await sb.rpc("admin_set_blocked", { target: id, flag: act === "block" })).error;
           if (!err && b.getAttribute("data-rep")) await sb.from("reports").update({ status: "handled" }).eq("id", b.getAttribute("data-rep")); }
@@ -3822,10 +3837,13 @@
     var open = !!openComments[p.__id];
     var h = '<div class="post-card" data-id="' + p.__id + '"><div class="post-top">' + avatarHtml("pc-avatar", p.authorName, photoOf(p.authorId)) +
       '<div><div class="post-meta-name">' + escapeHtml(p.authorName || "") + '</div>' +
-      '<div class="post-meta-time">' + escapeHtml(formatTime(p.createdAt)) + '</div></div>' +
+      '<div class="post-meta-time">' + escapeHtml(formatTime(p.createdAt) + (p.editedAt ? " · " + T("modifié", "bearbeitet", "edited") : "")) + '</div></div>' +
       (p.authorId && p.authorId !== selfId ? '<button class="report-link" data-i="' + i + '">' + escapeHtml(t("reportLink")) + '</button>' : '') +
+      (p.authorId && p.authorId === selfId && !p.repost && !p.event && editingPost[p.__id] === undefined ? '<button class="report-link edit-post" data-i="' + i + '">' + escapeHtml(T("Modifier", "Bearbeiten", "Edit")) + '</button>' : '') +
       (p.authorId && p.authorId === selfId ? '<button class="report-link del-post" data-i="' + i + '">' + escapeHtml(T("Supprimer", "Löschen", "Delete")) + '</button>' : (typeof isAdmin === "function" && isAdmin() ? '<button class="report-link del-post" data-i="' + i + '">' + escapeHtml(T("Retirer (admin)", "Entfernen (Admin)", "Remove (admin)")) + '</button>' : '')) + '</div>';
-    if (p.content) h += '<div class="post-text">' + escapeHtml(p.content) + '</div>';
+    if (editingPost[p.__id] !== undefined) h += '<div class="post-text"><textarea class="pe-input" data-i="' + i + '" rows="4" maxlength="3000">' + escapeHtml(editingPost[p.__id]) + '</textarea>' +
+      '<div style="margin-top:6px"><button class="btn btn-primary btn-small pe-save" data-i="' + i + '">' + escapeHtml(T("Enregistrer", "Speichern", "Save")) + '</button> <button class="btn btn-ghost btn-small pe-cancel" data-i="' + i + '">' + escapeHtml(T("Annuler", "Abbrechen", "Cancel")) + '</button></div></div>';
+    else if (p.content) h += '<div class="post-text">' + escapeHtml(p.content) + '</div>';
     if (safeImg(p.image)) h += '<img class="post-img" src="' + safeImg(p.image) + '" alt="">';
     if (p.event) h += '<div class="repost-box" style="cursor:pointer" data-evgoto="' + escapeHtml(p.event.id || "") + '">' + (safeImg(p.event.image) ? '<img class="post-img" src="' + safeImg(p.event.image) + '" alt="">' : '') +
       '<div class="evm-date">' + escapeHtml(((p.event.date || "") + (p.event.time ? " · " + p.event.time : "")).toUpperCase()) + '</div><div class="post-meta-name">' + escapeHtml(p.event.title || "") + '</div><div class="post-meta-time">' + escapeHtml(p.event.place || "") + '</div>' +
@@ -3843,7 +3861,16 @@
     if (open) {
       h += '<div class="comments">' + comments.map(function (c) {
         return '<div class="cm">' + avatarHtml("pc-avatar cm-av", c.authorName, photoOf(c.authorId)) +
-          '<div class="cm-body"><b>' + escapeHtml(c.authorName || "") + '</b><div>' + escapeHtml(c.content || "") + '</div></div></div>';
+          '<div class="cm-body"><b>' + escapeHtml(c.authorName || "") + '</b>' +
+          (editingComment[c.__id] !== undefined
+            ? '<div class="msg-edit-row"><input type="text" class="ce-input" data-cid="' + escapeHtml(c.__id) + '" maxlength="500" value="' + escapeHtml(editingComment[c.__id]) + '">' +
+              '<button class="btn btn-primary btn-small" data-cact="save" data-cid="' + escapeHtml(c.__id) + '">OK</button>' +
+              '<button class="btn btn-ghost btn-small" data-cact="cancel" data-cid="' + escapeHtml(c.__id) + '" aria-label="' + escapeHtml(T("Annuler", "Abbrechen", "Cancel")) + '">×</button></div>'
+            : '<div>' + escapeHtml(c.content || "") + (c.editedAt ? '<span class="msg-edited">' + escapeHtml(T("modifié", "bearbeitet", "edited")) + '</span>' : '') + '</div>' +
+              '<div class="cm-tools">' + (c.authorId && c.authorId === selfId
+                ? '<button data-cact="edit" data-cid="' + escapeHtml(c.__id) + '">' + escapeHtml(T("Modifier", "Bearbeiten", "Edit")) + '</button><button data-cact="del" data-cid="' + escapeHtml(c.__id) + '">' + escapeHtml(T("Supprimer", "Löschen", "Delete")) + '</button>'
+                : (c.authorId ? '<button data-cact="rep" data-cid="' + escapeHtml(c.__id) + '">' + escapeHtml(T("Signaler", "Melden", "Report")) + '</button>' : '')) + '</div>') +
+          '</div></div>';
       }).join("") +
         '<div class="cm-new"><input type="text" class="c-input" data-i="' + i + '" maxlength="500" value="' + escapeHtml(drafts[p.__id] || "") + '" placeholder="' + escapeHtml(T("Écrire un commentaire…", "Kommentar schreiben…", "Write a comment…")) + '">' +
         '<button class="btn btn-primary btn-small c-send" data-i="' + i + '">' + escapeHtml(T("Envoyer", "Senden", "Send")) + '</button></div></div>';
@@ -3879,9 +3906,12 @@
       return;
     }
     var focusId = document.activeElement && document.activeElement.classList.contains("c-input") ? document.activeElement.closest(".post-card").getAttribute("data-id") : null;
+    var keepEd = document.activeElement && (document.activeElement.classList.contains("pe-input") || document.activeElement.classList.contains("ce-input")) && document.activeElement.closest(".post-card")
+      ? { sel: document.activeElement.classList.contains("pe-input") ? ".pe-input" : ".ce-input", id: document.activeElement.closest(".post-card").getAttribute("data-id") } : null;
     body.innerHTML = allPosts.map(postHtml).join("");
+    if (keepEd) { var edEl = body.querySelector('.post-card[data-id="' + keepEd.id + '"] ' + keepEd.sel); if (edEl) { edEl.focus(); try { edEl.setSelectionRange(edEl.value.length, edEl.value.length); } catch (x) { } } }
     if (focusId) { var f = body.querySelector('.post-card[data-id="' + focusId + '"] .c-input'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }
-    body.querySelectorAll(".report-link:not(.del-post)").forEach(function (b) {
+    body.querySelectorAll(".report-link:not(.del-post):not(.edit-post)").forEach(function (b) {
       b.addEventListener("click", function () {
         var p = allPosts[+b.getAttribute("data-i")];
         openReport("post", p.__id, p.authorName, p.content);
@@ -3894,6 +3924,45 @@
         dbNs.collection("posts").doc(p.__id).delete().catch(toastErr);
       });
     });
+    body.querySelectorAll(".edit-post").forEach(function (b) { // modifier sa publication
+      b.addEventListener("click", function () { var p = allPosts[+b.getAttribute("data-i")]; editingPost[p.__id] = p.content || ""; renderFeed(); });
+    });
+    body.querySelectorAll(".pe-input").forEach(function (ta) {
+      ta.addEventListener("input", function () { editingPost[allPosts[+ta.getAttribute("data-i")].__id] = ta.value; });
+    });
+    body.querySelectorAll(".pe-cancel").forEach(function (b) {
+      b.addEventListener("click", function () { delete editingPost[allPosts[+b.getAttribute("data-i")].__id]; renderFeed(); });
+    });
+    body.querySelectorAll(".pe-save").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = allPosts[+b.getAttribute("data-i")], v = (editingPost[p.__id] || "").trim();
+        if (!v) return;
+        b.disabled = true;
+        dbNs.collection("posts").doc(p.__id).update({ content: v, editedAt: Date.now() })
+          .then(function () { delete editingPost[p.__id]; renderFeed(); })
+          .catch(function (e) { b.disabled = false; toastErr(e); });
+      });
+    });
+    body.oninput = function (e) { if (e.target.classList && e.target.classList.contains("ce-input")) editingComment[e.target.getAttribute("data-cid")] = e.target.value; };
+    body.onclick = function (e) { // commentaires : modifier, supprimer, signaler
+      var b = e.target.closest("[data-cact]"); if (!b) return;
+      var id = b.getAttribute("data-cid"), act = b.getAttribute("data-cact"), c = allComments.filter(function (x) { return x.__id === id; })[0];
+      if (!c) return;
+      if (act === "edit") { editingComment[id] = c.content || ""; renderFeed(); }
+      else if (act === "cancel") { delete editingComment[id]; renderFeed(); }
+      else if (act === "rep") openReport("comment", id, c.authorName, c.content);
+      else if (act === "del") {
+        if (b.getAttribute("data-arm") !== "1") { b.setAttribute("data-arm", "1"); b.textContent = T("Confirmer ?", "Bestätigen?", "Confirm?"); return; }
+        dbNs.collection("comments").doc(id).delete().catch(toastErr);
+      } else if (act === "save") {
+        var inp = body.querySelector('.ce-input[data-cid="' + id + '"]'), v = inp ? inp.value.trim() : "";
+        if (!v) return;
+        b.disabled = true;
+        dbNs.collection("comments").doc(id).update({ content: v, editedAt: Date.now() })
+          .then(function () { delete editingComment[id]; renderFeed(); })
+          .catch(function (er) { b.disabled = false; toastErr(er); });
+      }
+    };
     body.querySelectorAll(".pa-like").forEach(function (b) {
       b.addEventListener("click", function () {
         if (!dbNs || !selfId) return;
@@ -4003,51 +4072,246 @@
     });
   }
 
+  // ---------- photos et vidéos dans les messages (stockage privé « message-media », réservé aux personnes connectées) ----------
+  var MSG_EDIT_MS = 15 * 60 * 1000;                 // un message se modifie pendant 15 minutes
+  var MEDIA_BUCKET = "message-media";
+  var MEDIA_IMG_MAX = 5 * 1024 * 1024;              // photo : 5 Mo
+  var MEDIA_VID_MAX = 25 * 1024 * 1024;             // vidéo : 25 Mo
+  var MEDIA_VID_SECONDS = 30;                       // vidéo : 30 secondes
+  var MEDIA_IMG_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+  var MEDIA_VID_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
+  var mediaUrlCache = {};
+  function mediaCached(path) { var c = mediaUrlCache[path]; return c && c.exp > Date.now() ? c.url : ""; }
+  function mediaUrl(path) { // lien temporaire d'une heure : les fichiers ne sont jamais publics
+    var u = mediaCached(path);
+    if (u) return Promise.resolve(u);
+    if (!LIVE || !sb || !sb.storage) return Promise.resolve("");
+    return sb.storage.from(MEDIA_BUCKET).createSignedUrl(path, 3600).then(function (r) {
+      if (!r || r.error || !r.data) return "";
+      mediaUrlCache[path] = { url: r.data.signedUrl, exp: Date.now() + 3300000 };
+      return r.data.signedUrl;
+    }).catch(function () { return ""; });
+  }
+  function mediaTag(kind, url) {
+    return kind === "video" ? '<video src="' + escapeHtml(url) + '" controls preload="metadata" playsinline></video>' : '<img src="' + escapeHtml(url) + '" alt="" loading="lazy">';
+  }
+  function mediaId() { var a = "abcdefghijklmnopqrstuvwxyz0123456789", r = ""; for (var i = 0; i < 20; i++) r += a.charAt(Math.floor(Math.random() * a.length)); return r; }
+  function mediaPrepareImage(file) { // photo réduite à 1600 px de côté (JPEG) pour économiser le stockage ; les GIF restent tels quels
+    return new Promise(function (ok, ko) {
+      if (file.type === "image/gif") { if (file.size <= MEDIA_IMG_MAX) ok(file); else ko(new Error("size")); return; }
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var r = Math.min(1, 1600 / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+        cv.width = Math.max(1, Math.round(img.width * r)); cv.height = Math.max(1, Math.round(img.height * r));
+        var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(url);
+        cv.toBlob(function (b) { if (!b) ko(new Error("image")); else if (b.size > MEDIA_IMG_MAX) ko(new Error("size")); else ok(b); }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ko(new Error("image")); };
+      img.src = url;
+    });
+  }
+  function mediaDuration(file) { // durée d'une vidéo, lue dans ses métadonnées
+    return new Promise(function (ok, ko) {
+      var v = document.createElement("video"), url = URL.createObjectURL(file);
+      v.preload = "metadata";
+      v.onloadedmetadata = function () { URL.revokeObjectURL(url); ok(v.duration); };
+      v.onerror = function () { URL.revokeObjectURL(url); ko(new Error("video")); };
+      v.src = url;
+    });
+  }
+  function purgeMyMedia() { // avant la suppression du compte : retire mes photos et vidéos du stockage
+    if (!sb || !sb.storage || !sbUserId) return Promise.resolve();
+    return sb.from("docs").select("data").like("coll", "messages/%/items").eq("created_by", sbUserId).limit(1000).then(function (res) {
+      var paths = ((res && res.data) || []).map(function (r) { return r.data && r.data.media && r.data.media.path; }).filter(Boolean);
+      return paths.length ? sb.storage.from(MEDIA_BUCKET).remove(paths) : null;
+    }).catch(function () { });
+  }
+
   function loadThread(convoId, otherId, otherName) {
     if (!dbNs) return;
     if (currentThreadUnsub) { currentThreadUnsub(); currentThreadUnsub = null; }
     document.querySelectorAll(".thread-item").forEach(function (el) {
       el.classList.toggle("active", el.getAttribute("data-convo") === convoId);
     });
+    var canMedia = !!(LIVE && sb && sb.storage);
+    var itemsPath = "messages/" + convoId + "/items";
     var view = document.getElementById("threadView");
     view.innerHTML =
       '<div class="thread-header">' + escapeHtml(otherName || "") + '</div>' +
       '<div class="thread-messages" id="threadMessages"></div>' +
       '<div class="save-msg" id="msgErr" style="padding:0 20px"></div>' +
-      '<div class="thread-input-row"><input type="text" id="msgInput" placeholder="' + escapeHtml(t("messagePlaceholder")) + '">' +
-      '<button class="btn btn-primary btn-small" id="msgSendBtn">' + escapeHtml(t("sendBtn")) + '</button></div>';
-    currentThreadUnsub = dbNs.collection("messages/" + convoId + "/items").orderBy("createdAt", "desc").limit(300).onSnapshot(function (snap) {
+      '<div class="attach-prev" id="attachPrev" style="display:none"></div>' +
+      '<div class="thread-input-row">' +
+        (canMedia ? '<button type="button" class="attach-btn" id="attachBtn" style="display:none" title="' + escapeHtml(T("Joindre une photo ou une vidéo", "Foto oder Video anhängen", "Attach a photo or video")) + '" aria-label="' + escapeHtml(T("Joindre une photo ou une vidéo", "Foto oder Video anhängen", "Attach a photo or video")) + '">📎</button>' +
+          '<input type="file" id="msgFile" style="display:none" accept="' + MEDIA_IMG_TYPES.concat(MEDIA_VID_TYPES).join(",") + '">' : '') +
+        '<input type="text" id="msgInput" maxlength="2000" placeholder="' + escapeHtml(t("messagePlaceholder")) + '">' +
+        '<button class="btn btn-primary btn-small" id="msgSendBtn">' + escapeHtml(t("sendBtn")) + '</button></div>' +
+      (canMedia ? '<div class="save-msg" id="attachHint" style="padding:0 20px 12px;display:none">' + escapeHtml(T("Pour envoyer des photos et des vidéos, connectez-vous d'abord à cette personne.", "Um Fotos und Videos zu senden, vernetzen Sie sich zuerst mit dieser Person.", "To send photos and videos, connect with this person first.")) + '</div>' : '');
+
+    var lastDocs = [], lastSig = "", editingMsg = "", pending = null;
+    function showErr(msg) { var b = document.getElementById("msgErr"); if (b) b.textContent = msg || ""; }
+    function errText(err) { return (err && err.message) || ""; }
+
+    function updateAttachUi() { // le bouton 📎 n'apparaît que pour une personne connectée
+      var ok = canMedia && connState(otherId) === "connected";
+      var ab = document.getElementById("attachBtn"), hint = document.getElementById("attachHint");
+      if (ab) ab.style.display = ok ? "" : "none";
+      if (hint) hint.style.display = canMedia && !ok ? "" : "none";
+    }
+    function msgHtml(d) {
+      var m = d.data() || {}, mine = m.senderId === selfId, id = d.id, cls = "msg-bubble " + (mine ? "mine" : "theirs");
+      if (m.deleted) return '<div class="' + cls + ' deleted">' + escapeHtml(T("Message supprimé", "Nachricht gelöscht", "Message deleted")) + '</div>';
+      var h = '<div class="' + cls + '">';
+      if (m.media && m.media.path) {
+        var u = mediaCached(m.media.path);
+        h += '<div class="msg-media" data-path="' + escapeHtml(m.media.path) + '" data-kind="' + escapeHtml(m.media.kind || "image") + '">' + (u ? mediaTag(m.media.kind, u) : '<div class="msg-wait">…</div>') + '</div>';
+      }
+      if (editingMsg === id) {
+        h += '<div class="msg-edit-row"><input type="text" id="msgEditInput" maxlength="2000" value="' + escapeHtml(m.text || "") + '">' +
+          '<button class="btn btn-primary btn-small" data-mact="save" data-mid="' + escapeHtml(id) + '">OK</button>' +
+          '<button class="btn btn-ghost btn-small" data-mact="cancel" aria-label="' + escapeHtml(T("Annuler", "Abbrechen", "Cancel")) + '">×</button></div>';
+      } else {
+        if (m.text) h += escapeHtml(m.text);
+        if (m.editedAt) h += '<span class="msg-edited">' + escapeHtml(T("modifié", "bearbeitet", "edited")) + '</span>';
+        var tools = "";
+        if (mine) {
+          if (m.text && Date.now() - (m.createdAt || 0) < MSG_EDIT_MS) tools += '<button data-mact="edit" data-mid="' + escapeHtml(id) + '">' + escapeHtml(T("Modifier", "Bearbeiten", "Edit")) + '</button>';
+          tools += '<button data-mact="del" data-mid="' + escapeHtml(id) + '">' + escapeHtml(T("Supprimer", "Löschen", "Delete")) + '</button>';
+        } else {
+          tools += '<button data-rm="1" data-t="' + escapeHtml(m.text || (m.media ? (m.media.kind === "video" ? "[vidéo]" : "[photo]") : "")) + '">' + escapeHtml(T("Signaler", "Melden", "Report")) + '</button>';
+        }
+        h += '<div class="msg-tools">' + tools + '</div>';
+      }
+      return h + '</div>';
+    }
+    function msgRender(force) {
       var box = document.getElementById("threadMessages");
       if (!box) return;
-      // newest 300 messages, shown oldest to newest
-      box.innerHTML = snap.docs.slice().reverse().map(function (d) {
-        var m = d.data();
-        var mine = m.senderId === selfId;
-        return '<div class="msg-bubble ' + (mine ? "mine" : "theirs") + '">' + escapeHtml(m.text) +
-          (mine ? '' : '<br><button class="report-link" data-rm="1" data-t="' + escapeHtml(m.text || "") + '" style="font-size:11px;opacity:.75;margin-left:0">' + escapeHtml(T("Signaler", "Melden", "Report")) + '</button>') + '</div>';
-      }).join("");
-      box.onclick = function (e) { var rb = e.target.closest("[data-rm]"); if (rb && typeof openReport === "function") openReport("message", otherId, otherName, rb.getAttribute("data-t")); }; // l'expediteur est la cible : l'admin peut le bloquer
-      box.scrollTop = box.scrollHeight;
+      updateAttachUi();
+      var sig = lastDocs.map(function (d) { var m = d.data() || {}; return d.id + ":" + (m.text || "") + ":" + (m.editedAt || "") + ":" + (m.deleted ? 1 : 0) + ":" + ((m.media && m.media.path) || "") + ":" + (m.senderId === selfId && Date.now() - (m.createdAt || 0) < MSG_EDIT_MS ? 1 : 0); }).join("|") + "#" + editingMsg;
+      if (!force && sig === lastSig) return; // rien n'a changé : on ne redessine pas (une vidéo en lecture ne s'interrompt pas)
+      lastSig = sig;
+      var nearBottom = !box.children.length || box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      box.innerHTML = lastDocs.slice().reverse().map(msgHtml).join(""); // les 300 derniers messages, du plus ancien au plus récent
+      box.querySelectorAll(".msg-media[data-path]").forEach(function (el) {
+        if (el.querySelector("img,video")) return;
+        mediaUrl(el.getAttribute("data-path")).then(function (u) {
+          el.innerHTML = u ? mediaTag(el.getAttribute("data-kind"), u) : '<div class="msg-wait">' + escapeHtml(T("Fichier indisponible", "Datei nicht verfügbar", "File unavailable")) + '</div>';
+        });
+      });
+      if (nearBottom) box.scrollTop = box.scrollHeight;
+      var ei = document.getElementById("msgEditInput");
+      if (ei) { ei.focus(); try { ei.setSelectionRange(ei.value.length, ei.value.length); } catch (x) { } }
+    }
+    function newestId() { return lastDocs.length ? lastDocs[0].id : ""; }
+    function itemDoc(id) { return dbNs.doc(itemsPath + "/" + id); }
+    function itemData(id) { for (var i = 0; i < lastDocs.length; i++) if (lastDocs[i].id === id) return lastDocs[i].data() || {}; return null; }
+
+    var boxEl = document.getElementById("threadMessages");
+    boxEl.onclick = function (e) {
+      var rb = e.target.closest("[data-rm]");
+      if (rb) { openReport("message", otherId, otherName, rb.getAttribute("data-t")); return; } // l'expéditeur est la cible : l'admin peut le bloquer
+      var b = e.target.closest("[data-mact]"); if (!b) return;
+      var act = b.getAttribute("data-mact"), id = b.getAttribute("data-mid"), m = id ? itemData(id) : null;
+      showErr("");
+      if (act === "edit") { editingMsg = id; msgRender(true); }
+      else if (act === "cancel") { editingMsg = ""; msgRender(true); }
+      else if (act === "save") {
+        var inp = document.getElementById("msgEditInput"), v = inp ? inp.value.trim() : "";
+        if (!v || !m) return;
+        b.disabled = true;
+        itemDoc(id).update({ text: v, editedAt: Date.now() }).then(function () {
+          editingMsg = "";
+          if (id === newestId()) return dbNs.doc("messages/" + convoId).update({ lastMessageText: v });
+        }).then(function () { msgRender(true); }).catch(function (err) { b.disabled = false; showErr(T("Modification impossible : ", "Änderung nicht möglich: ", "Could not edit: ") + errText(err)); });
+      } else if (act === "del") {
+        if (b.getAttribute("data-arm") !== "1") { b.setAttribute("data-arm", "1"); b.textContent = T("Confirmer ?", "Bestätigen?", "Confirm?"); return; }
+        if (!m) return;
+        b.disabled = true;
+        itemDoc(id).update({ deleted: true, text: "", media: null, deletedAt: Date.now() }).then(function () {
+          if (m.media && m.media.path && canMedia) sb.storage.from(MEDIA_BUCKET).remove([m.media.path]).catch(function () { }); // le fichier est supprimé du stockage
+          if (id === newestId()) return dbNs.doc("messages/" + convoId).update({ lastMessageText: T("Message supprimé", "Nachricht gelöscht", "Message deleted") });
+        }).catch(function (err) { b.disabled = false; showErr(T("Suppression impossible : ", "Löschen nicht möglich: ", "Could not delete: ") + errText(err)); });
+      }
+    };
+    boxEl.onkeydown = function (e) { if (e.key === "Enter" && e.target.id === "msgEditInput") { e.preventDefault(); var sb0 = boxEl.querySelector('[data-mact="save"]'); if (sb0) sb0.click(); } else if (e.key === "Escape" && e.target.id === "msgEditInput") { editingMsg = ""; msgRender(true); } };
+
+    currentThreadUnsub = dbNs.collection(itemsPath).orderBy("createdAt", "desc").limit(300).onSnapshot(function (snap) {
+      lastDocs = snap.docs.slice();
+      msgRender(false);
     });
+
     var sendBtn = document.getElementById("msgSendBtn");
     var input = document.getElementById("msgInput");
     var sending = false;
+
+    // ----- pièce jointe -----
+    function setPending(p) {
+      if (pending && pending.preview) { try { URL.revokeObjectURL(pending.preview); } catch (x) { } }
+      pending = p;
+      var box = document.getElementById("attachPrev");
+      if (!box) return;
+      if (!p) { box.style.display = "none"; box.innerHTML = ""; return; }
+      box.style.display = "";
+      box.innerHTML = (p.kind === "image" ? '<img src="' + escapeHtml(p.preview) + '" alt="">' : '<span>🎬 ' + escapeHtml(p.name || T("Vidéo", "Video", "Video")) + '</span>') +
+        '<button type="button" id="attachRm">' + escapeHtml(T("Retirer", "Entfernen", "Remove")) + '</button>';
+      document.getElementById("attachRm").addEventListener("click", function () { setPending(null); });
+    }
+    var attachBtn = document.getElementById("attachBtn"), fileInput = document.getElementById("msgFile");
+    if (attachBtn && fileInput) {
+      attachBtn.addEventListener("click", function () { fileInput.click(); });
+      fileInput.addEventListener("change", function () {
+        var f = fileInput.files && fileInput.files[0]; fileInput.value = "";
+        if (!f) return;
+        showErr("");
+        if (MEDIA_IMG_TYPES.indexOf(f.type) >= 0) {
+          mediaPrepareImage(f).then(function (blob) {
+            setPending({ blob: blob, kind: "image", mime: blob.type || f.type, preview: URL.createObjectURL(blob) });
+          }, function (e) {
+            showErr(e && e.message === "size" ? T("Photo trop lourde (5 Mo au maximum).", "Foto zu groß (höchstens 5 MB).", "Photo too large (5 MB maximum).") : T("Photo illisible.", "Foto nicht lesbar.", "Unreadable photo."));
+          });
+        } else if (MEDIA_VID_TYPES.indexOf(f.type) >= 0) {
+          if (f.size > MEDIA_VID_MAX) { showErr(T("Vidéo trop lourde (25 Mo au maximum).", "Video zu groß (höchstens 25 MB).", "Video too large (25 MB maximum).")); return; }
+          mediaDuration(f).then(function (sec) {
+            if (sec > MEDIA_VID_SECONDS + 0.5) { showErr(T("Vidéo trop longue (30 secondes au maximum).", "Video zu lang (höchstens 30 Sekunden).", "Video too long (30 seconds maximum).")); return; }
+            setPending({ blob: f, kind: "video", mime: f.type, preview: "", name: f.name });
+          }, function () { showErr(T("Vidéo illisible.", "Video nicht lesbar.", "Unreadable video.")); });
+        } else {
+          showErr(T("Format non pris en charge : photo JPEG, PNG, WebP ou GIF, vidéo MP4, WebM ou MOV.", "Format nicht unterstützt: Foto JPEG, PNG, WebP oder GIF, Video MP4, WebM oder MOV.", "Unsupported format: JPEG, PNG, WebP or GIF photo, MP4, WebM or MOV video."));
+        }
+      });
+    }
+    updateAttachUi();
+
     function send() {
       var text = (input.value || "").trim();
-      if (!text || sending) return;
+      if ((!text && !pending) || sending) return;
       sending = true; sendBtn.disabled = true;
-      var errBox = document.getElementById("msgErr"); if (errBox) errBox.textContent = "";
-      var now = Date.now();
+      showErr("");
+      var now = Date.now(), media = null, up = Promise.resolve(), path = "";
+      if (pending) {
+        var mime = pending.mime, ext = pending.kind === "image" ? (mime === "image/png" ? "png" : mime === "image/gif" ? "gif" : mime === "image/webp" ? "webp" : "jpg") : (mime === "video/webm" ? "webm" : mime === "video/quicktime" ? "mov" : "mp4");
+        path = convoId + "/" + selfId + "/" + mediaId() + "." + ext; // dossier : conversation, puis auteur
+        media = { kind: pending.kind, mime: mime, size: pending.blob.size, path: path };
+        up = sb.storage.from(MEDIA_BUCKET).upload(path, pending.blob, { contentType: mime, upsert: false }).then(function (r) { if (r.error) throw r.error; });
+      }
+      var preview = text || (media ? (media.kind === "video" ? T("🎬 Vidéo", "🎬 Video", "🎬 Video") : T("📷 Photo", "📷 Foto", "📷 Photo")) : "");
       // The field is only cleared once the message is really saved.
-      Promise.all([
-        dbNs.collection("messages/" + convoId + "/items").add({ senderId: selfId, text: text, createdAt: now }),
-        dbNs.doc("messages/" + convoId).update({ lastMessageAt: now, lastMessageText: text })
-      ]).then(function () {
+      up.then(function () {
+        var doc = { senderId: selfId, text: text, createdAt: now };
+        if (media) doc.media = media;
+        return Promise.all([
+          dbNs.collection(itemsPath).add(doc),
+          dbNs.doc("messages/" + convoId).update({ lastMessageAt: now, lastMessageText: preview })
+        ]);
+      }).then(function () {
         input.value = "";
-        notify(otherId, "message", { snippet: text });
+        setPending(null);
+        notify(otherId, "message", { snippet: preview });
       }).catch(function (err) {
-        var b = document.getElementById("msgErr");
-        if (b) b.textContent = T("Message non envoyé : ", "Nachricht nicht gesendet: ", "Message not sent: ") + ((err && err.message) || "");
+        if (path && canMedia) sb.storage.from(MEDIA_BUCKET).remove([path]).catch(function () { }); // le message n'est pas parti : on ne garde pas le fichier
+        showErr(T("Message non envoyé : ", "Nachricht nicht gesendet: ", "Message not sent: ") + errText(err));
       }).then(function () { sending = false; sendBtn.disabled = false; });
     }
     sendBtn.addEventListener("click", send);
@@ -4732,7 +4996,7 @@
         '<div class="ev-btns"><button class="btn ' + (going ? "btn-ghost" : "btn-primary") + ' btn-small" data-act="join" data-id="' + escapeHtml(x.id) + '">' + escapeHtml(going ? T("Je ne participe plus", "Nicht mehr dabei", "Cancel my attendance") : T("Je participe", "Ich nehme teil", "I'm attending")) + '</button>' +
         '<button class="btn btn-ghost btn-small' + (interested ? " on" : "") + '" data-act="interested" data-id="' + escapeHtml(x.id) + '">' + escapeHtml(interested ? T("Intéressé·e ✓", "Interessiert ✓", "Interested ✓") : T("Intéressé·e", "Interessiert", "Interested")) + '</button></div></div>' + invBy +
         (going ? '<div><button class="btn btn-ghost btn-small" data-act="profshare" data-id="' + escapeHtml(x.id) + '"' + (evSharedMine[x.id] ? " disabled" : "") + '>' + escapeHtml(evSharedMine[x.id] ? T("Publié sur votre profil ✓", "In Ihrem Profil veröffentlicht ✓", "Shared on your profile ✓") : T("Partager sur mon profil", "In meinem Profil teilen", "Share on my profile")) + '</button></div>' : '') +
-        '<div class="ev-org"><span>' + escapeHtml(T("Organisé par", "Veranstaltet von", "Organised by")) + '</span> <b>' + escapeHtml(x.authorName || "") + '</b> ' + badges + '</div>' +
+        '<div class="ev-org"><span>' + escapeHtml(T("Organisé par", "Veranstaltet von", "Organised by")) + '</span> <b>' + escapeHtml(x.authorName || T("Ancien membre", "Ehemaliges Mitglied", "Former member")) + '</b> ' + badges + '</div>' +
         '<div class="ev-parts"><div class="ev-av">' + avatars + '</div><span>' + n + ' ' + escapeHtml(T("participant" + (n > 1 ? "s" : ""), n === 1 ? "Teilnehmer:in" : "Teilnehmende", n === 1 ? "participant" : "participants")) + (nInt ? ' · ' + nInt + ' ' + escapeHtml(T("intéressé·e" + (nInt > 1 ? "s" : ""), "interessiert", "interested")) : '') + '</span>' +
         '<label style="margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" data-act="show" data-id="' + escapeHtml(x.id) + '"' + ((mine ? mine.visible : evShowPref) ? " checked" : "") + '> ' + escapeHtml(T("Afficher ma participation", "Meine Teilnahme anzeigen", "Show my attendance")) + '</label></div>' +
         (files ? '<div class="ev-foot ev-files">' + files + '</div>' : '') + orgList +
@@ -5091,7 +5355,7 @@
       doc: function (id) { return liveDoc(name, id); },
       add: function (d) {
         if (name !== "reports") return Promise.reject(new Error(liveNA()));
-        var types = { profile: "profile", post: "post", organisation: "profile", circle: "circle", event: "event", message: "message", job: "job" };
+        var types = { profile: "profile", post: "post", comment: "comment", organisation: "profile", circle: "circle", event: "event", message: "message", job: "job" };
         var why = [d.reason, d.comment, d.targetName ? ("Cible : " + d.targetName) : "", d.snippet ? ("« " + d.snippet + " »") : ""].filter(Boolean).join(" | ").slice(0, 1000);
         return sb.from("reports").insert({ reporter_id: sbUserId, target_type: types[d.targetType] || "profile", target_id: String(d.targetId || ""), reason: why || "-" }).then(function (res) { if (res.error) throw new Error(res.error.message); return { id: "r" }; });
       }
@@ -5304,7 +5568,7 @@
     if (selfId) evLoadDb();
     if (selfId) orgLoadDb();
     dbNs.collection("comments").orderBy("createdAt", "asc").limit(1000).onSnapshot(function (snap) {
-      allComments = snap.docs.map(function (d) { return d.data(); }).filter(Boolean); renderFeed(); refreshAdmin();
+      allComments = snap.docs.map(function (d) { var x = d.data(); if (x) { x = Object.assign({}, x); x.__id = d.id; } return x; }).filter(Boolean); renderFeed(); refreshAdmin();
     }, function () {});
 
     if (selfId) {

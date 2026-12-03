@@ -2047,6 +2047,10 @@
     renderNotifs();
     renderNewConvoOptions();
     renderThreadList();
+    try { // messagerie ouverte : on la reconstruit dans la nouvelle langue, sans perdre le texte tapé
+      var mi = document.getElementById("msgInput");
+      if (lastThreadArgs && mi) { var keep = mi.value; loadThread.apply(null, lastThreadArgs); var mi2 = document.getElementById("msgInput"); if (mi2) mi2.value = keep; }
+    } catch (e) { }
     if (lastProfileData !== undefined && document.getElementById("profileForm")) {
       buildForm(lastProfileData, readProfileForm());
     }
@@ -2766,6 +2770,7 @@
   var meName = "";
   var myThreads = [];
   var currentThreadUnsub = null;
+  var lastThreadArgs = null; // conversation ouverte : sert à la retraduire quand la langue change
 
   function renderDirectory() {
     var body = document.getElementById("dirBody");
@@ -4204,6 +4209,7 @@
 
   function loadThread(convoId, otherId, otherName) {
     if (!dbNs) return;
+    lastThreadArgs = [convoId, otherId, otherName];
     if (currentThreadUnsub) { currentThreadUnsub(); currentThreadUnsub = null; }
     document.querySelectorAll(".thread-item").forEach(function (el) {
       el.classList.toggle("active", el.getAttribute("data-convo") === convoId);
@@ -4665,10 +4671,21 @@
         act = '<div class="circ-row"><button class="circ-btn" data-act="join" data-id="' + c.id + '">' + escapeHtml(c.o ? T("Rejoindre", "Beitreten", "Join") : T("Demander à rejoindre", "Beitritt anfragen", "Request to join")) + '</button></div>';
       }
       return '<div class="circ-card" style="background:' + c.c + '"><h3>' + cTitle(c) + '</h3>' +
-        '<p>' + escapeHtml(cDesc(c)) + (c.by ? '<br><small>' + escapeHtml(T("Créé par ", "Erstellt von ", "Created by ") + c.by) + '</small>' : '') + '</p><span class="circ-meta">' + (c.o ? ic("🔓") : ic("🔒")) + escapeHtml(meta) + '</span>' + (c.msgs && !visitor ? act.replace(/<\/div>$/, '<button class="circ-btn' + (circPeek === c.id ? ' on' : '') + '" data-act="peek" data-id="' + c.id + '">' + escapeHtml(T("Lire un échange", "Austausch lesen", "Read a conversation")) + '</button></div>') : act) + (c.msgs && circPeek === c.id ? circPeekHtml(c) : '') + (!c.ex && !visitor && selfId && c.authorId !== selfId && String(c.id).indexOf("local-") !== 0 ? '<button class="circ-report" data-act="report" data-id="' + c.id + '">' + escapeHtml(T("Signaler", "Melden", "Report")) + '</button>' : '') + '</div>';
+        '<p>' + escapeHtml(cDesc(c)) + (c.by ? '<br><small>' + escapeHtml(T("Créé par ", "Erstellt von ", "Created by ") + c.by) + '</small>' : '') + '</p><span class="circ-meta">' + (c.o ? ic("🔓") : ic("🔒")) + escapeHtml(meta) + '</span>' + (c.msgs && !visitor ? act.replace(/<\/div>$/, '<button class="circ-btn' + (circPeek === c.id ? ' on' : '') + '" data-act="peek" data-id="' + c.id + '">' + escapeHtml(T("Voir un exemple d'échange", "Beispiel-Austausch ansehen", "See a sample conversation")) + '</button></div>') : act) + (c.msgs && circPeek === c.id ? circPeekHtml(c) : '') + circOwnHtml(c) + (!c.ex && !visitor && selfId && c.authorId !== selfId && String(c.id).indexOf("local-") !== 0 ? '<button class="circ-report" data-act="report" data-id="' + c.id + '">' + escapeHtml(T("Signaler", "Melden", "Report")) + '</button>' : '') + '</div>';
     }).join("");
     var note = document.getElementById("circNote");
     if (note) note.textContent = T("Prototype : les préférences de notification sont enregistrées, mais les notifications ne sont pas encore envoyées. Dans un circle sur validation, la personne qui l’a créé accepte les demandes (pas encore actif ici).", "Prototyp: Benachrichtigungseinstellungen werden gespeichert, Benachrichtigungen aber noch nicht versendet. In einem Circle mit Freigabe bestätigt die Person, die ihn erstellt hat, die Anfragen (hier noch nicht aktiv).", "Prototype: notification preferences are saved, but notifications are not sent yet. In an approval-only circle, the person who created it accepts requests (not active here yet).");
+  }
+  var circDelAsk = "", circEditId = "";
+  // Boutons réservés à la personne qui a créé le circle (modifier / supprimer)
+  function circOwnHtml(c) {
+    var own = !c.ex && selfId && c.authorId === selfId && String(c.id).indexOf("local-") !== 0;
+    var loc = String(c.id).indexOf("local-") === 0;
+    if (!own && !loc) return "";
+    var ask = circDelAsk === c.id;
+    return '<div class="circ-row circ-own">' +
+      '<button class="circ-btn" data-act="edit" data-id="' + c.id + '">' + escapeHtml(T("Modifier", "Bearbeiten", "Edit")) + '</button>' +
+      '<button class="circ-btn' + (ask ? ' on' : '') + '" data-act="del" data-id="' + c.id + '">' + escapeHtml(ask ? T("Confirmer la suppression", "Löschen bestätigen", "Confirm deletion") : T("Supprimer", "Löschen", "Delete")) + '</button></div>';
   }
   function circPeekHtml(c) {
     return '<div class="circ-peek">' + c.msgs.map(function (m) { return '<div class="pk"><b>' + escapeHtml(m.a) + '</b>' + escapeHtml(m.t[currentLang] || m.t.fr) + '</div>'; }).join("") +
@@ -4692,6 +4709,14 @@
       if ((OFFLINE && !selfId)) return;
       if (act === "report") { if (typeof openReport === "function" && dbNs) openReport("circle", c.id, typeof c.n === "string" ? c.n : (c.n[currentLang] || c.n.fr), cDesc(c)); return; }
       if (act === "peek") { circPeek = circPeek === id ? "" : id; renderCircles(); return; }
+      if (act === "edit") { circEditId = id; cgOpen(); return; }
+      if (act === "del") {
+        if (circDelAsk !== id) { circDelAsk = id; renderCircles(); return; }
+        circDelAsk = "";
+        if (String(id).indexOf("local-") === 0) { userCircles = userCircles.filter(function (x) { return x.id !== id; }); delete circMem[id]; renderCircles(); return; }
+        dbNs.collection("circles").doc(id).delete().then(function () { userCircles = userCircles.filter(function (x) { return x.id !== id; }); renderCircles(); }).catch(function (e) { toastErr(e); renderCircles(); });
+        return;
+      }
       if (act === "join") circSave(id, { status: (c.o || (typeof isAdmin === "function" && isAdmin()) || (selfId && c.authorId === selfId)) ? "member" : "pending", notif: "digest" });
       if (act === "leave") circSave(id, null);
     });
@@ -4700,8 +4725,15 @@
       var id = s.getAttribute("data-id"), cur = circMem[id]; if (!cur) return;
       circSave(id, { status: cur.status, notif: s.value });
     });
-    function cgOpen() { cgFill(); document.getElementById("cgBackdrop").hidden = false; document.getElementById("cgForm").hidden = false; document.body.style.overflow = "hidden"; setTimeout(function () { var t0 = document.getElementById("circPName"); if (t0) t0.focus(); }, 50); }
-    function cgClose() { document.getElementById("cgBackdrop").hidden = true; document.getElementById("cgForm").hidden = true; document.body.style.overflow = ""; document.getElementById("circPMsg").textContent = ""; }
+    function cgOpen() { cgFill();
+      var ed = circEditId ? allCircles().filter(function (x) { return x.id === circEditId; })[0] : null;
+      var ti = document.querySelector("#cgFormTitle span"), bt = document.querySelector("#circPBtn span");
+      if (ti) ti.textContent = ed ? T("Modifier le circle", "Circle bearbeiten", "Edit circle") : T("Créer un circle", "Circle erstellen", "Create a circle");
+      if (bt) bt.textContent = ed ? T("Enregistrer", "Speichern", "Save") : T("Créer mon circle", "Meinen Circle erstellen", "Create my circle");
+      if (ed) { document.getElementById("circPName").value = typeof ed.n === "string" ? ed.n : ""; document.getElementById("circPDesc").value = typeof ed.d === "string" ? ed.d : "";
+        document.getElementById("circPOpen").value = ed.o ? "open" : "approval"; document.getElementById("circPCat").value = ed.cat || document.getElementById("circPCat").value; document.getElementById("circPCountry").value = ed.country || document.getElementById("circPCountry").value; }
+      document.getElementById("cgBackdrop").hidden = false; document.getElementById("cgForm").hidden = false; document.body.style.overflow = "hidden"; setTimeout(function () { var t0 = document.getElementById("circPName"); if (t0) t0.focus(); }, 50); }
+    function cgClose() { circEditId = ""; var ti = document.querySelector("#cgFormTitle span"), bt = document.querySelector("#circPBtn span"); if (ti) ti.textContent = T("Créer un circle", "Circle erstellen", "Create a circle"); if (bt) bt.textContent = T("Créer mon circle", "Meinen Circle erstellen", "Create my circle"); document.getElementById("cgBackdrop").hidden = true; document.getElementById("cgForm").hidden = true; document.body.style.overflow = ""; document.getElementById("circPMsg").textContent = ""; }
     document.getElementById("cgClose").addEventListener("click", cgClose);
     document.getElementById("cgBackdrop").addEventListener("click", cgClose);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !document.getElementById("cgForm").hidden) cgClose(); });
@@ -4713,6 +4745,14 @@
       var n = document.getElementById("circPName").value.trim(), d = document.getElementById("circPDesc").value.trim();
       var open = document.getElementById("circPOpen").value === "open", cat = document.getElementById("circPCat").value, country = document.getElementById("circPCountry").value;
       var msg = document.getElementById("circPMsg"); if (!n) { msg.textContent = T("Donnez un nom à votre circle.", "Geben Sie Ihrem Circle einen Namen.", "Give your circle a name."); return; }
+      if (circEditId) {
+        var eid = circEditId, loc = String(eid).indexOf("local-") === 0;
+        var fields = { name: n, description: d, open: open, cat: cat, country: country };
+        var fin = function () { userCircles.forEach(function (x) { if (x.id === eid) { x.n = n; x.d = d; x.o = open; x.cat = cat; x.country = country; } }); cgClose(); renderCircles(); };
+        if (loc || !dbNs) { fin(); return; }
+        dbNs.collection("circles").doc(eid).update(fields).then(fin).catch(toastErr);
+        return;
+      }
       var color = CIRC_COLORS[userCircles.length % CIRC_COLORS.length];
       function done() { document.getElementById("circPName").value = ""; document.getElementById("circPDesc").value = ""; cgTab = "all"; cgCat = ""; cgCountry = ""; cgQ = ""; if (cs) cs.value = ""; cgClose(); renderCircles(); }
       if (!dbNs || !selfId) {

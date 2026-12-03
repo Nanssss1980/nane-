@@ -1980,7 +1980,7 @@
     root.querySelectorAll(".hero-dots button").forEach(function (b) { b.classList.toggle("hd-on", Number(b.getAttribute("data-i")) === i); });
     var v = document.getElementById("heroVid");
     if (v) {
-      if (i === 1) { heroRotLang(); try { v.currentTime = 0; } catch (e) { } if (!heroRotReduce) { var p = v.play(); if (p && p.catch) p.catch(function () { }); } heroRotIcon(!heroRotReduce); }
+      if (i === 1) { heroRotLang(); v.removeAttribute("data-rest"); try { v.currentTime = heroRotReduce ? 3 : 0; } catch (e) { } if (!heroRotReduce) { var p = v.play(); if (p && p.catch) p.catch(function () { }); } heroRotIcon(!heroRotReduce); }
       else { v.pause(); }
     }
     heroRotSchedule();
@@ -1995,10 +1995,10 @@
     if (!root || !v || heroRotOn) return;
     heroRotOn = true;
     root.querySelectorAll(".hero-dots button").forEach(function (b) { b.addEventListener("click", function () { heroRotManual = true; heroRotShow(Number(b.getAttribute("data-i"))); }); });
-    v.addEventListener("ended", function () { if (!heroRotManual) heroRotShow(0); else { heroRotIcon(false); } });
+    v.addEventListener("ended", function () { if (!heroRotManual) heroRotShow(0); else { heroRotIcon(false); try { v.pause(); v.currentTime = 3; v.setAttribute("data-rest", "1"); } catch (e) {} } });
     v.addEventListener("pause", function () { heroRotIcon(false); });
     v.addEventListener("play", function () { heroRotIcon(true); });
-    btn.addEventListener("click", function () { heroRotManual = true; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () { }); } else { v.pause(); } });
+    btn.addEventListener("click", function () { heroRotManual = true; if (v.paused) { if (v.getAttribute("data-rest")) { v.removeAttribute("data-rest"); try { v.currentTime = 0; } catch (e) {} } var p = v.play(); if (p && p.catch) p.catch(function () { }); } else { v.pause(); } });
     document.addEventListener("visibilitychange", function () { if (document.hidden) { v.pause(); } else if (heroRotIdx === 1 && !heroRotReduce) { var p = v.play(); if (p && p.catch) p.catch(function () { }); } });
     heroRotSchedule();
   }

@@ -1021,6 +1021,20 @@
   @media (max-width: 600px) { .jb-row { grid-template-columns: 1fr; } }
   .rc-job { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; font: inherit; color: var(--ink); }
   .rc-job b { display: block; font-size: 14px; } .rc-job span { font-size: 12.5px; color: var(--text-on-paper-dim); }
+  .hero-rot { justify-self: center; width: 100%; max-width: 450px; }
+  .hero-rot-stage { display: grid; }
+  .hero-slide { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+  .hero-slide.is-on { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+  .hero-rot .hero-card { max-width: none; }
+  .hero-vid { margin: 0; position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); background: #21184B; }
+  .hero-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hv-btn { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(33,24,75,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .hv-btn:hover { background: rgba(33,24,75,.92); }
+  .hero-dots { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  .hero-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: transparent; cursor: pointer; }
+  .hero-dots button.hd-on { background: #C6A15B; border-color: #C6A15B; }
+  .hero-dots button:focus-visible, .hv-btn:focus-visible { outline: 2px solid #C6A15B; outline-offset: 3px; }
+  @media (max-width: 720px) { .hero-rot { max-width: 360px; } }
   .hero-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 30px; color: #fff; max-width: 450px; justify-self: center; width: 100%; }
   .hero-card .hc-top { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
   .hero-card .pc-name { color: #fff; font-weight: 700; font-size: 20px; }
@@ -1142,12 +1156,28 @@
             </button>
           </div>
         </div>
+        <div class="hero-rot" id="heroRot">
+          <div class="hero-rot-stage">
+          <div class="hero-slide is-on" data-i="0">
         <div class="hero-card">
           <div class="hc-top"><div class="pc-avatar">SK</div><div><div class="pc-name">Sarah K.</div><div class="i18n pc-title" data-fr="Responsable marketing · Lausanne" data-de="Marketing-Leiterin · Lausanne" data-en="Marketing manager · Lausanne"></div></div></div>
           <div class="hc-skills"><span class="i18n tag" data-fr="Stratégie marketing" data-de="Marketingstrategie" data-en="Marketing strategy"></span><span class="i18n tag" data-fr="Marque" data-de="Marke" data-en="Brand"></span><span class="i18n tag" data-fr="Communication" data-de="Kommunikation" data-en="Communications"></span></div>
           <div class="hc-row"><div class="i18n hc-lab" data-fr="Je propose" data-de="Ich biete" data-en="I offer"></div><div class="i18n hc-txt" data-fr="Mentorat en stratégie marketing et accompagnement de projets entrepreneuriaux." data-de="Mentoring in Marketingstrategie und Begleitung unternehmerischer Projekte." data-en="Mentoring in marketing strategy and support for entrepreneurial projects."></div></div>
           <div class="hc-row"><div class="i18n hc-lab" data-fr="Je recherche" data-de="Ich suche" data-en="I’m looking for"></div><div class="i18n hc-txt" data-fr="Des développeurs et des entrepreneurs pour collaborer sur un projet digital entre Lausanne et Berlin." data-de="Entwickler:innen und Gründer:innen für die Zusammenarbeit an einem digitalen Projekt zwischen Lausanne und Berlin." data-en="Developers and entrepreneurs to collaborate on a digital project between Lausanne and Berlin."></div></div>
           <div class="i18n hc-note" data-fr="Profil fictif · Exemple" data-de="Fiktives Profil · Beispiel" data-en="Fictional profile · Example"></div>
+        </div>
+          </div>
+          <div class="hero-slide" data-i="1" aria-hidden="true">
+            <figure class="hero-vid">
+              <video id="heroVid" muted playsinline preload="none" tabindex="-1" aria-label="NANE : les chiffres de la discrimination des personnes d'ascendance africaine en Europe"></video>
+              <button type="button" class="hv-btn" id="heroVidBtn" aria-label="Pause"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path id="heroVidIcon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+            </figure>
+          </div>
+          </div>
+          <div class="hero-dots" role="group" aria-label="Aperçu">
+            <button type="button" class="hd-on" data-i="0" aria-label="Profil exemple"></button>
+            <button type="button" data-i="1" aria-label="Vidéo : les chiffres"></button>
+          </div>
         </div>
       </div>
     </section>
@@ -1929,6 +1959,49 @@
   function cityAll(city) { var c = cityNames(city); return c ? c.join(" ") : (city || ""); }
   function locLabel(p) { return [cityLabel(p && p.city), p && p.country ? countryLabel(p.country) : ""].filter(Boolean).join(", "); }
 
+  // ---- Accueil : la carte exemple et la vidéo des chiffres en alternance ----
+  var heroRotOn = false, heroRotIdx = 0, heroRotTimer = null, heroRotManual = false;
+  var heroRotReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function heroRotVisible() { var r = document.getElementById("heroRot"); return !!(r && r.offsetParent !== null && !document.hidden); }
+  function heroRotIcon(playing) { var i = document.getElementById("heroVidIcon"), b = document.getElementById("heroVidBtn"); if (i) i.setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z"); if (b) b.setAttribute("aria-label", currentLang === "de" ? (playing ? "Pause" : "Abspielen") : currentLang === "en" ? (playing ? "Pause" : "Play") : (playing ? "Pause" : "Lire")); }
+  function heroRotLang() {
+    var v = document.getElementById("heroVid"); if (!v) return;
+    if (!heroRotOn) heroRotInit();
+    var base = "media/nane-chiffres-" + currentLang;
+    if (v.getAttribute("data-base") !== base) {
+      v.setAttribute("data-base", base); v.poster = base + ".jpg"; v.src = base + ".mp4";
+      if (heroRotIdx === 1 && !heroRotReduce) { var p = v.play(); if (p && p.catch) p.catch(function () { }); }
+    }
+  }
+  function heroRotShow(i) {
+    var root = document.getElementById("heroRot"); if (!root) return;
+    heroRotIdx = i;
+    root.querySelectorAll(".hero-slide").forEach(function (el) { var on = Number(el.getAttribute("data-i")) === i; el.classList.toggle("is-on", on); el.setAttribute("aria-hidden", on ? "false" : "true"); });
+    root.querySelectorAll(".hero-dots button").forEach(function (b) { b.classList.toggle("hd-on", Number(b.getAttribute("data-i")) === i); });
+    var v = document.getElementById("heroVid");
+    if (v) {
+      if (i === 1) { heroRotLang(); try { v.currentTime = 0; } catch (e) { } if (!heroRotReduce) { var p = v.play(); if (p && p.catch) p.catch(function () { }); } heroRotIcon(!heroRotReduce); }
+      else { v.pause(); }
+    }
+    heroRotSchedule();
+  }
+  function heroRotSchedule() {
+    clearTimeout(heroRotTimer);
+    if (heroRotManual || heroRotReduce || heroRotIdx !== 0) return;
+    heroRotTimer = setTimeout(function () { if (heroRotVisible() && !heroRotManual) heroRotShow(1); else heroRotSchedule(); }, 8000);
+  }
+  function heroRotInit() {
+    var root = document.getElementById("heroRot"), v = document.getElementById("heroVid"), btn = document.getElementById("heroVidBtn");
+    if (!root || !v || heroRotOn) return;
+    heroRotOn = true;
+    root.querySelectorAll(".hero-dots button").forEach(function (b) { b.addEventListener("click", function () { heroRotManual = true; heroRotShow(Number(b.getAttribute("data-i"))); }); });
+    v.addEventListener("ended", function () { if (!heroRotManual) heroRotShow(0); else { heroRotIcon(false); } });
+    v.addEventListener("pause", function () { heroRotIcon(false); });
+    v.addEventListener("play", function () { heroRotIcon(true); });
+    btn.addEventListener("click", function () { heroRotManual = true; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () { }); } else { v.pause(); } });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { v.pause(); } else if (heroRotIdx === 1 && !heroRotReduce) { var p = v.play(); if (p && p.catch) p.catch(function () { }); } });
+    heroRotSchedule();
+  }
   function applyLang() {
     document.querySelectorAll(".messages-empty[data-pick]").forEach(function (el) { el.textContent = t("pickConversation"); });
     document.querySelectorAll(".i18n").forEach(function (el) {
@@ -1944,6 +2017,7 @@
       if (t !== null) el.placeholder = t;
     });
     document.documentElement.lang = currentLang;
+    heroRotLang();
   }
   function refreshDynamicLabels() {
     // Re-translate the sector/country option labels (their value stays canonical French).

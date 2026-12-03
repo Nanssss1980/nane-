@@ -1116,6 +1116,7 @@
           <button class="um-btn" data-view-target="settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="i18n" data-fr="Paramètres" data-de="Einstellungen" data-en="Settings"></span></button>
           <button class="um-btn" id="menuAdmin" data-view-target="admin" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="i18n" data-fr="Tableau de bord (fondatrice)" data-de="Dashboard (Gründerin)" data-en="Dashboard (founder)"></span></button>
           <div class="um-sep"></div>
+          <button class="um-btn" id="menuFeedback" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="i18n" data-fr="Donner mon avis" data-de="Feedback geben" data-en="Give feedback"></span></button>
           <button class="um-btn" id="menuCharter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/></svg><span class="i18n" data-fr="Charte et confidentialité" data-de="Charta und Datenschutz" data-en="Charter and privacy"></span></button>
           <button class="um-btn" id="menuLogout"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span class="i18n" data-fr="Se déconnecter" data-de="Abmelden" data-en="Log out"></span></button>
         </div>
@@ -2115,6 +2116,7 @@
     var who = document.getElementById("whoBox"), menu = document.getElementById("userMenu");
     who.addEventListener("click", function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; who.setAttribute("aria-expanded", String(!menu.hidden)); });
     menu.addEventListener("click", function () { menu.hidden = true; });
+    document.getElementById("menuFeedback").addEventListener("click", function () { openFeedback(); });
     document.getElementById("menuCharter").addEventListener("click", function () {
       openLegal("legalCharter");
     });
@@ -3117,6 +3119,39 @@
     });
   }
   function closeModal() { document.getElementById("modalRoot").innerHTML = ""; }
+  // ---------- avis des testeurs (mode reel) : 5 questions, visibles seulement par la personne et par les admins ----------
+  function openFeedback() {
+    if (!(LIVE && sb && selfId)) return;
+    var Q = [
+      ["q1_did", T("1. Qu'as-tu fait sur le site, et sur quel appareil (ordinateur, téléphone) ?", "1. Was haben Sie auf der Website gemacht, und mit welchem Gerät (Computer, Handy)?", "1. What did you do on the site, and on which device (computer, phone)?")],
+      ["q2_confusing", T("2. Qu'est-ce qui était confus ?", "2. Was war unklar?", "2. What was confusing?")],
+      ["q3_broken", T("3. Qu'est-ce qui n'a pas fonctionné ? Décris l'erreur si tu peux.", "3. Was hat nicht funktioniert? Beschreiben Sie den Fehler, wenn möglich.", "3. What did not work? Describe the error if you can.")],
+      ["q4_missing", T("4. Qu'est-ce qui manque pour toi ?", "4. Was fehlt Ihnen?", "4. What is missing for you?")],
+      ["q5_invite", T("5. Inviterais-tu quelqu'un d'autre ? Oui, non ou peut-être, et pourquoi.", "5. Würden Sie jemand anderen einladen? Ja, nein oder vielleicht, und warum.", "5. Would you invite someone else? Yes, no or maybe, and why.")]
+    ];
+    var root = document.getElementById("modalRoot");
+    root.innerHTML =
+      '<div class="modal-backdrop" id="modalBackdrop"><div class="modal report-form" style="max-height:90vh;overflow:auto">' +
+        '<button class="modal-close" id="modalClose">&times;</button>' +
+        '<h3>' + escapeHtml(T("Donner mon avis", "Feedback geben", "Give feedback")) + '</h3>' +
+        '<div class="modal-sub">' + escapeHtml(T("Tes réponses sont lues uniquement par l'équipe NANE. Les autres testeurs ne les voient pas. Quelques mots suffisent.", "Ihre Antworten werden nur vom NANE-Team gelesen. Andere Testpersonen sehen sie nicht. Ein paar Worte genügen.", "Your answers are read only by the NANE team. Other testers cannot see them. A few words are enough.")) + '</div>' +
+        Q.map(function (q) { return '<label for="fb-' + q[0] + '">' + escapeHtml(q[1]) + '</label><textarea id="fb-' + q[0] + '" maxlength="1500"></textarea>'; }).join("") +
+        '<div class="modal-block"><button class="btn btn-primary btn-small" id="fbSend">' + escapeHtml(T("Envoyer mon avis", "Feedback senden", "Send my feedback")) + '</button> <span class="save-msg" id="fbMsg"></span></div>' +
+      '</div></div>';
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", function (e) { if (e.target.id === "modalBackdrop") closeModal(); });
+    document.getElementById("fbSend").addEventListener("click", async function () {
+      var row = { lang: currentLang }, any = false;
+      Q.forEach(function (q) { var v = document.getElementById("fb-" + q[0]).value.trim(); if (v) { row[q[0]] = v; any = true; } });
+      var msg = document.getElementById("fbMsg");
+      if (!any) { msg.textContent = T("Écris au moins une réponse.", "Bitte beantworten Sie mindestens eine Frage.", "Please answer at least one question."); return; }
+      this.disabled = true;
+      var r = await sb.from("feedback").insert(row);
+      if (r.error) { msg.textContent = T("Envoi impossible : ", "Senden nicht möglich: ", "Could not send: ") + r.error.message; this.disabled = false; return; }
+      msg.textContent = T("Merci ! Ton avis est bien reçu.", "Danke! Ihr Feedback ist angekommen.", "Thank you! Your feedback was received.");
+      setTimeout(closeModal, 1800);
+    });
+  }
 
   ["fSearch", "fSector", "fCountry", "fLang"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", renderDirectory);
@@ -3500,6 +3535,7 @@
   function isAdmin() { if (LIVE) return !!selfId && sbRoles.indexOf("admin") > -1; return !!selfId && ADMIN_IDS.indexOf(selfId) !== -1; } // en mode live : role admin lu sur le serveur
   function updateAdminMenu() {
     ["menuAdmin", "adminBtn"].forEach(function (id) { var m = document.getElementById(id); if (m) m.hidden = !isAdmin(); });
+    var fbm = document.getElementById("menuFeedback"); if (fbm) fbm.hidden = !(LIVE && sb && selfId); // avis des testeurs : seulement connecte en mode reel
   }
   function loadAdminExtra() {
     if (!dbNs || !isAdmin()) return;
@@ -3598,14 +3634,15 @@
   }
 
   // ---------- moderation (mode live, admin seulement) ----------
-  var liveMod = { reports: null, accounts: null, wait: null, armed: "" };
+  var liveMod = { reports: null, accounts: null, wait: null, fb: null, armed: "" };
   function liveModLoad() { // charge les signalements et la liste des comptes
     if (!LIVE || !sb || sbRoles.indexOf("admin") < 0) return Promise.resolve();
     return Promise.all([
       sb.from("reports").select("id,target_type,target_id,reason,status,created_at,reporter_id").order("created_at", { ascending: false }).limit(200),
       sb.from("profiles").select("id,first_name,last_name,headline,blocked,created_at").order("created_at", { ascending: false }).limit(100),
-      sb.from("waitlist").select("id,created_at,full_name,country,profession,email,note,lang").order("created_at", { ascending: false }).limit(500) // liste d'attente (v2.4)
-    ]).then(function (r) { liveMod.reports = (r[0].data || []); liveMod.accounts = (r[1].data || []); liveMod.wait = r[2].error ? "na" : (r[2].data || []); refreshAdmin(); });
+      sb.from("waitlist").select("id,created_at,full_name,country,profession,email,note,lang").order("created_at", { ascending: false }).limit(500), // liste d'attente (v2.4)
+      sb.from("feedback").select("id,created_at,user_id,lang,q1_did,q2_confusing,q3_broken,q4_missing,q5_invite").order("created_at", { ascending: false }).limit(200) // avis des testeurs (v2.7)
+    ]).then(function (r) { liveMod.reports = (r[0].data || []); liveMod.accounts = (r[1].data || []); liveMod.wait = r[2].error ? "na" : (r[2].data || []); liveMod.fb = r[3].error ? "na" : (r[3].data || []); refreshAdmin(); });
   }
   function liveModHtml() { // cartes Signalements et Comptes
     var loc = { fr: "fr-FR", de: "de-DE", en: "en-GB" }[currentLang] || "fr-FR";
@@ -3655,6 +3692,19 @@
       liveMod.wait.slice(0, 100).forEach(function (w) {
         h += '<div class="adm-row"><div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(w.full_name) + ' · ' + escapeHtml(w.country) + '</div><div class="rc-sub" style="white-space:normal">' + escapeHtml(w.profession) + ' · ' + escapeHtml(w.email) + ' · ' + escapeHtml(when(w.created_at)) + (w.note ? ' · « ' + escapeHtml(w.note) + ' »' : '') + '</div></div>' +
           btn("wdel", w.id, T("Supprimer", "Löschen", "Delete")) + '</div>';
+      });
+    }
+    h += '</div><div class="st-card"><h2>' + escapeHtml(T("Avis des testeurs", "Feedback der Testpersonen", "Tester feedback")) + '</h2>';
+    if (liveMod.fb === null) h += '<p class="sub">…</p>';
+    else if (liveMod.fb === "na") h += '<p class="sub">' + escapeHtml(T("Table non installée : exécuter le schéma v2.7 dans Supabase.", "Tabelle nicht installiert: Schema v2.7 in Supabase ausführen.", "Table not installed: run schema v2.7 in Supabase.")) + '</p>';
+    else {
+      var nameOf = {}; (liveMod.accounts || []).forEach(function (a) { nameOf[a.id] = ((a.first_name || "") + " " + (a.last_name || "")).trim(); });
+      h += '<p class="sub">' + escapeHtml(liveMod.fb.length + " " + T("avis", "Rückmeldungen", "responses")) + '</p>';
+      if (!liveMod.fb.length) h += '<p class="sub">' + escapeHtml(T("Aucun avis pour le moment.", "Noch kein Feedback.", "No feedback yet.")) + '</p>';
+      var QL = [["q1_did", T("Fait / appareil", "Gemacht / Gerät", "Did / device")], ["q2_confusing", T("Confus", "Unklar", "Confusing")], ["q3_broken", T("Ne fonctionne pas", "Funktioniert nicht", "Broken")], ["q4_missing", T("Manque", "Fehlt", "Missing")], ["q5_invite", T("Inviterait", "Würde einladen", "Would invite")]];
+      liveMod.fb.slice(0, 100).forEach(function (f) {
+        h += '<div class="adm-row"><div class="rc-info"><div class="rc-name" style="cursor:default">' + escapeHtml(nameOf[f.user_id] || T("Membre", "Mitglied", "Member")) + ' · ' + escapeHtml(when(f.created_at)) + '</div>' +
+          QL.filter(function (q) { return f[q[0]]; }).map(function (q) { return '<div class="rc-sub" style="white-space:pre-wrap"><b>' + escapeHtml(q[1]) + ' :</b> ' + escapeHtml(f[q[0]]) + '</div>'; }).join("") + '</div></div>';
       });
     }
     return h + '</div>';
